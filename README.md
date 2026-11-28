@@ -33,8 +33,8 @@
 
 
 <!-- OPENQUIZ_STATS:START -->
-Mastered: 921 words
-<!-- OPENQUIZ_STREAK:12 -->
+Mastered: 923 words
+<!-- OPENQUIZ_STREAK:14 -->
 
 <!-- VOCAB_RANK:START -->
 ```text
@@ -45,11 +45,11 @@ Trúc Cơ → Kết Đan  ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
 ```text
 ⏱️ English Study Time
 
-Today        0 mins          0 words
+Today        1 hr 52 mins      104 words
 
-This Week    12 hrs 23 mins    416 words
+This Week    14 hrs 43 mins    520 words
 
-Total        66 hrs 53 mins
+Total        69 hrs 12 mins
 ```
 
 ```text
@@ -57,16 +57,16 @@ Total        66 hrs 53 mins
 
 Date        Day          Time             Words
 ───────────────────────────────────────────────────
-26.11.26    Thursday     51 mins          104 words
+26.11.28    Saturday     1 hr 52 mins     104 words
+
+26.11.27    Friday       0 mins           0 words
+
+26.11.26    Thursday     1 hr 18 mins     104 words
 
 26.11.25    Wednesday    3 hrs 54 mins    104 words
-
-26.11.24    Tuesday      5 hrs 25 mins    104 words
-
-26.11.23    Monday       2 hrs 13 mins    104 words
 ```
 
-<!-- OPENQUIZ_DAYS:{"2026-11-26":[51,104],"2026-11-25":[234,104],"2026-11-24":[325,104],"2026-11-23":[133,104],"2026-11-22":[161,104],"2026-11-21":[173,100],"2026-11-20":[195,100]} -->
+<!-- OPENQUIZ_DAYS:{"2026-11-28":[112,104],"2026-11-27":[0,0],"2026-11-26":[78,104],"2026-11-25":[234,104],"2026-11-24":[325,104],"2026-11-23":[133,104],"2026-11-22":[161,104]} -->
 <!-- OPENQUIZ_STATS:END -->
 
 <!-- YOUPASS:START -->
