@@ -45,9 +45,9 @@ Trúc Cơ → Kết Đan  ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
 ```text
 ⏱️ English Study Time
 
-Today        36 mins           104 words
+Today        0 mins          0 words
 
-This Week    15 hrs 22 mins    624 words
+This Week    0 mins          0 words
 
 Total        69 hrs 52 mins
 ```
