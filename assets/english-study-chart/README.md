@@ -54,7 +54,8 @@ The compact static SVG at `assets/openquiz-heatmap.svg` replaces the old monthly
 line chart below the seven-day chart. It shows the current Vietnam calendar month
 and three preceding months, with Monday-first week columns and 20-pixel cells.
 Its native 600 × 300 canvas matches its README display size, using the weekly
-card's 16/11/10-pixel typography and 0.7-pixel outer border without upscaling.
+card's monospace font and 0.7-pixel outer border without upscaling. The heatmap
+uses 14-pixel heading text, 10.5-pixel month/range labels and 9.5-pixel legend text.
 The five legend levels are 0, 1–25, 26–50, 51–100 and 101+ words. Future dates are
 empty outlined cells; dates without a recorded word count have a dashed outline.
 It has no hover UI. A cross-year range includes both years.

@@ -3,12 +3,12 @@
 <desc id="desc">OpenQuiz vocabulary activity, Sep – Dec 2026. Each square represents one day, weeks start Monday. Dashed cells have no recorded word count; empty outlined cells are future days. Colors represent 0, 1–25, 26–50, 51–100 and 101+ words.</desc>
 <rect x=".5" y=".5" width="599" height="299" rx="6" fill="#0d1117" stroke="#586575" stroke-width="0.7"/>
 <g font-family="DejaVu Sans Mono,Consolas,monospace" fill="#e6edf3">
-<text x="24" y="32" font-size="16">Words per day</text>
-<text x="576" y="32" font-size="11" fill="#b6c2d2" text-anchor="end">Sep – Dec 2026</text>
-<text x="69" y="58" font-size="11" fill="#b6c2d2">Sep</text>
-<text x="173" y="58" font-size="11" fill="#b6c2d2">Oct</text>
-<text x="277" y="58" font-size="11" fill="#b6c2d2">Nov</text>
-<text x="407" y="58" font-size="11" fill="#b6c2d2">Dec</text>
+<text x="24" y="32" font-size="14">Words per day</text>
+<text x="576" y="32" font-size="10.5" fill="#b6c2d2" text-anchor="end">Sep – Dec 2026</text>
+<text x="69" y="58" font-size="10.5" fill="#b6c2d2">Sep</text>
+<text x="173" y="58" font-size="10.5" fill="#b6c2d2">Oct</text>
+<text x="277" y="58" font-size="10.5" fill="#b6c2d2">Nov</text>
+<text x="407" y="58" font-size="10.5" fill="#b6c2d2">Dec</text>
 <rect data-date="2026-09-01" data-state="unknown" x="69" y="98" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-09-01: no recorded word count"/>
 <rect data-date="2026-09-02" data-state="unknown" x="69" y="124" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-09-02: no recorded word count"/>
 <rect data-date="2026-09-03" data-state="unknown" x="69" y="150" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-09-03: no recorded word count"/>
@@ -132,14 +132,14 @@
 <rect data-date="2026-12-30" data-state="future" x="511" y="124" width="20" height="20" rx="2" fill="#0d1117" stroke="#30363d" stroke-width="0.7" aria-label="2026-12-30: future day"/>
 <rect data-date="2026-12-31" data-state="future" x="511" y="150" width="20" height="20" rx="2" fill="#0d1117" stroke="#30363d" stroke-width="0.7" aria-label="2026-12-31: future day"/>
 <rect x="140" y="272" width="11" height="11" rx="2" fill="#161b22" stroke="#24302b" stroke-width="0.7"/>
-<text x="156" y="282" font-size="10" fill="#b6c2d2">0</text>
+<text x="156" y="282" font-size="9.5" fill="#b6c2d2">0</text>
 <rect x="205" y="272" width="11" height="11" rx="2" fill="#163525" stroke="#24302b" stroke-width="0.7"/>
-<text x="221" y="282" font-size="10" fill="#b6c2d2">1–25</text>
+<text x="221" y="282" font-size="9.5" fill="#b6c2d2">1–25</text>
 <rect x="270" y="272" width="11" height="11" rx="2" fill="#245b37" stroke="#24302b" stroke-width="0.7"/>
-<text x="286" y="282" font-size="10" fill="#b6c2d2">26–50</text>
+<text x="286" y="282" font-size="9.5" fill="#b6c2d2">26–50</text>
 <rect x="335" y="272" width="11" height="11" rx="2" fill="#3e8455" stroke="#24302b" stroke-width="0.7"/>
-<text x="351" y="282" font-size="10" fill="#b6c2d2">51–100</text>
+<text x="351" y="282" font-size="9.5" fill="#b6c2d2">51–100</text>
 <rect x="400" y="272" width="11" height="11" rx="2" fill="#7de39d" stroke="#24302b" stroke-width="0.7"/>
-<text x="416" y="282" font-size="10" fill="#b6c2d2">101+</text>
+<text x="416" y="282" font-size="9.5" fill="#b6c2d2">101+</text>
 </g>
 </svg>

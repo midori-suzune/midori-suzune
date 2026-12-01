@@ -31,14 +31,14 @@ def build(archive, today):
         'Colors represent 0, 1–25, 26–50, 51–100 and 101+ words.</desc>',
         f'<rect x=".5" y=".5" width="{width - 1}" height="{height - 1}" rx="6" fill="{BACKGROUND}" stroke="#586575" stroke-width="0.7"/>',
         '<g font-family="DejaVu Sans Mono,Consolas,monospace" fill="#e6edf3">',
-        '<text x="24" y="32" font-size="16">Words per day</text>',
-        f'<text x="{width - 24}" y="32" font-size="11" fill="#b6c2d2" text-anchor="end">{period}</text>',
+        '<text x="24" y="32" font-size="14">Words per day</text>',
+        f'<text x="{width - 24}" y="32" font-size="10.5" fill="#b6c2d2" text-anchor="end">{period}</text>',
     ]
     for offset in range(4):
         year, month = divmod(month_index + offset, 12)
         first_day = date(year, month + 1, 1)
         x = grid_x + (first_day - grid_start).days // 7 * pitch
-        svg.append(f'<text x="{x}" y="58" font-size="11" fill="#b6c2d2">{MONTHS[month]}</text>')
+        svg.append(f'<text x="{x}" y="58" font-size="10.5" fill="#b6c2d2">{MONTHS[month]}</text>')
 
     day = start
     while day <= end:
@@ -70,5 +70,5 @@ def build(archive, today):
     for index, label in enumerate(("0", "1–25", "26–50", "51–100", "101+")):
         x = 140 + index * 65
         svg.append(f'<rect x="{x}" y="272" width="11" height="11" rx="2" fill="{COLORS[index]}" stroke="#24302b" stroke-width="0.7"/>')
-        svg.append(f'<text x="{x + 16}" y="282" font-size="10" fill="#b6c2d2">{label}</text>')
+        svg.append(f'<text x="{x + 16}" y="282" font-size="9.5" fill="#b6c2d2">{label}</text>')
     return "\n".join([*svg, "</g>", "</svg>", ""])
