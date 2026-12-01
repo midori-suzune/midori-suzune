@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="290" viewBox="0 0 1120 290" role="img" aria-labelledby="title desc">
 <title id="title">OpenQuiz History</title>
-<desc id="desc">Jul (sample): 24h 50m, 640 words. Aug (sample): 52h, 1,396 words. Sep (sample): 31h 25m, 780 words. Oct: 38h 34m, 937 words</desc>
+<desc id="desc">Aug (sample): 52h, 1,396 words. Sep (sample): 31h 25m, 780 words. Oct: 38h 34m, 937 words. Nov: 32h 08m, 1,263 words</desc>
 <style>
             .frame { fill:none; stroke:#586575; stroke-width:.75; }
             .background { fill:#0d1117; }
@@ -26,17 +26,17 @@
 <path class="grid" d="M72 54.00H500"/>
 <text class="tick" x="65" y="58.00" font-size="14" text-anchor="end">60h</text>
 <path class="frame" d="M72 54V246H500"/>
-<text class="axis" x="102.00" y="267" font-size="15" text-anchor="middle">Jul</text>
-<text class="axis" x="224.67" y="267" font-size="15" text-anchor="middle">Aug</text>
-<text class="axis" x="347.33" y="267" font-size="15" text-anchor="middle">Sep</text>
-<text class="axis" x="470.00" y="267" font-size="15" text-anchor="middle">Oct</text>
-<path class="trend" d="M102.00 166.53L224.67 79.60"/>
-<path class="trend" d="M224.67 79.60L347.33 145.47"/>
-<path class="trend" d="M347.33 145.47L470.00 122.59"/>
-<circle cx="102.00" cy="166.53" r="3.4"><title>Jul: 24h 50m (sample)</title></circle>
-<circle cx="224.67" cy="79.60" r="3.4"><title>Aug: 52h (sample)</title></circle>
-<circle cx="347.33" cy="145.47" r="3.4"><title>Sep: 31h 25m (sample)</title></circle>
-<circle cx="470.00" cy="122.59" r="3.4"><title>Oct: 38h 34m</title></circle>
+<text class="axis" x="102.00" y="267" font-size="15" text-anchor="middle">Aug</text>
+<text class="axis" x="224.67" y="267" font-size="15" text-anchor="middle">Sep</text>
+<text class="axis" x="347.33" y="267" font-size="15" text-anchor="middle">Oct</text>
+<text class="axis" x="470.00" y="267" font-size="15" text-anchor="middle">Nov</text>
+<path class="trend" d="M102.00 79.60L224.67 145.47"/>
+<path class="trend" d="M224.67 145.47L347.33 122.59"/>
+<path class="trend" d="M347.33 122.59L470.00 143.17"/>
+<circle cx="102.00" cy="79.60" r="3.4"><title>Aug: 52h (sample)</title></circle>
+<circle cx="224.67" cy="145.47" r="3.4"><title>Sep: 31h 25m (sample)</title></circle>
+<circle cx="347.33" cy="122.59" r="3.4"><title>Oct: 38h 34m</title></circle>
+<circle cx="470.00" cy="143.17" r="3.4"><title>Nov: 32h 08m</title></circle>
 </g>
 <g class="words">
 <text class="heading" x="876" y="33" text-anchor="middle">Words</text>
@@ -49,17 +49,17 @@
 <path class="grid" d="M662 54.00H1090"/>
 <text class="tick" x="655" y="58.00" font-size="14" text-anchor="end">1,500</text>
 <path class="frame" d="M662 54V246H1090"/>
-<text class="axis" x="692.00" y="267" font-size="15" text-anchor="middle">Jul</text>
-<text class="axis" x="814.67" y="267" font-size="15" text-anchor="middle">Aug</text>
-<text class="axis" x="937.33" y="267" font-size="15" text-anchor="middle">Sep</text>
-<text class="axis" x="1060.00" y="267" font-size="15" text-anchor="middle">Oct</text>
-<path class="trend" d="M692.00 164.08L814.67 67.31"/>
-<path class="trend" d="M814.67 67.31L937.33 146.16"/>
-<path class="trend" d="M937.33 146.16L1060.00 126.06"/>
-<circle cx="692.00" cy="164.08" r="3.4"><title>Jul: 640 words (sample)</title></circle>
-<circle cx="814.67" cy="67.31" r="3.4"><title>Aug: 1,396 words (sample)</title></circle>
-<circle cx="937.33" cy="146.16" r="3.4"><title>Sep: 780 words (sample)</title></circle>
-<circle cx="1060.00" cy="126.06" r="3.4"><title>Oct: 937 words</title></circle>
+<text class="axis" x="692.00" y="267" font-size="15" text-anchor="middle">Aug</text>
+<text class="axis" x="814.67" y="267" font-size="15" text-anchor="middle">Sep</text>
+<text class="axis" x="937.33" y="267" font-size="15" text-anchor="middle">Oct</text>
+<text class="axis" x="1060.00" y="267" font-size="15" text-anchor="middle">Nov</text>
+<path class="trend" d="M692.00 67.31L814.67 146.16"/>
+<path class="trend" d="M814.67 146.16L937.33 126.06"/>
+<path class="trend" d="M937.33 126.06L1060.00 84.34"/>
+<circle cx="692.00" cy="67.31" r="3.4"><title>Aug: 1,396 words (sample)</title></circle>
+<circle cx="814.67" cy="146.16" r="3.4"><title>Sep: 780 words (sample)</title></circle>
+<circle cx="937.33" cy="126.06" r="3.4"><title>Oct: 937 words</title></circle>
+<circle cx="1060.00" cy="84.34" r="3.4"><title>Nov: 1,263 words</title></circle>
 </g>
 </g>
 </svg>

@@ -1,6 +1,6 @@
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
-const { isMondayInVietnam, resetOpenQuizStats } = require("./reset-openquiz-stats.js");
+const { isMondayInVietnam, resetOpenQuizStats, resetStaleOpenQuizStats } = require("./reset-openquiz-stats.js");
 
 const readme = `Before
 <!-- OPENQUIZ_STATS:START -->
@@ -53,4 +53,55 @@ test("adds zero words when resetting legacy time-only lines", () => {
   const result = resetOpenQuizStats(legacy, true);
   assert.match(result, /Today        0 mins\s+0 words/);
   assert.match(result, /This Week    0 mins\s+0 words/);
+});
+
+test("late hourly refresh preserves a snapshot already synced today", () => {
+  assert.equal(resetStaleOpenQuizStats(readme, new Date("2026-10-18T16:59:00Z")), readme);
+});
+
+test("Vietnam midnight resets only stale Today without touching activity or totals", () => {
+  const hidden = '<!-- OPENQUIZ_DAYS:{"2026-10-18":[134,100]} -->';
+  const source = readme.replace("<!-- OPENQUIZ_STATS:END -->", `${hidden}\n<!-- OPENQUIZ_STATS:END -->`);
+  const result = resetStaleOpenQuizStats(source, new Date("2026-10-19T17:01:00Z"));
+  assert.match(result, /Today        0 mins\s+0 words/);
+  assert.match(result, /This Week    0 mins\s+0 words/); // Missed Monday reset also recovers.
+  assert.match(result, /Total        7 hrs 51 mins/);
+  assert.ok(result.includes(hidden));
+  assert.match(result, /26\.10\.18    Sunday       2 hrs 14 mins    100 words/);
+  assert.match(result, /After Today        unchanged/);
+  assert.equal(resetStaleOpenQuizStats(result, new Date("2026-10-19T17:01:00Z")), result);
+});
+
+test("stale Today from the same calendar week does not reset This Week", () => {
+  const monday = readme.replace("26.10.18    Sunday", "26.10.19    Monday");
+  const result = resetStaleOpenQuizStats(monday, new Date("2026-10-20T03:00:00Z"));
+  assert.match(result, /Today        0 mins\s+0 words/);
+  assert.match(result, /This Week    7 hrs 51 mins    189 words/);
+});
+
+test("does not reset future-dated snapshots", () => {
+  assert.equal(resetStaleOpenQuizStats(readme, new Date("2026-10-17T12:00:00Z")), readme);
+});
+
+test("fails safely with missing or impossible activity dates", () => {
+  assert.throws(() => resetStaleOpenQuizStats(readme.replace("26.10.18", "invalid"), new Date("2026-10-20")), /Invalid OpenQuiz activity date/);
+  assert.throws(() => resetStaleOpenQuizStats(readme.replace("26.10.18", "26.02.31"), new Date("2026-10-20")), /Invalid OpenQuiz activity date/);
+});
+
+test("year boundary compares Vietnam calendar weeks rather than week numbers", () => {
+  const source = readme.replace("26.10.18    Sunday", "26.12.31    Thursday");
+  const result = resetStaleOpenQuizStats(source, new Date("2026-12-31T17:01:00Z"));
+  assert.match(result, /Today        0 mins\s+0 words/);
+  assert.match(result, /This Week    7 hrs 51 mins    189 words/);
+});
+
+test("malformed newest date cannot be silently skipped in favor of an older row", () => {
+  const source = readme.replace(
+    "26.10.18    Sunday       2 hrs 14 mins    100 words",
+    "invalid    Monday       1 hr 6 mins    104 words\n26.10.18    Sunday       2 hrs 14 mins    100 words",
+  );
+  assert.throws(
+    () => resetStaleOpenQuizStats(source, new Date("2026-10-19T12:00:00Z")),
+    /Invalid OpenQuiz activity date/,
+  );
 });

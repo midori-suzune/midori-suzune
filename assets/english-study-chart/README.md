@@ -13,10 +13,25 @@ is used.
 
 The PreMiD OpenQuiz presence shows four daily activity rows and syncs seven days
 of data in a hidden `OPENQUIZ_DAYS` comment in the README near
-23:30 local time. `.github/workflows/english-study-chart.yml` then runs at 23:45
-Vietnam time, reads those rows, updates `data.json` and rebuilds the SVG using
-Python's standard library. If the browser was not open for the OpenQuiz sync,
-missing days stay unknown instead of being fabricated.
+23:30 local time. `.github/workflows/english-study-chart.yml` refreshes after a
+README push, after a successful `Update IELTS Stats` workflow (whose bot commits
+do not trigger push workflows), and on a nightly 23:45 Vietnam schedule. An
+hourly schedule at minute 17 provides recovery if a run was missed and rolls the
+chart window forward when the date changes. GitHub schedules are best effort,
+not exact-time guarantees.
+
+The same pipeline resets `Today` only when the latest activity date predates
+today in Vietnam. It resets `This Week` only when that snapshot predates the
+current Monday, including recovery from a missed Monday run. Delayed runs cannot
+erase a snapshot already synced today. Activity rows, hidden daily data and total
+study time are not reset. The legacy reset workflow remains a manual entry point
+to this shared pipeline.
+
+The local PreMiD sync commit no longer uses `[skip ci]`, so a new sync can trigger
+the README push workflow immediately. Older activity builds still using that
+marker rely on the fallback runs until rebuilt/reloaded. Generated bot commits
+retain `[skip ci]` to avoid loops. If the browser was not open for the OpenQuiz
+sync, missing days stay unknown instead of being fabricated.
 The current streak is stored in the hidden `<!-- OPENQUIZ_STREAK:65 -->` README
 comment. The chart keeps the maximum observed value (including the previously
 recorded 71-day streak), so the displayed record does not reset when the current
