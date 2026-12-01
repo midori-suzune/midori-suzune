@@ -1,145 +1,145 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="352" height="210" viewBox="0 0 352 210" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" role="img" aria-labelledby="title desc">
 <title id="title">Words per day</title>
 <desc id="desc">OpenQuiz vocabulary activity, Sep – Dec 2026. Each square represents one day, weeks start Monday. Dashed cells have no recorded word count; empty outlined cells are future days. Colors represent 0, 1–25, 26–50, 51–100 and 101+ words.</desc>
-<rect x=".5" y=".5" width="351" height="209" rx="6" fill="#0d1117" stroke="#586575"/>
+<rect x=".5" y=".5" width="599" height="299" rx="6" fill="#0d1117" stroke="#586575" stroke-width="0.7"/>
 <g font-family="DejaVu Sans Mono,Consolas,monospace" fill="#e6edf3">
-<text x="16" y="26" font-size="13">Words per day</text>
-<text x="336" y="26" font-size="11" fill="#b6c2d2" text-anchor="end">Sep – Dec 2026</text>
-<text x="16" y="49" font-size="11">Sep</text>
-<text x="80" y="49" font-size="11">Oct</text>
-<text x="144" y="49" font-size="11">Nov</text>
-<text x="224" y="49" font-size="11">Dec</text>
-<rect data-date="2026-09-01" data-state="unknown" x="16" y="74" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-09-01: no recorded word count"/>
-<rect data-date="2026-09-02" data-state="unknown" x="16" y="90" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-09-02: no recorded word count"/>
-<rect data-date="2026-09-03" data-state="unknown" x="16" y="106" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-09-03: no recorded word count"/>
-<rect data-date="2026-09-04" data-state="unknown" x="16" y="122" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-09-04: no recorded word count"/>
-<rect data-date="2026-09-05" data-state="unknown" x="16" y="138" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-09-05: no recorded word count"/>
-<rect data-date="2026-09-06" data-state="unknown" x="16" y="154" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-09-06: no recorded word count"/>
-<rect data-date="2026-09-07" data-state="unknown" x="32" y="58" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-09-07: no recorded word count"/>
-<rect data-date="2026-09-08" data-state="unknown" x="32" y="74" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-09-08: no recorded word count"/>
-<rect data-date="2026-09-09" data-state="unknown" x="32" y="90" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-09-09: no recorded word count"/>
-<rect data-date="2026-09-10" data-state="unknown" x="32" y="106" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-09-10: no recorded word count"/>
-<rect data-date="2026-09-11" data-state="unknown" x="32" y="122" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-09-11: no recorded word count"/>
-<rect data-date="2026-09-12" data-state="unknown" x="32" y="138" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-09-12: no recorded word count"/>
-<rect data-date="2026-09-13" data-state="unknown" x="32" y="154" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-09-13: no recorded word count"/>
-<rect data-date="2026-09-14" data-state="unknown" x="48" y="58" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-09-14: no recorded word count"/>
-<rect data-date="2026-09-15" data-state="unknown" x="48" y="74" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-09-15: no recorded word count"/>
-<rect data-date="2026-09-16" data-state="unknown" x="48" y="90" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-09-16: no recorded word count"/>
-<rect data-date="2026-09-17" data-state="unknown" x="48" y="106" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-09-17: no recorded word count"/>
-<rect data-date="2026-09-18" data-state="unknown" x="48" y="122" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-09-18: no recorded word count"/>
-<rect data-date="2026-09-19" data-state="unknown" x="48" y="138" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-09-19: no recorded word count"/>
-<rect data-date="2026-09-20" data-state="unknown" x="48" y="154" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-09-20: no recorded word count"/>
-<rect data-date="2026-09-21" data-state="unknown" x="64" y="58" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-09-21: no recorded word count"/>
-<rect data-date="2026-09-22" data-state="unknown" x="64" y="74" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-09-22: no recorded word count"/>
-<rect data-date="2026-09-23" data-state="unknown" x="64" y="90" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-09-23: no recorded word count"/>
-<rect data-date="2026-09-24" data-state="unknown" x="64" y="106" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-09-24: no recorded word count"/>
-<rect data-date="2026-09-25" data-state="unknown" x="64" y="122" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-09-25: no recorded word count"/>
-<rect data-date="2026-09-26" data-state="unknown" x="64" y="138" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-09-26: no recorded word count"/>
-<rect data-date="2026-09-27" data-state="unknown" x="64" y="154" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-09-27: no recorded word count"/>
-<rect data-date="2026-09-28" data-state="unknown" x="80" y="58" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-09-28: no recorded word count"/>
-<rect data-date="2026-09-29" data-state="unknown" x="80" y="74" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-09-29: no recorded word count"/>
-<rect data-date="2026-09-30" data-state="unknown" x="80" y="90" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-09-30: no recorded word count"/>
-<rect data-date="2026-10-01" data-state="unknown" x="80" y="106" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-10-01: no recorded word count"/>
-<rect data-date="2026-10-02" data-state="unknown" x="80" y="122" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-10-02: no recorded word count"/>
-<rect data-date="2026-10-03" data-state="unknown" x="80" y="138" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-10-03: no recorded word count"/>
-<rect data-date="2026-10-04" data-state="unknown" x="80" y="154" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-10-04: no recorded word count"/>
-<rect data-date="2026-10-05" data-state="unknown" x="96" y="58" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-10-05: no recorded word count"/>
-<rect data-date="2026-10-06" data-state="unknown" x="96" y="74" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-10-06: no recorded word count"/>
-<rect data-date="2026-10-07" data-state="unknown" x="96" y="90" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-10-07: no recorded word count"/>
-<rect data-date="2026-10-08" data-state="unknown" x="96" y="106" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-10-08: no recorded word count"/>
-<rect data-date="2026-10-09" data-state="unknown" x="96" y="122" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-10-09: no recorded word count"/>
-<rect data-date="2026-10-10" data-state="unknown" x="96" y="138" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-10-10: no recorded word count"/>
-<rect data-date="2026-10-11" data-state="unknown" x="96" y="154" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-10-11: no recorded word count"/>
-<rect data-date="2026-10-12" data-state="unknown" x="112" y="58" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-10-12: no recorded word count"/>
-<rect data-date="2026-10-13" data-state="unknown" x="112" y="74" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-10-13: no recorded word count"/>
-<rect data-date="2026-10-14" data-state="unknown" x="112" y="90" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-10-14: no recorded word count"/>
-<rect data-date="2026-10-15" data-state="unknown" x="112" y="106" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-10-15: no recorded word count"/>
-<rect data-date="2026-10-16" data-words="59" data-state="recorded" x="112" y="122" width="12" height="12" rx="2" fill="#3e8455" stroke="#24302b" aria-label="2026-10-16: 59 words"/>
-<rect data-date="2026-10-17" data-words="30" data-state="recorded" x="112" y="138" width="12" height="12" rx="2" fill="#245b37" stroke="#24302b" aria-label="2026-10-17: 30 words"/>
-<rect data-date="2026-10-18" data-words="102" data-state="recorded" x="112" y="154" width="12" height="12" rx="2" fill="#7de39d" stroke="#24302b" aria-label="2026-10-18: 102 words"/>
-<rect data-date="2026-10-19" data-state="unknown" x="128" y="58" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-10-19: no recorded word count"/>
-<rect data-date="2026-10-20" data-words="103" data-state="recorded" x="128" y="74" width="12" height="12" rx="2" fill="#7de39d" stroke="#24302b" aria-label="2026-10-20: 103 words"/>
-<rect data-date="2026-10-21" data-words="72" data-state="recorded" x="128" y="90" width="12" height="12" rx="2" fill="#3e8455" stroke="#24302b" aria-label="2026-10-21: 72 words"/>
-<rect data-date="2026-10-22" data-words="54" data-state="recorded" x="128" y="106" width="12" height="12" rx="2" fill="#3e8455" stroke="#24302b" aria-label="2026-10-22: 54 words"/>
-<rect data-date="2026-10-23" data-words="69" data-state="recorded" x="128" y="122" width="12" height="12" rx="2" fill="#3e8455" stroke="#24302b" aria-label="2026-10-23: 69 words"/>
-<rect data-date="2026-10-24" data-words="98" data-state="recorded" x="128" y="138" width="12" height="12" rx="2" fill="#3e8455" stroke="#24302b" aria-label="2026-10-24: 98 words"/>
-<rect data-date="2026-10-25" data-words="59" data-state="recorded" x="128" y="154" width="12" height="12" rx="2" fill="#3e8455" stroke="#24302b" aria-label="2026-10-25: 59 words"/>
-<rect data-date="2026-10-26" data-words="45" data-state="recorded" x="144" y="58" width="12" height="12" rx="2" fill="#245b37" stroke="#24302b" aria-label="2026-10-26: 45 words"/>
-<rect data-date="2026-10-27" data-words="30" data-state="recorded" x="144" y="74" width="12" height="12" rx="2" fill="#245b37" stroke="#24302b" aria-label="2026-10-27: 30 words"/>
-<rect data-date="2026-10-28" data-words="0" data-state="recorded" x="144" y="90" width="12" height="12" rx="2" fill="#161b22" stroke="#24302b" aria-label="2026-10-28: 0 words"/>
-<rect data-date="2026-10-29" data-words="72" data-state="recorded" x="144" y="106" width="12" height="12" rx="2" fill="#3e8455" stroke="#24302b" aria-label="2026-10-29: 72 words"/>
-<rect data-date="2026-10-30" data-words="72" data-state="recorded" x="144" y="122" width="12" height="12" rx="2" fill="#3e8455" stroke="#24302b" aria-label="2026-10-30: 72 words"/>
-<rect data-date="2026-10-31" data-words="72" data-state="recorded" x="144" y="138" width="12" height="12" rx="2" fill="#3e8455" stroke="#24302b" aria-label="2026-10-31: 72 words"/>
-<rect data-date="2026-11-01" data-words="72" data-state="recorded" x="144" y="154" width="12" height="12" rx="2" fill="#3e8455" stroke="#24302b" aria-label="2026-11-01: 72 words"/>
-<rect data-date="2026-11-02" data-state="unknown" x="160" y="58" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-11-02: no recorded word count"/>
-<rect data-date="2026-11-03" data-state="unknown" x="160" y="74" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-11-03: no recorded word count"/>
-<rect data-date="2026-11-04" data-state="unknown" x="160" y="90" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-11-04: no recorded word count"/>
-<rect data-date="2026-11-05" data-state="unknown" x="160" y="106" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-11-05: no recorded word count"/>
-<rect data-date="2026-11-06" data-state="unknown" x="160" y="122" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-11-06: no recorded word count"/>
-<rect data-date="2026-11-07" data-state="unknown" x="160" y="138" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-11-07: no recorded word count"/>
-<rect data-date="2026-11-08" data-state="unknown" x="160" y="154" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-11-08: no recorded word count"/>
-<rect data-date="2026-11-09" data-state="unknown" x="176" y="58" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-11-09: no recorded word count"/>
-<rect data-date="2026-11-10" data-state="unknown" x="176" y="74" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-11-10: no recorded word count"/>
-<rect data-date="2026-11-11" data-state="unknown" x="176" y="90" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-11-11: no recorded word count"/>
-<rect data-date="2026-11-12" data-state="unknown" x="176" y="106" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-11-12: no recorded word count"/>
-<rect data-date="2026-11-13" data-state="unknown" x="176" y="122" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-11-13: no recorded word count"/>
-<rect data-date="2026-11-14" data-state="unknown" x="176" y="138" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-11-14: no recorded word count"/>
-<rect data-date="2026-11-15" data-state="unknown" x="176" y="154" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-11-15: no recorded word count"/>
-<rect data-date="2026-11-16" data-state="unknown" x="192" y="58" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-11-16: no recorded word count"/>
-<rect data-date="2026-11-17" data-state="unknown" x="192" y="74" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-11-17: no recorded word count"/>
-<rect data-date="2026-11-18" data-words="77" data-state="recorded" x="192" y="90" width="12" height="12" rx="2" fill="#3e8455" stroke="#24302b" aria-label="2026-11-18: 77 words"/>
-<rect data-date="2026-11-19" data-words="82" data-state="recorded" x="192" y="106" width="12" height="12" rx="2" fill="#3e8455" stroke="#24302b" aria-label="2026-11-19: 82 words"/>
-<rect data-date="2026-11-20" data-words="100" data-state="recorded" x="192" y="122" width="12" height="12" rx="2" fill="#3e8455" stroke="#24302b" aria-label="2026-11-20: 100 words"/>
-<rect data-date="2026-11-21" data-words="100" data-state="recorded" x="192" y="138" width="12" height="12" rx="2" fill="#3e8455" stroke="#24302b" aria-label="2026-11-21: 100 words"/>
-<rect data-date="2026-11-22" data-words="104" data-state="recorded" x="192" y="154" width="12" height="12" rx="2" fill="#7de39d" stroke="#24302b" aria-label="2026-11-22: 104 words"/>
-<rect data-date="2026-11-23" data-words="104" data-state="recorded" x="208" y="58" width="12" height="12" rx="2" fill="#7de39d" stroke="#24302b" aria-label="2026-11-23: 104 words"/>
-<rect data-date="2026-11-24" data-words="104" data-state="recorded" x="208" y="74" width="12" height="12" rx="2" fill="#7de39d" stroke="#24302b" aria-label="2026-11-24: 104 words"/>
-<rect data-date="2026-11-25" data-words="104" data-state="recorded" x="208" y="90" width="12" height="12" rx="2" fill="#7de39d" stroke="#24302b" aria-label="2026-11-25: 104 words"/>
-<rect data-date="2026-11-26" data-words="104" data-state="recorded" x="208" y="106" width="12" height="12" rx="2" fill="#7de39d" stroke="#24302b" aria-label="2026-11-26: 104 words"/>
-<rect data-date="2026-11-27" data-state="unknown" x="208" y="122" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-11-27: no recorded word count"/>
-<rect data-date="2026-11-28" data-words="104" data-state="recorded" x="208" y="138" width="12" height="12" rx="2" fill="#7de39d" stroke="#24302b" aria-label="2026-11-28: 104 words"/>
-<rect data-date="2026-11-29" data-words="104" data-state="recorded" x="208" y="154" width="12" height="12" rx="2" fill="#7de39d" stroke="#24302b" aria-label="2026-11-29: 104 words"/>
-<rect data-date="2026-11-30" data-words="104" data-state="recorded" x="224" y="58" width="12" height="12" rx="2" fill="#7de39d" stroke="#24302b" aria-label="2026-11-30: 104 words"/>
-<rect data-date="2026-12-01" data-state="unknown" x="224" y="74" width="12" height="12" rx="2" fill="#10161f" stroke="#30363d" stroke-dasharray="2 2" aria-label="2026-12-01: no recorded word count"/>
-<rect data-date="2026-12-02" data-state="future" x="224" y="90" width="12" height="12" rx="2" fill="#0d1117" stroke="#30363d" aria-label="2026-12-02: future day"/>
-<rect data-date="2026-12-03" data-state="future" x="224" y="106" width="12" height="12" rx="2" fill="#0d1117" stroke="#30363d" aria-label="2026-12-03: future day"/>
-<rect data-date="2026-12-04" data-state="future" x="224" y="122" width="12" height="12" rx="2" fill="#0d1117" stroke="#30363d" aria-label="2026-12-04: future day"/>
-<rect data-date="2026-12-05" data-state="future" x="224" y="138" width="12" height="12" rx="2" fill="#0d1117" stroke="#30363d" aria-label="2026-12-05: future day"/>
-<rect data-date="2026-12-06" data-state="future" x="224" y="154" width="12" height="12" rx="2" fill="#0d1117" stroke="#30363d" aria-label="2026-12-06: future day"/>
-<rect data-date="2026-12-07" data-state="future" x="240" y="58" width="12" height="12" rx="2" fill="#0d1117" stroke="#30363d" aria-label="2026-12-07: future day"/>
-<rect data-date="2026-12-08" data-state="future" x="240" y="74" width="12" height="12" rx="2" fill="#0d1117" stroke="#30363d" aria-label="2026-12-08: future day"/>
-<rect data-date="2026-12-09" data-state="future" x="240" y="90" width="12" height="12" rx="2" fill="#0d1117" stroke="#30363d" aria-label="2026-12-09: future day"/>
-<rect data-date="2026-12-10" data-state="future" x="240" y="106" width="12" height="12" rx="2" fill="#0d1117" stroke="#30363d" aria-label="2026-12-10: future day"/>
-<rect data-date="2026-12-11" data-state="future" x="240" y="122" width="12" height="12" rx="2" fill="#0d1117" stroke="#30363d" aria-label="2026-12-11: future day"/>
-<rect data-date="2026-12-12" data-state="future" x="240" y="138" width="12" height="12" rx="2" fill="#0d1117" stroke="#30363d" aria-label="2026-12-12: future day"/>
-<rect data-date="2026-12-13" data-state="future" x="240" y="154" width="12" height="12" rx="2" fill="#0d1117" stroke="#30363d" aria-label="2026-12-13: future day"/>
-<rect data-date="2026-12-14" data-state="future" x="256" y="58" width="12" height="12" rx="2" fill="#0d1117" stroke="#30363d" aria-label="2026-12-14: future day"/>
-<rect data-date="2026-12-15" data-state="future" x="256" y="74" width="12" height="12" rx="2" fill="#0d1117" stroke="#30363d" aria-label="2026-12-15: future day"/>
-<rect data-date="2026-12-16" data-state="future" x="256" y="90" width="12" height="12" rx="2" fill="#0d1117" stroke="#30363d" aria-label="2026-12-16: future day"/>
-<rect data-date="2026-12-17" data-state="future" x="256" y="106" width="12" height="12" rx="2" fill="#0d1117" stroke="#30363d" aria-label="2026-12-17: future day"/>
-<rect data-date="2026-12-18" data-state="future" x="256" y="122" width="12" height="12" rx="2" fill="#0d1117" stroke="#30363d" aria-label="2026-12-18: future day"/>
-<rect data-date="2026-12-19" data-state="future" x="256" y="138" width="12" height="12" rx="2" fill="#0d1117" stroke="#30363d" aria-label="2026-12-19: future day"/>
-<rect data-date="2026-12-20" data-state="future" x="256" y="154" width="12" height="12" rx="2" fill="#0d1117" stroke="#30363d" aria-label="2026-12-20: future day"/>
-<rect data-date="2026-12-21" data-state="future" x="272" y="58" width="12" height="12" rx="2" fill="#0d1117" stroke="#30363d" aria-label="2026-12-21: future day"/>
-<rect data-date="2026-12-22" data-state="future" x="272" y="74" width="12" height="12" rx="2" fill="#0d1117" stroke="#30363d" aria-label="2026-12-22: future day"/>
-<rect data-date="2026-12-23" data-state="future" x="272" y="90" width="12" height="12" rx="2" fill="#0d1117" stroke="#30363d" aria-label="2026-12-23: future day"/>
-<rect data-date="2026-12-24" data-state="future" x="272" y="106" width="12" height="12" rx="2" fill="#0d1117" stroke="#30363d" aria-label="2026-12-24: future day"/>
-<rect data-date="2026-12-25" data-state="future" x="272" y="122" width="12" height="12" rx="2" fill="#0d1117" stroke="#30363d" aria-label="2026-12-25: future day"/>
-<rect data-date="2026-12-26" data-state="future" x="272" y="138" width="12" height="12" rx="2" fill="#0d1117" stroke="#30363d" aria-label="2026-12-26: future day"/>
-<rect data-date="2026-12-27" data-state="future" x="272" y="154" width="12" height="12" rx="2" fill="#0d1117" stroke="#30363d" aria-label="2026-12-27: future day"/>
-<rect data-date="2026-12-28" data-state="future" x="288" y="58" width="12" height="12" rx="2" fill="#0d1117" stroke="#30363d" aria-label="2026-12-28: future day"/>
-<rect data-date="2026-12-29" data-state="future" x="288" y="74" width="12" height="12" rx="2" fill="#0d1117" stroke="#30363d" aria-label="2026-12-29: future day"/>
-<rect data-date="2026-12-30" data-state="future" x="288" y="90" width="12" height="12" rx="2" fill="#0d1117" stroke="#30363d" aria-label="2026-12-30: future day"/>
-<rect data-date="2026-12-31" data-state="future" x="288" y="106" width="12" height="12" rx="2" fill="#0d1117" stroke="#30363d" aria-label="2026-12-31: future day"/>
-<rect x="16" y="184" width="11" height="11" rx="2" fill="#161b22" stroke="#24302b"/>
-<text x="32" y="194" font-size="10">0</text>
-<rect x="81" y="184" width="11" height="11" rx="2" fill="#163525" stroke="#24302b"/>
-<text x="97" y="194" font-size="10">1–25</text>
-<rect x="146" y="184" width="11" height="11" rx="2" fill="#245b37" stroke="#24302b"/>
-<text x="162" y="194" font-size="10">26–50</text>
-<rect x="211" y="184" width="11" height="11" rx="2" fill="#3e8455" stroke="#24302b"/>
-<text x="227" y="194" font-size="10">51–100</text>
-<rect x="276" y="184" width="11" height="11" rx="2" fill="#7de39d" stroke="#24302b"/>
-<text x="292" y="194" font-size="10">101+</text>
+<text x="24" y="32" font-size="16">Words per day</text>
+<text x="576" y="32" font-size="11" fill="#b6c2d2" text-anchor="end">Sep – Dec 2026</text>
+<text x="69" y="58" font-size="11" fill="#b6c2d2">Sep</text>
+<text x="173" y="58" font-size="11" fill="#b6c2d2">Oct</text>
+<text x="277" y="58" font-size="11" fill="#b6c2d2">Nov</text>
+<text x="407" y="58" font-size="11" fill="#b6c2d2">Dec</text>
+<rect data-date="2026-09-01" data-state="unknown" x="69" y="98" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-09-01: no recorded word count"/>
+<rect data-date="2026-09-02" data-state="unknown" x="69" y="124" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-09-02: no recorded word count"/>
+<rect data-date="2026-09-03" data-state="unknown" x="69" y="150" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-09-03: no recorded word count"/>
+<rect data-date="2026-09-04" data-state="unknown" x="69" y="176" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-09-04: no recorded word count"/>
+<rect data-date="2026-09-05" data-state="unknown" x="69" y="202" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-09-05: no recorded word count"/>
+<rect data-date="2026-09-06" data-state="unknown" x="69" y="228" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-09-06: no recorded word count"/>
+<rect data-date="2026-09-07" data-state="unknown" x="95" y="72" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-09-07: no recorded word count"/>
+<rect data-date="2026-09-08" data-state="unknown" x="95" y="98" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-09-08: no recorded word count"/>
+<rect data-date="2026-09-09" data-state="unknown" x="95" y="124" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-09-09: no recorded word count"/>
+<rect data-date="2026-09-10" data-state="unknown" x="95" y="150" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-09-10: no recorded word count"/>
+<rect data-date="2026-09-11" data-state="unknown" x="95" y="176" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-09-11: no recorded word count"/>
+<rect data-date="2026-09-12" data-state="unknown" x="95" y="202" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-09-12: no recorded word count"/>
+<rect data-date="2026-09-13" data-state="unknown" x="95" y="228" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-09-13: no recorded word count"/>
+<rect data-date="2026-09-14" data-state="unknown" x="121" y="72" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-09-14: no recorded word count"/>
+<rect data-date="2026-09-15" data-state="unknown" x="121" y="98" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-09-15: no recorded word count"/>
+<rect data-date="2026-09-16" data-state="unknown" x="121" y="124" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-09-16: no recorded word count"/>
+<rect data-date="2026-09-17" data-state="unknown" x="121" y="150" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-09-17: no recorded word count"/>
+<rect data-date="2026-09-18" data-state="unknown" x="121" y="176" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-09-18: no recorded word count"/>
+<rect data-date="2026-09-19" data-state="unknown" x="121" y="202" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-09-19: no recorded word count"/>
+<rect data-date="2026-09-20" data-state="unknown" x="121" y="228" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-09-20: no recorded word count"/>
+<rect data-date="2026-09-21" data-state="unknown" x="147" y="72" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-09-21: no recorded word count"/>
+<rect data-date="2026-09-22" data-state="unknown" x="147" y="98" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-09-22: no recorded word count"/>
+<rect data-date="2026-09-23" data-state="unknown" x="147" y="124" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-09-23: no recorded word count"/>
+<rect data-date="2026-09-24" data-state="unknown" x="147" y="150" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-09-24: no recorded word count"/>
+<rect data-date="2026-09-25" data-state="unknown" x="147" y="176" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-09-25: no recorded word count"/>
+<rect data-date="2026-09-26" data-state="unknown" x="147" y="202" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-09-26: no recorded word count"/>
+<rect data-date="2026-09-27" data-state="unknown" x="147" y="228" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-09-27: no recorded word count"/>
+<rect data-date="2026-09-28" data-state="unknown" x="173" y="72" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-09-28: no recorded word count"/>
+<rect data-date="2026-09-29" data-state="unknown" x="173" y="98" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-09-29: no recorded word count"/>
+<rect data-date="2026-09-30" data-state="unknown" x="173" y="124" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-09-30: no recorded word count"/>
+<rect data-date="2026-10-01" data-state="unknown" x="173" y="150" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-10-01: no recorded word count"/>
+<rect data-date="2026-10-02" data-state="unknown" x="173" y="176" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-10-02: no recorded word count"/>
+<rect data-date="2026-10-03" data-state="unknown" x="173" y="202" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-10-03: no recorded word count"/>
+<rect data-date="2026-10-04" data-state="unknown" x="173" y="228" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-10-04: no recorded word count"/>
+<rect data-date="2026-10-05" data-state="unknown" x="199" y="72" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-10-05: no recorded word count"/>
+<rect data-date="2026-10-06" data-state="unknown" x="199" y="98" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-10-06: no recorded word count"/>
+<rect data-date="2026-10-07" data-state="unknown" x="199" y="124" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-10-07: no recorded word count"/>
+<rect data-date="2026-10-08" data-state="unknown" x="199" y="150" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-10-08: no recorded word count"/>
+<rect data-date="2026-10-09" data-state="unknown" x="199" y="176" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-10-09: no recorded word count"/>
+<rect data-date="2026-10-10" data-state="unknown" x="199" y="202" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-10-10: no recorded word count"/>
+<rect data-date="2026-10-11" data-state="unknown" x="199" y="228" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-10-11: no recorded word count"/>
+<rect data-date="2026-10-12" data-state="unknown" x="225" y="72" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-10-12: no recorded word count"/>
+<rect data-date="2026-10-13" data-state="unknown" x="225" y="98" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-10-13: no recorded word count"/>
+<rect data-date="2026-10-14" data-state="unknown" x="225" y="124" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-10-14: no recorded word count"/>
+<rect data-date="2026-10-15" data-state="unknown" x="225" y="150" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-10-15: no recorded word count"/>
+<rect data-date="2026-10-16" data-words="59" data-state="recorded" x="225" y="176" width="20" height="20" rx="2" fill="#3e8455" stroke="#24302b" stroke-width="0.7" aria-label="2026-10-16: 59 words"/>
+<rect data-date="2026-10-17" data-words="30" data-state="recorded" x="225" y="202" width="20" height="20" rx="2" fill="#245b37" stroke="#24302b" stroke-width="0.7" aria-label="2026-10-17: 30 words"/>
+<rect data-date="2026-10-18" data-words="102" data-state="recorded" x="225" y="228" width="20" height="20" rx="2" fill="#7de39d" stroke="#24302b" stroke-width="0.7" aria-label="2026-10-18: 102 words"/>
+<rect data-date="2026-10-19" data-state="unknown" x="251" y="72" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-10-19: no recorded word count"/>
+<rect data-date="2026-10-20" data-words="103" data-state="recorded" x="251" y="98" width="20" height="20" rx="2" fill="#7de39d" stroke="#24302b" stroke-width="0.7" aria-label="2026-10-20: 103 words"/>
+<rect data-date="2026-10-21" data-words="72" data-state="recorded" x="251" y="124" width="20" height="20" rx="2" fill="#3e8455" stroke="#24302b" stroke-width="0.7" aria-label="2026-10-21: 72 words"/>
+<rect data-date="2026-10-22" data-words="54" data-state="recorded" x="251" y="150" width="20" height="20" rx="2" fill="#3e8455" stroke="#24302b" stroke-width="0.7" aria-label="2026-10-22: 54 words"/>
+<rect data-date="2026-10-23" data-words="69" data-state="recorded" x="251" y="176" width="20" height="20" rx="2" fill="#3e8455" stroke="#24302b" stroke-width="0.7" aria-label="2026-10-23: 69 words"/>
+<rect data-date="2026-10-24" data-words="98" data-state="recorded" x="251" y="202" width="20" height="20" rx="2" fill="#3e8455" stroke="#24302b" stroke-width="0.7" aria-label="2026-10-24: 98 words"/>
+<rect data-date="2026-10-25" data-words="59" data-state="recorded" x="251" y="228" width="20" height="20" rx="2" fill="#3e8455" stroke="#24302b" stroke-width="0.7" aria-label="2026-10-25: 59 words"/>
+<rect data-date="2026-10-26" data-words="45" data-state="recorded" x="277" y="72" width="20" height="20" rx="2" fill="#245b37" stroke="#24302b" stroke-width="0.7" aria-label="2026-10-26: 45 words"/>
+<rect data-date="2026-10-27" data-words="30" data-state="recorded" x="277" y="98" width="20" height="20" rx="2" fill="#245b37" stroke="#24302b" stroke-width="0.7" aria-label="2026-10-27: 30 words"/>
+<rect data-date="2026-10-28" data-words="0" data-state="recorded" x="277" y="124" width="20" height="20" rx="2" fill="#161b22" stroke="#24302b" stroke-width="0.7" aria-label="2026-10-28: 0 words"/>
+<rect data-date="2026-10-29" data-words="72" data-state="recorded" x="277" y="150" width="20" height="20" rx="2" fill="#3e8455" stroke="#24302b" stroke-width="0.7" aria-label="2026-10-29: 72 words"/>
+<rect data-date="2026-10-30" data-words="72" data-state="recorded" x="277" y="176" width="20" height="20" rx="2" fill="#3e8455" stroke="#24302b" stroke-width="0.7" aria-label="2026-10-30: 72 words"/>
+<rect data-date="2026-10-31" data-words="72" data-state="recorded" x="277" y="202" width="20" height="20" rx="2" fill="#3e8455" stroke="#24302b" stroke-width="0.7" aria-label="2026-10-31: 72 words"/>
+<rect data-date="2026-11-01" data-words="72" data-state="recorded" x="277" y="228" width="20" height="20" rx="2" fill="#3e8455" stroke="#24302b" stroke-width="0.7" aria-label="2026-11-01: 72 words"/>
+<rect data-date="2026-11-02" data-state="unknown" x="303" y="72" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-11-02: no recorded word count"/>
+<rect data-date="2026-11-03" data-state="unknown" x="303" y="98" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-11-03: no recorded word count"/>
+<rect data-date="2026-11-04" data-state="unknown" x="303" y="124" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-11-04: no recorded word count"/>
+<rect data-date="2026-11-05" data-state="unknown" x="303" y="150" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-11-05: no recorded word count"/>
+<rect data-date="2026-11-06" data-state="unknown" x="303" y="176" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-11-06: no recorded word count"/>
+<rect data-date="2026-11-07" data-state="unknown" x="303" y="202" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-11-07: no recorded word count"/>
+<rect data-date="2026-11-08" data-state="unknown" x="303" y="228" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-11-08: no recorded word count"/>
+<rect data-date="2026-11-09" data-state="unknown" x="329" y="72" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-11-09: no recorded word count"/>
+<rect data-date="2026-11-10" data-state="unknown" x="329" y="98" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-11-10: no recorded word count"/>
+<rect data-date="2026-11-11" data-state="unknown" x="329" y="124" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-11-11: no recorded word count"/>
+<rect data-date="2026-11-12" data-state="unknown" x="329" y="150" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-11-12: no recorded word count"/>
+<rect data-date="2026-11-13" data-state="unknown" x="329" y="176" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-11-13: no recorded word count"/>
+<rect data-date="2026-11-14" data-state="unknown" x="329" y="202" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-11-14: no recorded word count"/>
+<rect data-date="2026-11-15" data-state="unknown" x="329" y="228" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-11-15: no recorded word count"/>
+<rect data-date="2026-11-16" data-state="unknown" x="355" y="72" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-11-16: no recorded word count"/>
+<rect data-date="2026-11-17" data-state="unknown" x="355" y="98" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-11-17: no recorded word count"/>
+<rect data-date="2026-11-18" data-words="77" data-state="recorded" x="355" y="124" width="20" height="20" rx="2" fill="#3e8455" stroke="#24302b" stroke-width="0.7" aria-label="2026-11-18: 77 words"/>
+<rect data-date="2026-11-19" data-words="82" data-state="recorded" x="355" y="150" width="20" height="20" rx="2" fill="#3e8455" stroke="#24302b" stroke-width="0.7" aria-label="2026-11-19: 82 words"/>
+<rect data-date="2026-11-20" data-words="100" data-state="recorded" x="355" y="176" width="20" height="20" rx="2" fill="#3e8455" stroke="#24302b" stroke-width="0.7" aria-label="2026-11-20: 100 words"/>
+<rect data-date="2026-11-21" data-words="100" data-state="recorded" x="355" y="202" width="20" height="20" rx="2" fill="#3e8455" stroke="#24302b" stroke-width="0.7" aria-label="2026-11-21: 100 words"/>
+<rect data-date="2026-11-22" data-words="104" data-state="recorded" x="355" y="228" width="20" height="20" rx="2" fill="#7de39d" stroke="#24302b" stroke-width="0.7" aria-label="2026-11-22: 104 words"/>
+<rect data-date="2026-11-23" data-words="104" data-state="recorded" x="381" y="72" width="20" height="20" rx="2" fill="#7de39d" stroke="#24302b" stroke-width="0.7" aria-label="2026-11-23: 104 words"/>
+<rect data-date="2026-11-24" data-words="104" data-state="recorded" x="381" y="98" width="20" height="20" rx="2" fill="#7de39d" stroke="#24302b" stroke-width="0.7" aria-label="2026-11-24: 104 words"/>
+<rect data-date="2026-11-25" data-words="104" data-state="recorded" x="381" y="124" width="20" height="20" rx="2" fill="#7de39d" stroke="#24302b" stroke-width="0.7" aria-label="2026-11-25: 104 words"/>
+<rect data-date="2026-11-26" data-words="104" data-state="recorded" x="381" y="150" width="20" height="20" rx="2" fill="#7de39d" stroke="#24302b" stroke-width="0.7" aria-label="2026-11-26: 104 words"/>
+<rect data-date="2026-11-27" data-state="unknown" x="381" y="176" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-11-27: no recorded word count"/>
+<rect data-date="2026-11-28" data-words="104" data-state="recorded" x="381" y="202" width="20" height="20" rx="2" fill="#7de39d" stroke="#24302b" stroke-width="0.7" aria-label="2026-11-28: 104 words"/>
+<rect data-date="2026-11-29" data-words="104" data-state="recorded" x="381" y="228" width="20" height="20" rx="2" fill="#7de39d" stroke="#24302b" stroke-width="0.7" aria-label="2026-11-29: 104 words"/>
+<rect data-date="2026-11-30" data-words="104" data-state="recorded" x="407" y="72" width="20" height="20" rx="2" fill="#7de39d" stroke="#24302b" stroke-width="0.7" aria-label="2026-11-30: 104 words"/>
+<rect data-date="2026-12-01" data-state="unknown" x="407" y="98" width="20" height="20" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-12-01: no recorded word count"/>
+<rect data-date="2026-12-02" data-state="future" x="407" y="124" width="20" height="20" rx="2" fill="#0d1117" stroke="#30363d" stroke-width="0.7" aria-label="2026-12-02: future day"/>
+<rect data-date="2026-12-03" data-state="future" x="407" y="150" width="20" height="20" rx="2" fill="#0d1117" stroke="#30363d" stroke-width="0.7" aria-label="2026-12-03: future day"/>
+<rect data-date="2026-12-04" data-state="future" x="407" y="176" width="20" height="20" rx="2" fill="#0d1117" stroke="#30363d" stroke-width="0.7" aria-label="2026-12-04: future day"/>
+<rect data-date="2026-12-05" data-state="future" x="407" y="202" width="20" height="20" rx="2" fill="#0d1117" stroke="#30363d" stroke-width="0.7" aria-label="2026-12-05: future day"/>
+<rect data-date="2026-12-06" data-state="future" x="407" y="228" width="20" height="20" rx="2" fill="#0d1117" stroke="#30363d" stroke-width="0.7" aria-label="2026-12-06: future day"/>
+<rect data-date="2026-12-07" data-state="future" x="433" y="72" width="20" height="20" rx="2" fill="#0d1117" stroke="#30363d" stroke-width="0.7" aria-label="2026-12-07: future day"/>
+<rect data-date="2026-12-08" data-state="future" x="433" y="98" width="20" height="20" rx="2" fill="#0d1117" stroke="#30363d" stroke-width="0.7" aria-label="2026-12-08: future day"/>
+<rect data-date="2026-12-09" data-state="future" x="433" y="124" width="20" height="20" rx="2" fill="#0d1117" stroke="#30363d" stroke-width="0.7" aria-label="2026-12-09: future day"/>
+<rect data-date="2026-12-10" data-state="future" x="433" y="150" width="20" height="20" rx="2" fill="#0d1117" stroke="#30363d" stroke-width="0.7" aria-label="2026-12-10: future day"/>
+<rect data-date="2026-12-11" data-state="future" x="433" y="176" width="20" height="20" rx="2" fill="#0d1117" stroke="#30363d" stroke-width="0.7" aria-label="2026-12-11: future day"/>
+<rect data-date="2026-12-12" data-state="future" x="433" y="202" width="20" height="20" rx="2" fill="#0d1117" stroke="#30363d" stroke-width="0.7" aria-label="2026-12-12: future day"/>
+<rect data-date="2026-12-13" data-state="future" x="433" y="228" width="20" height="20" rx="2" fill="#0d1117" stroke="#30363d" stroke-width="0.7" aria-label="2026-12-13: future day"/>
+<rect data-date="2026-12-14" data-state="future" x="459" y="72" width="20" height="20" rx="2" fill="#0d1117" stroke="#30363d" stroke-width="0.7" aria-label="2026-12-14: future day"/>
+<rect data-date="2026-12-15" data-state="future" x="459" y="98" width="20" height="20" rx="2" fill="#0d1117" stroke="#30363d" stroke-width="0.7" aria-label="2026-12-15: future day"/>
+<rect data-date="2026-12-16" data-state="future" x="459" y="124" width="20" height="20" rx="2" fill="#0d1117" stroke="#30363d" stroke-width="0.7" aria-label="2026-12-16: future day"/>
+<rect data-date="2026-12-17" data-state="future" x="459" y="150" width="20" height="20" rx="2" fill="#0d1117" stroke="#30363d" stroke-width="0.7" aria-label="2026-12-17: future day"/>
+<rect data-date="2026-12-18" data-state="future" x="459" y="176" width="20" height="20" rx="2" fill="#0d1117" stroke="#30363d" stroke-width="0.7" aria-label="2026-12-18: future day"/>
+<rect data-date="2026-12-19" data-state="future" x="459" y="202" width="20" height="20" rx="2" fill="#0d1117" stroke="#30363d" stroke-width="0.7" aria-label="2026-12-19: future day"/>
+<rect data-date="2026-12-20" data-state="future" x="459" y="228" width="20" height="20" rx="2" fill="#0d1117" stroke="#30363d" stroke-width="0.7" aria-label="2026-12-20: future day"/>
+<rect data-date="2026-12-21" data-state="future" x="485" y="72" width="20" height="20" rx="2" fill="#0d1117" stroke="#30363d" stroke-width="0.7" aria-label="2026-12-21: future day"/>
+<rect data-date="2026-12-22" data-state="future" x="485" y="98" width="20" height="20" rx="2" fill="#0d1117" stroke="#30363d" stroke-width="0.7" aria-label="2026-12-22: future day"/>
+<rect data-date="2026-12-23" data-state="future" x="485" y="124" width="20" height="20" rx="2" fill="#0d1117" stroke="#30363d" stroke-width="0.7" aria-label="2026-12-23: future day"/>
+<rect data-date="2026-12-24" data-state="future" x="485" y="150" width="20" height="20" rx="2" fill="#0d1117" stroke="#30363d" stroke-width="0.7" aria-label="2026-12-24: future day"/>
+<rect data-date="2026-12-25" data-state="future" x="485" y="176" width="20" height="20" rx="2" fill="#0d1117" stroke="#30363d" stroke-width="0.7" aria-label="2026-12-25: future day"/>
+<rect data-date="2026-12-26" data-state="future" x="485" y="202" width="20" height="20" rx="2" fill="#0d1117" stroke="#30363d" stroke-width="0.7" aria-label="2026-12-26: future day"/>
+<rect data-date="2026-12-27" data-state="future" x="485" y="228" width="20" height="20" rx="2" fill="#0d1117" stroke="#30363d" stroke-width="0.7" aria-label="2026-12-27: future day"/>
+<rect data-date="2026-12-28" data-state="future" x="511" y="72" width="20" height="20" rx="2" fill="#0d1117" stroke="#30363d" stroke-width="0.7" aria-label="2026-12-28: future day"/>
+<rect data-date="2026-12-29" data-state="future" x="511" y="98" width="20" height="20" rx="2" fill="#0d1117" stroke="#30363d" stroke-width="0.7" aria-label="2026-12-29: future day"/>
+<rect data-date="2026-12-30" data-state="future" x="511" y="124" width="20" height="20" rx="2" fill="#0d1117" stroke="#30363d" stroke-width="0.7" aria-label="2026-12-30: future day"/>
+<rect data-date="2026-12-31" data-state="future" x="511" y="150" width="20" height="20" rx="2" fill="#0d1117" stroke="#30363d" stroke-width="0.7" aria-label="2026-12-31: future day"/>
+<rect x="140" y="272" width="11" height="11" rx="2" fill="#161b22" stroke="#24302b" stroke-width="0.7"/>
+<text x="156" y="282" font-size="10" fill="#b6c2d2">0</text>
+<rect x="205" y="272" width="11" height="11" rx="2" fill="#163525" stroke="#24302b" stroke-width="0.7"/>
+<text x="221" y="282" font-size="10" fill="#b6c2d2">1–25</text>
+<rect x="270" y="272" width="11" height="11" rx="2" fill="#245b37" stroke="#24302b" stroke-width="0.7"/>
+<text x="286" y="282" font-size="10" fill="#b6c2d2">26–50</text>
+<rect x="335" y="272" width="11" height="11" rx="2" fill="#3e8455" stroke="#24302b" stroke-width="0.7"/>
+<text x="351" y="282" font-size="10" fill="#b6c2d2">51–100</text>
+<rect x="400" y="272" width="11" height="11" rx="2" fill="#7de39d" stroke="#24302b" stroke-width="0.7"/>
+<text x="416" y="282" font-size="10" fill="#b6c2d2">101+</text>
 </g>
 </svg>
