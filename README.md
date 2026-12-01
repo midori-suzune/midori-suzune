@@ -26,7 +26,7 @@
 <img src="assets/english-study-chart/english-study-chart.svg" width="600" alt="English study over the last 7 days" />
 <br />
 <br />
-<img src="assets/openquiz-heatmap.svg?v=4" width="600" alt="Daily OpenQuiz vocabulary heatmap for the current month and three previous months" />
+<img src="assets/openquiz-heatmap.svg?v=5" width="600" alt="Daily OpenQuiz vocabulary heatmap for the current month and three previous months" />
 </div>
 
 <h2 align="center"> 📚 Fluent English When ? 📚 </h2>
