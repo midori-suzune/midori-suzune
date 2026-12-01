@@ -70,6 +70,24 @@ Date        Day          Time             Words
         with self.assertRaisesRegex(ValueError, "Invalid OPENQUIZ_DAYS"):
             updater.read_days(readme, date(2026, 10, 26))
 
+    def test_observed_records_preserve_zero_and_missing_metrics_over_legacy_rows(self):
+        readme = self.readme.replace(
+            "<!-- OPENQUIZ_STATS:END -->",
+            '<!-- OPENQUIZ_RECORDS:{"2026-10-25":[null,0],"2026-10-26":[2,null],"2026-09-01":[60,50]} -->\n<!-- OPENQUIZ_STATS:END -->',
+        )
+        recorded, _ = updater.read_activity(readme)
+        self.assertEqual(recorded[date(2026, 10, 25)], {"minutes": None, "words": 0})
+        self.assertEqual(recorded[date(2026, 10, 26)], {"minutes": 2, "words": None})
+        self.assertEqual(recorded[date(2026, 9, 1)]["words"], 50)
+
+    def test_malformed_observed_record_fails_without_legacy_fallback(self):
+        for payload in ('{"2026-02-30":[1,2]}', '{"2026-10-25":[true,2]}',
+                        '{"2026-10-25":[0,-2]}', '{"2026-10-25":[null,null]}'):
+            readme = self.readme.replace("<!-- OPENQUIZ_STATS:END -->",
+                                        f"<!-- OPENQUIZ_RECORDS:{payload} -->\n<!-- OPENQUIZ_STATS:END -->")
+            with self.subTest(payload=payload), self.assertRaises(ValueError):
+                updater.read_activity(readme)
+
     def test_chart_expands_axis_and_sums_recorded_days(self):
         days, streak = updater.read_days(self.readme, date(2026, 10, 26))
         svg = chart.build({"days": days, "longest_streak_days": streak})
@@ -159,55 +177,6 @@ Date        Day          Time             Words
         self.assertEqual(days[-2]["minutes"], 281)
         self.assertIn("4h41", chart.build({"days": days, "longest_streak_days": 65}))
 
-    def test_monthly_history_limits_calendar_months_across_year_boundary(self):
-        archive = {
-            "2026-09-01": [60, 1],
-            "2026-10-01": [60, 2],
-            "2026-11-01": [60, 3],
-            "2026-12-01": [60, 4],
-            "2027-01-01": [60, 5],
-            "2027-02-01": [60, 6],
-            "2027-03-01": [60, 7],
-        }
-        rows = updater.monthly_history(archive, date(2027, 2, 1))
-        self.assertEqual([row["name"] for row in rows], ["Oct", "Nov", "Dec", "Jan"])
-        del archive["2026-12-01"], archive["2027-01-01"]
-        rows = updater.monthly_history(archive, date(2027, 2, 1))
-        self.assertEqual([row["words"] for row in rows], [2, 3, None, None])
-
-    def test_monthly_samples_roll_off_and_real_data_replaces_a_sample(self):
-        archive = {"2026-08-01": [45, 7], "2026-10-01": [2314, 937], "2026-11-01": [90, 30]}
-        rows = updater.monthly_history(archive, date(2026, 11, 30))
-        self.assertEqual([row["name"] for row in rows], ["Jul", "Aug", "Sep", "Oct"])
-        self.assertEqual([row["sample"] for row in rows], [True, False, True, False])
-        self.assertEqual(rows[1]["minutes"], 45)
-        rows = updater.monthly_history(archive, date(2026, 12, 1))
-        self.assertEqual([row["name"] for row in rows], ["Aug", "Sep", "Oct", "Nov"])
-        self.assertEqual(rows[-1]["words"], 30)
-
-    def test_line_chart_keeps_axis_labels_clean_and_scales_the_axes(self):
-        rows = updater.monthly_history({"2026-10-01": [2314, 937]}, date(2026, 11, 24))
-        svg = updater.build_monthly_chart(rows)
-        self.assertIn('viewBox="0 0 1120 290"', svg)
-        self.assertIn('class="heading" x="286" y="33" text-anchor="middle">Time<', svg)
-        self.assertIn('class="heading" x="876" y="33" text-anchor="middle">Words<', svg)
-        self.assertNotIn("🗂️ OpenQuiz History", svg)
-        self.assertIn(">20h<", svg)
-        self.assertIn(">60h<", svg)
-        for tick in ("0", "500", "1,000", "1,500"):
-            self.assertIn(f">{tick}<", svg)
-        self.assertNotIn(">1,600<", svg)
-        self.assertIn(">Oct: 38h 34m<", svg)
-        self.assertIn(">Jul<", svg)
-        self.assertNotIn(">Jul*<", svg)
-        self.assertNotIn("Sample data", svg)
-        self.assertIn(">Jul: 24h 50m (sample)<", svg)
-        rows = updater.monthly_history({"2027-02-01": [2314, 937]}, date(2027, 3, 1))
-        svg = updater.build_monthly_chart(rows)
-        self.assertIn(">40h<", svg)
-        self.assertNotIn("Sample data", svg)
-        self.assertNotIn('<path class="trend"', svg)
-
     def test_history_updates_daily_samples_and_preserves_missing_metrics(self):
         archive = {"2026-10-25": [50, 1000]}
         samples = {
@@ -217,9 +186,7 @@ Date        Day          Time             Words
         }
         updater.merge_history(archive, samples)
         updater.merge_history(archive, samples)
-        self.assertEqual(archive, {"2026-10-25": [60, 1000], "2026-10-26": [30, 0]})
-        oct_stats = updater.monthly_history(archive, date(2026, 11, 1))[-1]
-        self.assertEqual(oct_stats, {"name": "Oct", "minutes": 90, "words": 1000, "sample": False})
+        self.assertEqual(archive, {"2026-10-25": [60, 1000], "2026-10-26": [30, 0], "2026-10-27": [0, 0]})
 
     def test_history_update_leaves_the_activity_section_intact(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -235,8 +202,29 @@ Date        Day          Time             Words
                 updater.update_history(date(2026, 11, 1))
             self.assertEqual(readme_path.read_text(encoding="utf-8"), original_readme)
             self.assertEqual(svg_path.read_text(encoding="utf-8"), svg)
-            self.assertIn("OpenQuiz History", svg)
+            self.assertIn("Words per day", svg)
             self.assertIn("Oct", svg)
+
+    def test_archive_keeps_explicit_zero_and_old_years_without_accepting_legacy_placeholders(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "assets").mkdir()
+            archive_path = root / "assets/openquiz-history.json"
+            archive_path.write_text(json.dumps({"2025-12-31": [60, 20]}))
+            readme_path = root / "README.md"
+            with patch.object(updater, "ROOT", root):
+                readme_path.write_text(self.readme, encoding="utf-8")
+                updater.update_history(date(2026, 10, 26))
+                self.assertNotIn("2026-10-26", json.loads(archive_path.read_text()))
+                readme_path.write_text(self.readme.replace(
+                    "<!-- OPENQUIZ_STATS:END -->",
+                    '<!-- OPENQUIZ_RECORDS:{"2026-10-26":[null,0]} -->\n<!-- OPENQUIZ_STATS:END -->',
+                ), encoding="utf-8")
+                updater.update_history(date(2026, 10, 26))
+            archive = json.loads(archive_path.read_text())
+            self.assertEqual(archive["2026-10-26"], [None, 0])
+            self.assertEqual(archive["2025-12-31"], [60, 20])
+            self.assertEqual(archive["2026-10-25"], [335, 59])
 
 
 if __name__ == "__main__":

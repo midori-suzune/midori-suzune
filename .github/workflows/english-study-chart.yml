@@ -9,7 +9,8 @@ on:
       - .github/workflows/reset-openquiz-stats.yml
       - scripts/reset-openquiz-stats.js
       - scripts/update-english-study-chart.py
-      - scripts/openquiz_monthly_chart.py
+      - scripts/openquiz_heatmap.py
+      - assets/openquiz-history.json
       - assets/english-study-chart/build_card.py
   workflow_run:
     # Bot commits using GITHUB_TOKEN do not trigger a push workflow.
@@ -49,7 +50,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Refresh stale summaries, chart and monthly history
+      - name: Refresh stale summaries, weekly chart and daily heatmap
         run: |
           git pull --ff-only origin master
           node scripts/reset-openquiz-stats.js
@@ -57,7 +58,7 @@ jobs:
 
       - name: Commit updated OpenQuiz stats if changed
         run: |
-          git add README.md assets/openquiz-history.json assets/openquiz-monthly-chart.svg assets/english-study-chart/data.json assets/english-study-chart/english-study-chart.svg
+          git add README.md assets/openquiz-history.json assets/openquiz-heatmap.svg assets/english-study-chart/data.json assets/english-study-chart/english-study-chart.svg
           if git diff --cached --quiet; then
             echo "OpenQuiz chart and history are already up to date."
             exit 0

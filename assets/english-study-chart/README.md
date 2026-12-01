@@ -11,9 +11,17 @@ README sync data takes priority over that earlier snapshot. The historical
 times were measured before the presence-timer fix; no sample data from the ZIP
 is used.
 
-The PreMiD OpenQuiz presence shows four daily activity rows and syncs seven days
-of data in a hidden `OPENQUIZ_DAYS` comment in the README near
-23:30 local time. `.github/workflows/english-study-chart.yml` refreshes after a
+The PreMiD OpenQuiz presence shows four daily activity rows. The updated local
+activity checks learning metrics every 30 seconds and syncs changed snapshots
+at most once per five minutes throughout the day. Dates and midnight boundaries
+use `Asia/Ho_Chi_Minh`. Its `OPENQUIZ_RECORDS` README comment sends all available
+local daily observations, including missed dates older than seven days. Each
+date maps to `[minutes, words]`; `null` means a metric was not observed, while
+zero is an actual recorded value. Counts merge with previous remote records to
+preserve progress after a local reset. A failed write is retried without marking
+the snapshot as sent. The browser must be open for local observations to sync.
+
+`.github/workflows/english-study-chart.yml` refreshes after a
 README push, after a successful `Update IELTS Stats` workflow (whose bot commits
 do not trigger push workflows), and on a nightly 23:45 Vietnam schedule. An
 hourly schedule at minute 17 provides recovery if a run was missed and rolls the
@@ -36,9 +44,26 @@ The current streak is stored in the hidden `<!-- OPENQUIZ_STREAK:65 -->` README
 comment. The chart keeps the maximum observed value (including the previously
 recorded 71-day streak), so the displayed record does not reset when the current
 streak drops. Earlier streaks not recorded by the chart cannot be inferred.
-The updater prefers the seven-day hidden comment over the visible four-day table,
-but accepts older READMEs without that comment. Previously recorded dates that
+The updater prefers explicit `OPENQUIZ_RECORDS`, then the legacy seven-day hidden
+comment, then the visible four-day table. Previously recorded dates that
 have rolled off a short table are preserved until they leave the seven-day window.
+
+## Daily vocabulary heatmap
+
+The compact static SVG at `assets/openquiz-heatmap.svg` replaces the old monthly
+line chart below the seven-day chart. It shows the current Vietnam calendar month
+and three preceding months, with Monday-first week columns and 12-pixel cells.
+The five legend levels are 0, 1–25, 26–50, 51–100 and 101+ words. Future dates are
+empty outlined cells; dates without a recorded word count have a dashed outline.
+It has no hover UI. A cross-year range includes both years.
+
+The same workflow archives daily data in `assets/openquiz-history.json` and
+regenerates both SVGs together, committing only changed files. The display window
+rolls forward as Vietnam dates change; archived dates are kept across months and
+years, and late syncs can update previous dates. Legacy zero/zero placeholders
+are omitted from the archive because they do not prove an observation. No sample
+monthly totals are converted into daily records. Old browser builds still using
+the nightly-only transport need to be replaced by the rebuilt local activity.
 
 To rebuild locally after the README is updated:
 

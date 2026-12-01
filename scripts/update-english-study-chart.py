@@ -5,29 +5,24 @@ import importlib.util
 import json
 import re
 import sys
-from calendar import monthrange
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from openquiz_monthly_chart import build as build_monthly_chart
+from openquiz_heatmap import build as build_heatmap
 
 ROOT = Path(__file__).resolve().parent.parent
 CHART = ROOT / "assets" / "english-study-chart"
 START = "<!-- OPENQUIZ_STATS:START -->"
 END = "<!-- OPENQUIZ_STATS:END -->"
-MONTH_NAMES = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
-# Temporary monthly totals. Real observations take precedence and samples
-# stay outside the daily archive used for actual OpenQuiz statistics.
-MONTHLY_SAMPLES = {(2026, 7): (1490, 640), (2026, 8): (3120, 1396), (2026, 9): (1885, 780)}
-HISTORY_IMAGE = "assets/openquiz-monthly-chart.svg"
+HISTORY_IMAGE = "assets/openquiz-heatmap.svg"
 ROW = re.compile(
     r"^\s*(\d{2}\.\d{2}\.\d{2})\s+\w+\s+((?:\d+\s+hrs?\s+)?\d+\s+mins)\s+(\d+\s+words|—)\s*$",
     re.MULTILINE,
 )
 
 
-def read_activity(readme):
+def read_activity(readme, observed_only=False):
     start = readme.find(START)
     end = readme.find(END, start + len(START))
     if start == -1 or end == -1:
@@ -48,22 +43,33 @@ def read_activity(readme):
             "minutes": (int(hours.group(1)) * 60 if hours else 0) + int(minutes.group(1)),
             "words": int(words.split()[0]) if words != "—" else None,
         }
-    if "<!-- OPENQUIZ_DAYS:" in section:
-        hidden = re.search(r"<!-- OPENQUIZ_DAYS:(\{[^\n]*\})\s*-->", section)
+    observed = "<!-- OPENQUIZ_RECORDS:" in section
+    marker = "OPENQUIZ_RECORDS" if observed else "OPENQUIZ_DAYS"
+    if f"<!-- {marker}:" in section:
+        hidden = re.search(rf"<!-- {marker}:(\{{[^\n]*\}})\s*-->", section)
         if not hidden:
-            raise ValueError("Invalid OPENQUIZ_DAYS comment in README")
+            raise ValueError(f"Invalid {marker} comment in README")
         hidden_days = json.loads(hidden.group(1))
         if not isinstance(hidden_days, dict):
-            raise ValueError("OPENQUIZ_DAYS must be a date-to-stats object")
+            raise ValueError(f"{marker} must be a date-to-stats object")
         recorded = {}
         for key, values in hidden_days.items():
             if (not isinstance(values, list) or len(values) != 2
-                    or any(type(value) is not int or value < 0 for value in values)):
-                raise ValueError("Invalid OPENQUIZ_DAYS daily stats")
-            recorded[date.fromisoformat(key)] = {"minutes": values[0], "words": values[1]}
+                    or any(value is not None and (type(value) is not int or value < 0) for value in values)
+                    or (observed and values == [None, None])
+                    or (not observed and None in values)):
+                raise ValueError(f"Invalid {marker} daily stats")
+            parsed_date = date.fromisoformat(key)
+            if parsed_date.isoformat() != key:
+                raise ValueError(f"Invalid {marker} date")
+            recorded[parsed_date] = {"minutes": values[0], "words": values[1]}
 
-    if not recorded:
+    if not recorded and not observed:
         raise ValueError("No parseable OpenQuiz daily activity rows in README")
+    if observed_only and not observed:
+        # Old presences emitted zero/zero placeholders for unobserved dates.
+        recorded = {day: values for day, values in recorded.items()
+                    if values["minutes"] or values["words"]}
 
     streak = re.search(r"<!-- OPENQUIZ_STREAK:\s*(\d+)\s*-->", section, re.IGNORECASE)
     if not streak:
@@ -78,8 +84,10 @@ def read_days(readme, today, previous_days=()):
     days = []
     for offset in range(6, -1, -1):
         day = today - timedelta(days=offset)
-        values = recorded.get(day) or previous.get(day.isoformat()) or {"minutes": None, "words": None}
-        values = {"minutes": values["minutes"], "words": values["words"]}
+        old = previous.get(day.isoformat(), {"minutes": None, "words": None})
+        fresh = recorded.get(day, {})
+        values = {metric: fresh.get(metric) if fresh.get(metric) is not None else old[metric]
+                  for metric in ("minutes", "words")}
         days.append({"date": day.isoformat(), "day": day.strftime("%a"), **values})
 
     return days, streak
@@ -88,9 +96,6 @@ def read_days(readme, today, previous_days=()):
 def merge_history(archive, recorded):
     for day, values in recorded.items():
         minutes, words = values["minutes"], values["words"]
-        # PreMiD also emits all-zero rows for dates with no local observation.
-        if not minutes and not words:
-            continue
         key = day.isoformat()
         previous_minutes, previous_words = archive.get(key, [None, None])
         archive[key] = [
@@ -99,37 +104,16 @@ def merge_history(archive, recorded):
         ]
 
 
-def monthly_history(archive, today):
-    rows = []
-    month_start = today.replace(day=1)
-    for _ in range(4):
-        month_start = (month_start - timedelta(days=1)).replace(day=1)
-        year, month = month_start.year, month_start.month
-        days_in_month = monthrange(year, month)[1]
-        dates = (date(year, month, day).isoformat() for day in range(1, days_in_month + 1))
-        readings = [archive[key] for key in dates if key in archive]
-        minutes = [value for value, _ in readings if value is not None]
-        words = [value for _, value in readings if value is not None]
-        sample = MONTHLY_SAMPLES.get((year, month)) if not readings else None
-        totals = sample or (sum(minutes) if minutes else None, sum(words) if words else None)
-        rows.append({
-            "name": MONTH_NAMES[month - 1],
-            "minutes": totals[0],
-            "words": totals[1],
-            "sample": sample is not None,
-        })
-    return rows[::-1]
-
-
 def update_history(today):
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     archive_path = ROOT / "assets" / "openquiz-history.json"
     archive_text = archive_path.read_text(encoding="utf-8") if archive_path.exists() else "{}"
     archive = json.loads(archive_text)
-    recorded, _ = read_activity(readme)
+    recorded, _ = read_activity(readme, observed_only=True)
+    recorded = {day: values for day, values in recorded.items() if day <= today}
     merge_history(archive, recorded)
     svg_path = ROOT / HISTORY_IMAGE
-    svg = build_monthly_chart(monthly_history(archive, today))
+    svg = build_heatmap(archive, today)
     new_archive = json.dumps(archive, indent=2, sort_keys=True) + "\n"
     if new_archive != archive_text:
         archive_path.write_text(new_archive, encoding="utf-8")

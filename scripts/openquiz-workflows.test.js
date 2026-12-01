@@ -18,7 +18,7 @@ test("refresh has README push, bot-workflow completion and hourly fallback trigg
 test("refresh resets stale summaries before building and commits all outputs", () => {
   assert.ok(workflow.indexOf("node scripts/reset-openquiz-stats.js") >= 0);
   assert.ok(workflow.indexOf("node scripts/reset-openquiz-stats.js") < workflow.indexOf("python3 scripts/update-english-study-chart.py"));
-  assert.match(workflow, /git add README\.md assets\/openquiz-history\.json assets\/openquiz-monthly-chart\.svg/);
+  assert.match(workflow, /git add README\.md assets\/openquiz-history\.json assets\/openquiz-heatmap\.svg/);
   assert.match(workflow, /github\.event\.workflow_run\.conclusion == 'success'/);
 });
 
