@@ -17,10 +17,12 @@ def build(archive, today):
     end = today.replace(day=monthrange(today.year, today.month)[1])
     grid_start = start - timedelta(days=start.weekday())
     columns = (end - grid_start).days // 7 + 1
-    width, height = 600, 230
-    cell, pitch = 12, 16
+    width = 600
+    cell, pitch = 15, 19
     grid_x = (width - ((columns - 1) * pitch + cell)) // 2
     grid_y = 72
+    legend_y = grid_y + 6 * pitch + cell + 22
+    height = legend_y + 28
     first = f"{MONTHS[start.month - 1]} {start.year}" if start.year != end.year else MONTHS[start.month - 1]
     period = f"{first} – {MONTHS[end.month - 1]} {end.year}"
     svg = [
@@ -69,6 +71,6 @@ def build(archive, today):
 
     for index, label in enumerate(("0", "1–25", "26–50", "51–100", "101+")):
         x = 140 + index * 65
-        svg.append(f'<rect x="{x}" y="202" width="11" height="11" rx="2" fill="{COLORS[index]}" stroke="#24302b" stroke-width="0.7"/>')
-        svg.append(f'<text x="{x + 16}" y="212" font-size="9.5" fill="#b6c2d2">{label}</text>')
+        svg.append(f'<rect x="{x}" y="{legend_y}" width="11" height="11" rx="2" fill="{COLORS[index]}" stroke="#24302b" stroke-width="0.7"/>')
+        svg.append(f'<text x="{x + 16}" y="{legend_y + 10}" font-size="9.5" fill="#b6c2d2">{label}</text>')
     return "\n".join([*svg, "</g>", "</svg>", ""])
