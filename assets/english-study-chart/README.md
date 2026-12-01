@@ -52,7 +52,7 @@ have rolled off a short table are preserved until they leave the seven-day windo
 
 The compact static SVG at `assets/openquiz-heatmap.svg` replaces the old monthly
 line chart below the seven-day chart. It shows the current Vietnam calendar month
-and three preceding months, with Monday-first week columns and 20-pixel cells.
+and three preceding months, with Monday-first week columns and 18-pixel cells.
 Its native 600 × 300 canvas matches its README display size, using the weekly
 card's monospace font and 0.7-pixel outer border without upscaling. The heatmap
 uses 14-pixel heading text, 10.5-pixel month/range labels and 9.5-pixel legend text.

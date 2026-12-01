@@ -49,7 +49,7 @@ class OpenQuizHeatmapTest(unittest.TestCase):
         self.assertEqual(monday["x"], sunday["x"])
         self.assertEqual(float(sunday["y"]) - float(monday["y"]), 156)
         self.assertEqual(float(next_monday["x"]) - float(monday["x"]), 26)
-        self.assertEqual(monday["width"], "20")
+        self.assertEqual(monday["width"], "18")
         self.assertEqual(svg.attrib["width"], "600")
         self.assertEqual(svg.attrib["height"], "300")
         border = svg.find('svg:rect', NS)

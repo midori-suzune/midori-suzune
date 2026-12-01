@@ -18,7 +18,7 @@ def build(archive, today):
     grid_start = start - timedelta(days=start.weekday())
     columns = (end - grid_start).days // 7 + 1
     width, height = 600, 300
-    cell, pitch = 20, 26
+    cell, pitch = 18, 26
     grid_x = (width - ((columns - 1) * pitch + cell)) // 2
     grid_y = 72
     first = f"{MONTHS[start.month - 1]} {start.year}" if start.year != end.year else MONTHS[start.month - 1]
