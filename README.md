@@ -38,7 +38,7 @@ Mastered: 948 words
 
 <!-- VOCAB_RANK:START -->
 ```text
-Trúc Cơ → Kết Đan  ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣀⣀⣀⣀⣀⣀⣀  77.50%  (930 / 1200 words)
+Trúc Cơ → Kết Đan  ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣀⣀⣀⣀⣀⣀  79.00%  (948 / 1200 words)
 ```
 <!-- VOCAB_RANK:END -->
 
@@ -75,25 +75,25 @@ Date        Day          Time            Words
 
 Date        Skill          Title                                                   New Vocab
 ────────────────────────────────────────────────────────────────────────────────────────────────────
+26.11.30    Listening       Volunteer vacancy at a community radio station            1 word
+
 26.11.21    Reading        The Davies Sister                                         7 words
 
 26.11.19    Reading        PlayingSoccer                                             8 words
-
-26.10.24    Reading        The Lord Howe Island stick insect                        16 words
 ```
 <!-- YOUPASS:END -->
 
 <!-- DAILY_READING:START -->
 ```text
-📰 Daily Reading  33 articles 🔥
+📰 Daily Reading  34 articles 🔥
 
 Date       Topic          Article                                                  New Vocab
 ────────────────────────────────────────────────────────────────────────────────────────────────────
+26.11.30   Manga          The Villainess Who Came to Marry-C10                       3 words
+
 26.11.21   Manga          The Villainess Who Came to Marry-C9                        7 words
 
 26.11.18   Manga          The Villainess Who Came to Marry-C8                       16 words
-
-26.10.24   Manga          The Villainess Who Came to Marry-C7                       14 words
 ```
 <!-- DAILY_READING:END -->
 
