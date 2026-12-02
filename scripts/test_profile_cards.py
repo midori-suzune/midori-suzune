@@ -1,9 +1,11 @@
 import sys
 import unittest
 import xml.etree.ElementTree as ET
+from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import english_study_tui
 import generate_hero
 import generate_tech_stack
 
@@ -89,6 +91,49 @@ class ProfileCardsTest(unittest.TestCase):
 
         icon_svgs = root.findall(".//svg:svg", NS)
         self.assertEqual(len(icon_svgs), 26)
+
+    def test_english_study_tui_combines_chart_and_toned_emerald_heatmap(self):
+        sample_data = {
+            "daily_goal_hours": 3,
+            "max_hours": 5,
+            "longest_streak_days": 71,
+            "days": [
+                {"date": "2026-11-27", "day": "Fri", "minutes": 0, "words": 0},
+                {"date": "2026-11-28", "day": "Sat", "minutes": 115, "words": 104},
+                {"date": "2026-11-29", "day": "Sun", "minutes": 38, "words": 104},
+                {"date": "2026-11-30", "day": "Mon", "minutes": 90, "words": 104},
+                {"date": "2026-12-01", "day": "Tue", "minutes": 31, "words": 27},
+                {"date": "2026-12-02", "day": "Wed", "minutes": 25, "words": 27},
+                {"date": "2026-12-03", "day": "Thu", "minutes": None, "words": None},
+            ],
+        }
+        sample_archive = {
+            "2026-11-28": [115, 104],
+            "2026-11-29": [38, 60],
+            "2026-12-01": [31, 27],
+            "2026-12-02": [25, 10],
+        }
+        svg_text = english_study_tui.build(
+            sample_data, sample_archive, date(2026, 12, 3), readme_text=SAMPLE_README
+        )
+        root = ET.fromstring(svg_text)
+        self.assertEqual(root.attrib["width"], "860")
+        self.assertEqual(root.attrib["height"], "412")
+
+        joined = "\n".join("".join(node.itertext()) for node in root.findall(".//svg:text", NS))
+        for expected in ("4h 59m", "366 words", "71 days", "Trúc Cơ", "77.5%", "Sep – Dec 2026"):
+            self.assertIn(expected, joined)
+
+        cells = {
+            node.attrib["data-date"]: node.attrib
+            for node in root.findall(".//svg:rect", NS)
+            if "data-date" in node.attrib
+        }
+        self.assertEqual(cells["2026-11-28"]["fill"], "#58b878")
+        self.assertEqual(cells["2026-11-29"]["fill"], "#3a855c")
+        self.assertEqual(cells["2026-12-01"]["fill"], "#285943")
+        self.assertEqual(cells["2026-12-02"]["fill"], "#1d3b32")
+        self.assertEqual(cells["2026-12-04"]["data-state"], "future")
 
 
 if __name__ == "__main__":

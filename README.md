@@ -16,10 +16,7 @@
 <img src="https://streak-stats.demolab.com?user=midori-suzune&theme=dracula" height="170" alt="GitHub Streak" /> <img src="https://my-readme-stats-eight.vercel.app/api/top-langs/?username=midori-suzune&layout=compact&theme=dracula&hide_border=false" height="170" alt="Top Languages" />
 <br />
 <br />
-<img src="assets/english-study-chart/english-study-chart.svg" width="600" alt="English study over the last 7 days" />
-<br />
-<br />
-<img src="assets/openquiz-heatmap.svg?v=6" width="600" alt="Daily OpenQuiz vocabulary heatmap for the current month and three previous months" />
+<img src="assets/english-study-tui.svg" width="100%" alt="English study over the last 7 days and four-month vocabulary heatmap" />
 </div>
 
 <h2 align="center"> 📚 Fluent English When ? 📚 </h2>
