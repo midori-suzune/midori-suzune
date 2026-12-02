@@ -9,6 +9,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from generate_hero import update_hero
 from openquiz_heatmap import build as build_heatmap
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -156,3 +157,4 @@ if __name__ == "__main__":
     today = datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")).date()
     update_chart(today)
     update_history(today)
+    update_hero()

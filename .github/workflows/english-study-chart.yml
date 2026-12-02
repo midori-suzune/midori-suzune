@@ -10,6 +10,8 @@ on:
       - scripts/reset-openquiz-stats.js
       - scripts/update-english-study-chart.py
       - scripts/openquiz_heatmap.py
+      - scripts/generate_hero.py
+      - scripts/terminal_themes.py
       - assets/openquiz-history.json
       - assets/english-study-chart/build_card.py
   workflow_run:
@@ -58,7 +60,7 @@ jobs:
 
       - name: Commit updated OpenQuiz stats if changed
         run: |
-          git add README.md assets/openquiz-history.json assets/openquiz-heatmap.svg assets/english-study-chart/data.json assets/english-study-chart/english-study-chart.svg
+          git add README.md assets/openquiz-history.json assets/openquiz-heatmap.svg assets/english-study-chart/data.json assets/english-study-chart/english-study-chart.svg assets/hero-jellyfish.svg
           if git diff --cached --quiet; then
             echo "OpenQuiz chart and history are already up to date."
             exit 0

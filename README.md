@@ -1,22 +1,15 @@
+<div align="center">
+  <img src="assets/hero-jellyfish.svg" alt="midori-suzune — fastfetch 3D jellyfish" width="100%" />
+</div>
 
-<h1 align="center">
-    <img src="https://readme-typing-svg.herokuapp.com/?font=Righteous&size=35&center=true&vCenter=true&width=500&height=70&duration=4000&lines=Hi+There!+👋;+I'm+Suzune!;" />
-</h1>
 <br/>
-<h2 align="center">⚒️ Languages-Frameworks-Tools ⚒️</h2>
-<br/>
-
-
-
 
 <div align="center">
-    <img src="https://skillicons.dev/icons?i=java,html,css,javascript,react,typescript,spring,github,idea,vscode,mysql" />
-    <br>
-    <img src="https://skillicons.dev/icons?i=postman,docker,nginx,linux,jenkins,grafana,prometheus" />
-    <img src="https://cdn.simpleicons.org/swagger/85EA2D" height="48" />
-    <img src="https://cdn.simpleicons.org/dbeaver/cfcfcf" height="48" />
-    <img src="https://www.lazyvim.org/img/icon.svg" height="48" alt="LazyVim" />
+  <img src="assets/tech-stack.svg" alt="midori-suzune — tech stack" width="100%" />
 </div>
+
+<br/>
+
 <h2 align="center">⚡ My Progress ⚡</h2>
 
 <div align="center">
