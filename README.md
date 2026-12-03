@@ -21,6 +21,8 @@
 
 <h2 align="center"> 📚 Fluent English When ? 📚 </h2>
 
+<details>
+<summary>View English Study Logs</summary>
 
 <!-- OPENQUIZ_STATS:START -->
 Mastered: 948 words
@@ -102,7 +104,7 @@ Date       Topic          Title                                                 
 ```
 <!-- DAILY_WATCHING:END -->
 
-
+</details>
 
 <h2 align="center"> 🎬 Anime & Manga 🎬 </h2>
 
