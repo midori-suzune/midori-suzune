@@ -69,10 +69,10 @@
     <text x="836" y="60" class="pr" fill="#9aa5ce" text-anchor="end">live</text>
     <rect x="24" y="76" width="194" height="54" rx="8" fill="#16161e" stroke="#292e42" stroke-width="1"/>
     <text x="36" y="95" class="kk"><tspan fill="#f7768e" font-weight="700">[*]</tspan><tspan fill="#9aa5ce"> Study (7d)</tspan></text>
-    <text x="36" y="118" class="kv" fill="#e5ebff">5h 15m</text>
+    <text x="36" y="118" class="kv" fill="#e5ebff">5h 20m</text>
     <rect x="230" y="76" width="194" height="54" rx="8" fill="#16161e" stroke="#292e42" stroke-width="1"/>
     <text x="242" y="95" class="kk"><tspan fill="#9ece6a" font-weight="700">[+]</tspan><tspan fill="#9aa5ce"> Words (7d)</tspan></text>
-    <text x="242" y="118" class="kv" fill="#e5ebff">366 words</text>
+    <text x="242" y="118" class="kv" fill="#e5ebff">396 words</text>
     <rect x="436" y="76" width="194" height="54" rx="8" fill="#16161e" stroke="#292e42" stroke-width="1"/>
     <text x="448" y="95" class="kk"><tspan fill="#ff9e64" font-weight="700">[^]</tspan><tspan fill="#9aa5ce"> Best Streak</tspan></text>
     <text x="448" y="118" class="kv" fill="#e5ebff">71 days</text>
@@ -111,8 +111,8 @@
     <rect x="303.43" y="338.32" width="24.0" height="15.68" rx="4" fill="url(#barNorm)"><title>2026-12-02: 0h 28m</title></rect>
     <text x="315.43" y="332.32" class="bv" fill="#c0caf5" text-anchor="middle">0h28</text>
     <text x="315.43" y="374" class="dl" fill="#9aa5ce" text-anchor="middle">Wed</text>
-    <rect x="349.14" y="346.72" width="24.0" height="7.28" rx="4" fill="url(#barNorm)"><title>2026-12-03: 0h 13m</title></rect>
-    <text x="361.14" y="340.72" class="bv" fill="#c0caf5" text-anchor="middle">0h13</text>
+    <rect x="349.14" y="343.92" width="24.0" height="10.08" rx="4" fill="url(#barNorm)"><title>2026-12-03: 0h 18m</title></rect>
+    <text x="361.14" y="337.92" class="bv" fill="#c0caf5" text-anchor="middle">0h18</text>
     <text x="361.14" y="374" class="dl" fill="#9aa5ce" text-anchor="middle">Thu</text>
     <rect x="416" y="148" width="420" height="244" rx="9" fill="#16161e" fill-opacity="0.58" stroke="#292e42" stroke-width="1"/>
     <rect x="426" y="141" width="219.2" height="14" fill="#181924"/>
@@ -217,7 +217,7 @@
     <rect data-date="2026-11-30" data-words="104" data-state="recorded" x="721" y="196" width="15" height="15" rx="3" fill="#58b878" stroke="#66c786" stroke-width="0.8" aria-label="2026-11-30: 104 words"><title>2026-11-30: 104 words</title></rect>
     <rect data-date="2026-12-01" data-words="30" data-state="recorded" x="721" y="215" width="15" height="15" rx="3" fill="#285943" stroke="#326c52" stroke-width="0.8" aria-label="2026-12-01: 30 words"><title>2026-12-01: 30 words</title></rect>
     <rect data-date="2026-12-02" data-words="24" data-state="recorded" x="721" y="234" width="15" height="15" rx="3" fill="#1d3b32" stroke="#264a3f" stroke-width="0.8" aria-label="2026-12-02: 24 words"><title>2026-12-02: 24 words</title></rect>
-    <rect data-date="2026-12-03" data-state="unknown" x="721" y="253" width="15" height="15" rx="3" fill="#1b1e2e" stroke="#292e42" stroke-width="0.8" stroke-dasharray="2 2" aria-label="2026-12-03: no recorded word count"><title>2026-12-03: no recorded word count</title></rect>
+    <rect data-date="2026-12-03" data-words="30" data-state="recorded" x="721" y="253" width="15" height="15" rx="3" fill="#285943" stroke="#326c52" stroke-width="0.8" aria-label="2026-12-03: 30 words"><title>2026-12-03: 30 words</title></rect>
     <rect data-date="2026-12-04" data-state="future" x="721" y="272" width="15" height="15" rx="3" fill="#16161e" stroke="#292e42" stroke-width="0.8" aria-label="2026-12-04: future day"><title>2026-12-04: future day</title></rect>
     <rect data-date="2026-12-05" data-state="future" x="721" y="291" width="15" height="15" rx="3" fill="#16161e" stroke="#292e42" stroke-width="0.8" aria-label="2026-12-05: future day"><title>2026-12-05: future day</title></rect>
     <rect data-date="2026-12-06" data-state="future" x="721" y="310" width="15" height="15" rx="3" fill="#16161e" stroke="#292e42" stroke-width="0.8" aria-label="2026-12-06: future day"><title>2026-12-06: future day</title></rect>
