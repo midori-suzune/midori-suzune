@@ -242,6 +242,11 @@ class ProfileCardsTest(unittest.TestCase):
         joined = "\n".join("".join(node.itertext()) for node in root.findall(".//svg:text", NS))
         for expected in ("1,850", "2d", "3d", "35", "TypeScript", "Java", "31.4%"):
             self.assertIn(expected, joined)
+        dot_circles = [
+            node for node in root.findall(".//svg:circle", NS)
+            if node.attrib.get("r") in ("1.15", "0.95")
+        ]
+        self.assertGreater(len(dot_circles), 200)
 
 
 if __name__ == "__main__":

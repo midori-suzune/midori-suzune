@@ -293,12 +293,12 @@ def render_svg(summary: dict, theme_name: str = "tokyonight") -> str:
             my = 186 + r_i * 8
             mosaic_parts.append(f'    <rect x="{mx}" y="{my}" width="9" height="6" rx="1.2" fill="{col}"/>')
 
-    # Top languages segmented bars
+    # Top languages Braille dot-matrix bars (3-row filled matrix + baseline dots)
     langs = summary.get("top_languages", [])[:6]
     max_pct = max((pct for _, pct in langs), default=100.0)
     bar_scale = max(max_pct * 1.12, 35.0)
-    n_segs = 22
-    seg_w, seg_h, seg_gap = 7.2, 11.0, 1.8
+    n_cols = 40
+    dot_dx, dot_dy = 5.0, 3.0
     bar_x0 = 548.0
 
     lang_parts: list[str] = []
@@ -310,17 +310,21 @@ def render_svg(summary: dict, theme_name: str = "tokyonight") -> str:
         lang_parts.append(
             f'    <text x="452" y="{ry:.1f}" class="ln" fill="{C["white"]}">{escape(display_name)}</text>'
         )
-        filled = max(1, min(n_segs, round((pct / bar_scale) * n_segs)))
-        track_w = n_segs * seg_w + (n_segs - 1) * seg_gap + 4
-        lang_parts.append(
-            f'    <rect x="{bar_x0 - 2:.1f}" y="{ry - 10.5:.1f}" width="{track_w:.1f}" height="{seg_h + 3:.1f}" rx="3" fill="#24283b"/>'
-        )
-        for s_i in range(n_segs):
-            sx = bar_x0 + s_i * (seg_w + seg_gap)
-            scol = lcol if s_i < filled else C["base"]
-            lang_parts.append(
-                f'    <rect x="{sx:.1f}" y="{ry - 9.0:.1f}" width="{seg_w:.1f}" height="{seg_h:.1f}" rx="1.2" fill="{scol}"/>'
-            )
+        filled_cols = max(2, min(n_cols, round((pct / bar_scale) * n_cols)))
+        filled_dots: list[str] = []
+        empty_dots: list[str] = []
+        for c_i in range(n_cols):
+            cx = bar_x0 + c_i * dot_dx
+            if c_i < filled_cols:
+                for r_i in range(3):
+                    cy = ry - 7.5 + r_i * dot_dy
+                    filled_dots.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="1.15"/>')
+            else:
+                cy = ry - 7.5 + 2 * dot_dy
+                empty_dots.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="0.95"/>')
+        lang_parts.append(f'    <g fill="{lcol}">{"".join(filled_dots)}</g>')
+        if empty_dots:
+            lang_parts.append(f'    <g fill="{C["surface1"]}">{"".join(empty_dots)}</g>')
         lang_parts.append(
             f'    <text x="820" y="{ry:.1f}" class="lp" fill="{C["subtext1"]}" text-anchor="end">{pct:.1f}%</text>'
         )
