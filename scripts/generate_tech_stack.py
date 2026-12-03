@@ -18,20 +18,12 @@ OUT_SVG = REPO_ROOT / "assets" / "tech-stack.svg"
 
 SECTIONS = [
     (
-        "languages/",
+        "core-stack/",
         "teal",
         [
-            ("java", "Java",       "red"),
-            ("ts",   "TypeScript", "sapphire"),
-            ("js",   "JavaScript", "yellow"),
-            ("html", "HTML",       "peach"),
-            ("css",  "CSS",        "blue"),
-        ],
-    ),
-    (
-        "frameworks & db/",
-        "mauve",
-        [
+            ("java",       "Java",       "red"),
+            ("ts",         "TypeScript", "sapphire"),
+            ("js",         "JavaScript", "yellow"),
             ("springboot", "SpringBoot", "green"),
             ("react",      "React",      "sky"),
             ("mysql",      "MySQL",      "sky"),
@@ -58,8 +50,6 @@ SECTIONS = [
             ("vscode",   "VS Code",       "blue"),
             ("postman",  "Postman",       "peach"),
             ("swagger",  "Swagger",       "green"),
-            ("dbeaver",  "DBeaver",       "subtext1"),
-            ("github",   "GitHub",        "text"),
         ],
     ),
     (
@@ -106,24 +96,25 @@ def render_svg(theme_name: str = "tokyonight") -> str:
 
     width = 860
     pad_x = 24.0
+    pills_x = 212.0
     pill_h = 32.0
     icon_sz = 15.0
-    pill_gap = 8.0
+    pill_gap = 7.0
+    row_gap = 11.0
     char_w = 7.2
 
     body_parts: list[str] = []
-    cur_y = 76.0
+    cur_y = 72.0
 
     for sec_name, sec_tok, items in SECTIONS:
         body_parts.append(
-            f'    <text x="{pad_x:.1f}" y="{cur_y:.1f}" class="sec">'
+            f'    <text x="{pad_x:.1f}" y="{cur_y + 20.5:.1f}" class="sec">'
             f'<tspan fill="{C["mauve"]}">❯ </tspan>'
             f'<tspan fill="{C[sec_tok]}" font-weight="700">./{escape(sec_name)}</tspan>'
             f"</text>"
         )
-        cur_y += 12.0
 
-        cx = pad_x
+        cx = pills_x
         for key, label, col_tok in items:
             pw = round(10.0 + icon_sz + 7.0 + len(label) * char_w + 11.0, 1)
             body_parts.append(
@@ -136,9 +127,9 @@ def render_svg(theme_name: str = "tokyonight") -> str:
             )
             cx += pw + pill_gap
 
-        cur_y += pill_h + 26.0
+        cur_y += pill_h + row_gap
 
-    height = int(cur_y + 4)
+    height = int(cur_y + 12)
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="midori-suzune — tech stack and tools">
   <defs>

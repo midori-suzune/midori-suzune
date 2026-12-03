@@ -79,22 +79,49 @@ class ProfileCardsTest(unittest.TestCase):
         svg_text = generate_tech_stack.render_svg("tokyonight")
         root = ET.fromstring(svg_text)
         self.assertEqual(root.attrib["width"], "860")
+        self.assertEqual(root.attrib["height"], "256")
+
+        sections = [
+            "".join(node.itertext())
+            for node in root.findall(".//svg:text", NS)
+            if node.attrib.get("class") == "sec"
+        ]
+        self.assertEqual(
+            sections,
+            [
+                "❯ ./core-stack/",
+                "❯ ./devops & infra/",
+                "❯ ./editors & tools/",
+                "❯ ./agents & harnesses/",
+            ],
+        )
 
         labels = [
             node.text
             for node in root.findall(".//svg:text", NS)
             if node.attrib.get("class") == "lbl"
         ]
-        self.assertEqual(len(labels), 26)
+        self.assertEqual(len(labels), 22)
         self.assertIn("SpringBoot", labels)
         self.assertIn("LazyVim", labels)
         self.assertIn("IntelliJ IDEA", labels)
-        self.assertNotIn("Spring", labels)
+        for removed in ("Spring", "HTML", "CSS", "DBeaver", "GitHub"):
+            self.assertNotIn(removed, labels)
         for tool in ("OpenCode", "T3 Code", "OpenChamber", "Antigravity", "Codex"):
             self.assertIn(tool, labels)
 
         icon_svgs = root.findall(".//svg:svg", NS)
-        self.assertEqual(len(icon_svgs), 26)
+        self.assertEqual(len(icon_svgs), 22)
+
+        pill_rects = [
+            rect
+            for rect in root.findall(".//svg:rect", NS)
+            if rect.attrib.get("rx") == "7"
+        ]
+        self.assertEqual(len(pill_rects), 22)
+        for rect in pill_rects:
+            right_edge = float(rect.attrib["x"]) + float(rect.attrib["width"])
+            self.assertLessEqual(right_edge, 836.0)
 
     def test_english_study_tui_combines_chart_and_toned_emerald_heatmap(self):
         sample_data = {
