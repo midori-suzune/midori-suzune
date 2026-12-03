@@ -265,7 +265,7 @@ def build_hero_svg(
         ("os",     "OS",       C["blue"],     escape("Linux"), False),
         ("editor", "Editors",  C["peach"],    escape("LazyVim · IntelliJ IDEA · VS Code"), False),
         ("langs",  "Langs",    C["teal"],     escape("Java · TS · JS"), False),
-        ("stack",  "Stack",    C["mauve"],    escape("SpringBoot · React · MySQL · Docker"), False),
+        ("stack",  "Harness",  C["mauve"],    escape("T3 Code · OpenChamber · OpenCode · Codex"), False),
         ("focus",  "Focus",    C["sky"],      escape("Coding · English · AI Agents"), False),
         ("book",   "English",  C["green"],    english_markup, True),
         ("status", "Realm",    C["yellow"],   realm_markup, True),
