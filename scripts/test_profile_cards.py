@@ -79,7 +79,7 @@ class ProfileCardsTest(unittest.TestCase):
         svg_text = generate_tech_stack.render_svg("tokyonight")
         root = ET.fromstring(svg_text)
         self.assertEqual(root.attrib["width"], "860")
-        self.assertEqual(root.attrib["height"], "256")
+        self.assertEqual(root.attrib["height"], "360")
 
         sections = [
             "".join(node.itertext())
