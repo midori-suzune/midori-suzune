@@ -6,6 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import english_study_tui
+import generate_github_stats
 import generate_hero
 import generate_tech_stack
 
@@ -134,6 +135,82 @@ class ProfileCardsTest(unittest.TestCase):
         self.assertEqual(cells["2026-12-01"]["fill"], "#285943")
         self.assertEqual(cells["2026-12-02"]["fill"], "#1d3b32")
         self.assertEqual(cells["2026-12-04"]["data-state"], "future")
+
+    def test_github_stats_tui_includes_private_contributions_and_renders_svg(self):
+        raw = {
+            "login": "midori-suzune",
+            "repositories_total": 35,
+            "pull_requests_total": 18,
+            "repositories": [
+                {
+                    "name": "app",
+                    "stargazerCount": 3,
+                    "languages": {
+                        "edges": [
+                            {"size": 3138, "node": {"name": "TypeScript"}},
+                            {"size": 2888, "node": {"name": "Java"}},
+                            {"size": 1794, "node": {"name": "JavaScript"}},
+                            {"size": 1293, "node": {"name": "CSS"}},
+                            {"size": 670, "node": {"name": "HTML"}},
+                            {"size": 217, "node": {"name": "Python"}},
+                        ]
+                    },
+                }
+            ],
+            "yearly_collections": [
+                {
+                    "year": 2025,
+                    "totalCommitContributions": 300,
+                    "restrictedContributionsCount": 700,
+                    "totalPullRequestContributions": 10,
+                    "contributionCalendar": {
+                        "totalContributions": 1000,
+                        "weeks": [
+                            {
+                                "contributionDays": [
+                                    {"date": "2025-05-30", "contributionCount": 4},
+                                    {"date": "2025-05-31", "contributionCount": 5},
+                                    {"date": "2025-06-01", "contributionCount": 3},
+                                    {"date": "2025-06-02", "contributionCount": 0},
+                                ]
+                            }
+                        ],
+                    },
+                },
+                {
+                    "year": 2026,
+                    "totalCommitContributions": 250,
+                    "restrictedContributionsCount": 600,
+                    "totalPullRequestContributions": 8,
+                    "contributionCalendar": {
+                        "totalContributions": 850,
+                        "weeks": [
+                            {
+                                "contributionDays": [
+                                    {"date": "2026-12-01", "contributionCount": 2},
+                                    {"date": "2026-12-02", "contributionCount": 6},
+                                    {"date": "2026-12-03", "contributionCount": 0},
+                                ]
+                            }
+                        ],
+                    },
+                },
+            ],
+        }
+        summary = generate_github_stats.summarize_stats(raw, today=date(2026, 12, 3))
+        self.assertEqual(summary["total_commits"], 1850)
+        self.assertEqual(summary["current_streak"], 2)
+        self.assertEqual(summary["longest_streak"], 3)
+        self.assertEqual(summary["top_languages"][0][0], "TypeScript")
+        self.assertAlmostEqual(summary["top_languages"][0][1], 31.38, places=2)
+
+        svg_text = generate_github_stats.render_svg(summary, theme_name="tokyonight")
+        root = ET.fromstring(svg_text)
+        self.assertEqual(root.attrib["width"], "860")
+        self.assertEqual(root.attrib["height"], "274")
+        joined = "\n".join("".join(node.itertext()) for node in root.findall(".//svg:text", NS))
+        for expected in ("1,850", "2d", "3d", "35", "TypeScript", "Java", "31.4%"):
+            self.assertIn(expected, joined)
 
 
 if __name__ == "__main__":

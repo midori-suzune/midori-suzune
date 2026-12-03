@@ -10,13 +10,16 @@
 
 <br/>
 
+<div align="center">
+  <img src="assets/github-stats-tui.svg" alt="midori-suzune — GitHub live TUI stats" width="100%" />
+</div>
+
+<br/>
+
 <h2 align="center">⚡ My Progress ⚡</h2>
 
 <div align="center">
-<img src="https://streak-stats.demolab.com?user=midori-suzune&theme=dracula" height="170" alt="GitHub Streak" /> <img src="https://my-readme-stats-eight.vercel.app/api/top-langs/?username=midori-suzune&layout=compact&theme=dracula&hide_border=false" height="170" alt="Top Languages" />
-<br />
-<br />
-<img src="assets/english-study-tui.svg" width="100%" alt="English study over the last 7 days and four-month vocabulary heatmap" />
+  <img src="assets/english-study-tui.svg" width="100%" alt="English study over the last 7 days and four-month vocabulary heatmap" />
 </div>
 
 <h2 align="center"> 📚 Fluent English When ? 📚 </h2>

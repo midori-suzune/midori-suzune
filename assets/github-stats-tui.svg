@@ -1,0 +1,252 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 274" width="860" height="274" role="img" aria-label="midori-suzune — GitHub live TUI stats">
+  <defs>
+    <linearGradient id="gbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a1b26"/>
+      <stop offset="60%" stop-color="#181924"/>
+      <stop offset="100%" stop-color="#16161e"/>
+    </linearGradient>
+    <clipPath id="gwc"><rect x="1" y="1" width="858" height="272" rx="12"/></clipPath>
+  </defs>
+  <style>
+    .wt{font-family:'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,monospace;font-size:12px;font-weight:600;fill:#a9b1d6}
+    .pr{font-family:'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,monospace;font-size:12px;font-weight:500}
+    .pt{font-family:'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,monospace;font-size:11.5px;font-weight:700}
+    .row{font-family:'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,monospace;font-size:12px;font-weight:500}
+    .val{font-family:'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,monospace;font-size:12px;font-weight:700}
+    .ln{font-family:'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,monospace;font-size:12px;font-weight:600}
+    .lp{font-family:'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,monospace;font-size:11.5px;font-weight:500}
+    .rk-l{font-family:'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,monospace;font-size:10px;font-weight:600;letter-spacing:1.2px}
+    .rk-v{font-family:'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,monospace;font-size:18px;font-weight:700}
+    .act{font-family:'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,monospace;font-size:11px;font-weight:600}
+    .cur{animation:blink 1.05s steps(1,end) infinite}
+    @keyframes blink{0%,50%{opacity:1}50.01%,100%{opacity:0}}
+    .sp{font-family:'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,monospace;font-size:12px;font-weight:700;opacity:0;animation:spin 1.00s step-end infinite}
+    .s0{animation-delay:-1.000s} .s1{animation-delay:-0.900s} .s2{animation-delay:-0.800s} .s3{animation-delay:-0.700s} .s4{animation-delay:-0.600s} .s5{animation-delay:-0.500s} .s6{animation-delay:-0.400s} .s7{animation-delay:-0.300s} .s8{animation-delay:-0.200s} .s9{animation-delay:-0.100s}
+    @keyframes spin{0%{opacity:1}10.0000%{opacity:0}100%{opacity:0}}
+    @media (prefers-reduced-motion:reduce){.cur,.sp{animation:none}.s0{opacity:1}}
+  </style>
+  <g clip-path="url(#gwc)">
+    <rect width="860" height="274" fill="url(#gbg)"/>
+    <rect width="860" height="36" fill="#16161e"/>
+    <line x1="0" y1="36" x2="860" y2="36" stroke="#292e42" stroke-width="1"/>
+    <g stroke="#9aa5ce" stroke-width="1.35" stroke-linecap="round">
+      <line x1="19" y1="18" x2="27" y2="18"/><line x1="23" y1="14" x2="23" y2="22"/>
+      <line x1="35" y1="12" x2="35" y2="24" stroke="#3b4261" stroke-width="1"/>
+      <path d="M42 16.5l3 3 3-3" fill="none"/>
+    </g>
+    <text x="430.0" y="22" text-anchor="middle" class="wt">~/stats — gh stats --tui</text>
+    <g>
+      <circle cx="786" cy="18" r="8.5" fill="#292e42" opacity="0.65"/>
+      <line x1="782" y1="18" x2="790" y2="18" stroke="#a9b1d6" stroke-width="1.2" stroke-linecap="round"/>
+      <circle cx="812" cy="18" r="8.5" fill="#292e42" opacity="0.65"/>
+      <rect x="808.8" y="14.8" width="6.4" height="6.4" rx="1.1" fill="none" stroke="#a9b1d6" stroke-width="1.15"/>
+      <circle cx="838" cy="18" r="8.5" fill="#292e42" opacity="0.65"/>
+      <path d="M835 15l6 6M841 15l-6 6" stroke="#a9b1d6" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+    <text x="24" y="60" class="pr">
+      <tspan fill="#7aa2f7" font-weight="600">suzune@linux</tspan>
+      <tspan fill="#ff75a0"> ~/stats</tspan>
+      <tspan fill="#bb9af7" font-weight="700"> &gt; </tspan>
+      <tspan fill="#9ece6a" font-weight="600">gh stats --user midori-suzune --tui</tspan>
+    </text>
+    <rect class="cur" x="449.6" y="49" width="7.5" height="13" rx="1.2" fill="#bb9af7"/>
+    <text x="797" y="60" class="sp s0" fill="#7dcfff">⠋</text>
+    <text x="797" y="60" class="sp s1" fill="#7dcfff">⠙</text>
+    <text x="797" y="60" class="sp s2" fill="#7dcfff">⠹</text>
+    <text x="797" y="60" class="sp s3" fill="#7dcfff">⠸</text>
+    <text x="797" y="60" class="sp s4" fill="#7dcfff">⠼</text>
+    <text x="797" y="60" class="sp s5" fill="#7dcfff">⠴</text>
+    <text x="797" y="60" class="sp s6" fill="#7dcfff">⠦</text>
+    <text x="797" y="60" class="sp s7" fill="#7dcfff">⠧</text>
+    <text x="797" y="60" class="sp s8" fill="#7dcfff">⠇</text>
+    <text x="797" y="60" class="sp s9" fill="#7dcfff">⠏</text>
+    <text x="836" y="60" class="pr" fill="#9aa5ce" text-anchor="end">live</text>
+    <rect x="24" y="82" width="398" height="172" rx="9" fill="#16161e" fill-opacity="0.58" stroke="#292e42" stroke-width="1"/>
+    <rect x="34" y="75" width="72" height="14" fill="#181924"/>
+    <text x="40" y="86" class="pt" fill="#bb9af7">overview</text>
+    <text x="40" y="116.0" class="row"><tspan fill="#e0af68" font-weight="700">[*]</tspan><tspan fill="#a9b1d6"> Total Contribs</tspan></text>
+    <text x="282" y="116.0" class="val" fill="#e5ebff" text-anchor="end">2,089</text>
+    <text x="40" y="139.5" class="row"><tspan fill="#9ece6a" font-weight="700">[+]</tspan><tspan fill="#a9b1d6"> Current Streak</tspan></text>
+    <text x="282" y="139.5" class="val" fill="#e5ebff" text-anchor="end">6d</text>
+    <text x="40" y="163.0" class="row"><tspan fill="#ff9e64" font-weight="700">[^]</tspan><tspan fill="#a9b1d6"> Longest Streak</tspan></text>
+    <text x="282" y="163.0" class="val" fill="#e5ebff" text-anchor="end">61d</text>
+    <text x="40" y="186.5" class="row"><tspan fill="#7dcfff" font-weight="700">[~]</tspan><tspan fill="#a9b1d6"> Total Commits</tspan></text>
+    <text x="282" y="186.5" class="val" fill="#e5ebff" text-anchor="end">2,089</text>
+    <text x="40" y="210.0" class="row"><tspan fill="#bb9af7" font-weight="700">[&gt;]</tspan><tspan fill="#a9b1d6"> Pull Requests</tspan></text>
+    <text x="282" y="210.0" class="val" fill="#e5ebff" text-anchor="end">0</text>
+    <text x="40" y="233.5" class="row"><tspan fill="#7aa2f7" font-weight="700">[#]</tspan><tspan fill="#a9b1d6"> Repositories</tspan></text>
+    <text x="282" y="233.5" class="val" fill="#e5ebff" text-anchor="end">35</text>
+    <line x1="302" y1="100" x2="302" y2="238" stroke="#292e42" stroke-width="1" stroke-dasharray="3 4"/>
+    <rect x="318" y="116" width="88" height="94" rx="6" fill="#bb9af7" fill-opacity="0.06" stroke="#bb9af7" stroke-width="1.2"/>
+    <rect x="321.5" y="119.5" width="81" height="87" rx="4" fill="none" stroke="#bb9af7" stroke-opacity="0.45" stroke-width="0.9"/>
+    <text x="362" y="140" class="rk-l" fill="#9aa5ce" text-anchor="middle">RANK</text>
+    <text x="362" y="168" class="rk-v" fill="#e0af68" text-anchor="middle">A+</text>
+    <rect x="329" y="186" width="9" height="6" rx="1.2" fill="#bb9af7"/>
+    <rect x="340" y="186" width="9" height="6" rx="1.2" fill="#bb9af7"/>
+    <rect x="351" y="186" width="9" height="6" rx="1.2" fill="#7dcfff"/>
+    <rect x="362" y="186" width="9" height="6" rx="1.2" fill="#7dcfff"/>
+    <rect x="373" y="186" width="9" height="6" rx="1.2" fill="#73daca"/>
+    <rect x="384" y="186" width="9" height="6" rx="1.2" fill="#9ece6a"/>
+    <rect x="329" y="194" width="9" height="6" rx="1.2" fill="#7aa2f7"/>
+    <rect x="340" y="194" width="9" height="6" rx="1.2" fill="#bb9af7"/>
+    <rect x="351" y="194" width="9" height="6" rx="1.2" fill="#bb9af7"/>
+    <rect x="362" y="194" width="9" height="6" rx="1.2" fill="#7dcfff"/>
+    <rect x="373" y="194" width="9" height="6" rx="1.2" fill="#73daca"/>
+    <rect x="384" y="194" width="9" height="6" rx="1.2" fill="#58b878"/>
+    <text x="362" y="232" class="act" fill="#9ece6a" text-anchor="middle">● active</text>
+    <rect x="436" y="82" width="400" height="172" rx="9" fill="#16161e" fill-opacity="0.58" stroke="#292e42" stroke-width="1"/>
+    <rect x="446" y="75" width="106" height="14" fill="#181924"/>
+    <text x="452" y="86" class="pt" fill="#73daca">top-languages</text>
+    <text x="452" y="116.0" class="ln" fill="#e5ebff">TypeScript</text>
+    <rect x="546.0" y="105.5" width="200.2" height="14.0" rx="3" fill="#24283b"/>
+    <rect x="548.0" y="107.0" width="7.2" height="11.0" rx="1.2" fill="#2ac3de"/>
+    <rect x="557.0" y="107.0" width="7.2" height="11.0" rx="1.2" fill="#2ac3de"/>
+    <rect x="566.0" y="107.0" width="7.2" height="11.0" rx="1.2" fill="#2ac3de"/>
+    <rect x="575.0" y="107.0" width="7.2" height="11.0" rx="1.2" fill="#2ac3de"/>
+    <rect x="584.0" y="107.0" width="7.2" height="11.0" rx="1.2" fill="#2ac3de"/>
+    <rect x="593.0" y="107.0" width="7.2" height="11.0" rx="1.2" fill="#2ac3de"/>
+    <rect x="602.0" y="107.0" width="7.2" height="11.0" rx="1.2" fill="#2ac3de"/>
+    <rect x="611.0" y="107.0" width="7.2" height="11.0" rx="1.2" fill="#2ac3de"/>
+    <rect x="620.0" y="107.0" width="7.2" height="11.0" rx="1.2" fill="#2ac3de"/>
+    <rect x="629.0" y="107.0" width="7.2" height="11.0" rx="1.2" fill="#2ac3de"/>
+    <rect x="638.0" y="107.0" width="7.2" height="11.0" rx="1.2" fill="#2ac3de"/>
+    <rect x="647.0" y="107.0" width="7.2" height="11.0" rx="1.2" fill="#2ac3de"/>
+    <rect x="656.0" y="107.0" width="7.2" height="11.0" rx="1.2" fill="#2ac3de"/>
+    <rect x="665.0" y="107.0" width="7.2" height="11.0" rx="1.2" fill="#2ac3de"/>
+    <rect x="674.0" y="107.0" width="7.2" height="11.0" rx="1.2" fill="#2ac3de"/>
+    <rect x="683.0" y="107.0" width="7.2" height="11.0" rx="1.2" fill="#2ac3de"/>
+    <rect x="692.0" y="107.0" width="7.2" height="11.0" rx="1.2" fill="#2ac3de"/>
+    <rect x="701.0" y="107.0" width="7.2" height="11.0" rx="1.2" fill="#2ac3de"/>
+    <rect x="710.0" y="107.0" width="7.2" height="11.0" rx="1.2" fill="#2ac3de"/>
+    <rect x="719.0" y="107.0" width="7.2" height="11.0" rx="1.2" fill="#2ac3de"/>
+    <rect x="728.0" y="107.0" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="737.0" y="107.0" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <text x="820" y="116.0" class="lp" fill="#a9b1d6" text-anchor="end">31.4%</text>
+    <text x="452" y="139.5" class="ln" fill="#e5ebff">Java</text>
+    <rect x="546.0" y="129.0" width="200.2" height="14.0" rx="3" fill="#24283b"/>
+    <rect x="548.0" y="130.5" width="7.2" height="11.0" rx="1.2" fill="#ff9e64"/>
+    <rect x="557.0" y="130.5" width="7.2" height="11.0" rx="1.2" fill="#ff9e64"/>
+    <rect x="566.0" y="130.5" width="7.2" height="11.0" rx="1.2" fill="#ff9e64"/>
+    <rect x="575.0" y="130.5" width="7.2" height="11.0" rx="1.2" fill="#ff9e64"/>
+    <rect x="584.0" y="130.5" width="7.2" height="11.0" rx="1.2" fill="#ff9e64"/>
+    <rect x="593.0" y="130.5" width="7.2" height="11.0" rx="1.2" fill="#ff9e64"/>
+    <rect x="602.0" y="130.5" width="7.2" height="11.0" rx="1.2" fill="#ff9e64"/>
+    <rect x="611.0" y="130.5" width="7.2" height="11.0" rx="1.2" fill="#ff9e64"/>
+    <rect x="620.0" y="130.5" width="7.2" height="11.0" rx="1.2" fill="#ff9e64"/>
+    <rect x="629.0" y="130.5" width="7.2" height="11.0" rx="1.2" fill="#ff9e64"/>
+    <rect x="638.0" y="130.5" width="7.2" height="11.0" rx="1.2" fill="#ff9e64"/>
+    <rect x="647.0" y="130.5" width="7.2" height="11.0" rx="1.2" fill="#ff9e64"/>
+    <rect x="656.0" y="130.5" width="7.2" height="11.0" rx="1.2" fill="#ff9e64"/>
+    <rect x="665.0" y="130.5" width="7.2" height="11.0" rx="1.2" fill="#ff9e64"/>
+    <rect x="674.0" y="130.5" width="7.2" height="11.0" rx="1.2" fill="#ff9e64"/>
+    <rect x="683.0" y="130.5" width="7.2" height="11.0" rx="1.2" fill="#ff9e64"/>
+    <rect x="692.0" y="130.5" width="7.2" height="11.0" rx="1.2" fill="#ff9e64"/>
+    <rect x="701.0" y="130.5" width="7.2" height="11.0" rx="1.2" fill="#ff9e64"/>
+    <rect x="710.0" y="130.5" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="719.0" y="130.5" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="728.0" y="130.5" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="737.0" y="130.5" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <text x="820" y="139.5" class="lp" fill="#a9b1d6" text-anchor="end">28.9%</text>
+    <text x="452" y="163.0" class="ln" fill="#e5ebff">JavaScript</text>
+    <rect x="546.0" y="152.5" width="200.2" height="14.0" rx="3" fill="#24283b"/>
+    <rect x="548.0" y="154.0" width="7.2" height="11.0" rx="1.2" fill="#e0af68"/>
+    <rect x="557.0" y="154.0" width="7.2" height="11.0" rx="1.2" fill="#e0af68"/>
+    <rect x="566.0" y="154.0" width="7.2" height="11.0" rx="1.2" fill="#e0af68"/>
+    <rect x="575.0" y="154.0" width="7.2" height="11.0" rx="1.2" fill="#e0af68"/>
+    <rect x="584.0" y="154.0" width="7.2" height="11.0" rx="1.2" fill="#e0af68"/>
+    <rect x="593.0" y="154.0" width="7.2" height="11.0" rx="1.2" fill="#e0af68"/>
+    <rect x="602.0" y="154.0" width="7.2" height="11.0" rx="1.2" fill="#e0af68"/>
+    <rect x="611.0" y="154.0" width="7.2" height="11.0" rx="1.2" fill="#e0af68"/>
+    <rect x="620.0" y="154.0" width="7.2" height="11.0" rx="1.2" fill="#e0af68"/>
+    <rect x="629.0" y="154.0" width="7.2" height="11.0" rx="1.2" fill="#e0af68"/>
+    <rect x="638.0" y="154.0" width="7.2" height="11.0" rx="1.2" fill="#e0af68"/>
+    <rect x="647.0" y="154.0" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="656.0" y="154.0" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="665.0" y="154.0" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="674.0" y="154.0" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="683.0" y="154.0" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="692.0" y="154.0" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="701.0" y="154.0" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="710.0" y="154.0" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="719.0" y="154.0" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="728.0" y="154.0" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="737.0" y="154.0" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <text x="820" y="163.0" class="lp" fill="#a9b1d6" text-anchor="end">17.9%</text>
+    <text x="452" y="186.5" class="ln" fill="#e5ebff">CSS</text>
+    <rect x="546.0" y="176.0" width="200.2" height="14.0" rx="3" fill="#24283b"/>
+    <rect x="548.0" y="177.5" width="7.2" height="11.0" rx="1.2" fill="#bb9af7"/>
+    <rect x="557.0" y="177.5" width="7.2" height="11.0" rx="1.2" fill="#bb9af7"/>
+    <rect x="566.0" y="177.5" width="7.2" height="11.0" rx="1.2" fill="#bb9af7"/>
+    <rect x="575.0" y="177.5" width="7.2" height="11.0" rx="1.2" fill="#bb9af7"/>
+    <rect x="584.0" y="177.5" width="7.2" height="11.0" rx="1.2" fill="#bb9af7"/>
+    <rect x="593.0" y="177.5" width="7.2" height="11.0" rx="1.2" fill="#bb9af7"/>
+    <rect x="602.0" y="177.5" width="7.2" height="11.0" rx="1.2" fill="#bb9af7"/>
+    <rect x="611.0" y="177.5" width="7.2" height="11.0" rx="1.2" fill="#bb9af7"/>
+    <rect x="620.0" y="177.5" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="629.0" y="177.5" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="638.0" y="177.5" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="647.0" y="177.5" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="656.0" y="177.5" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="665.0" y="177.5" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="674.0" y="177.5" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="683.0" y="177.5" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="692.0" y="177.5" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="701.0" y="177.5" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="710.0" y="177.5" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="719.0" y="177.5" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="728.0" y="177.5" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="737.0" y="177.5" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <text x="820" y="186.5" class="lp" fill="#a9b1d6" text-anchor="end">12.9%</text>
+    <text x="452" y="210.0" class="ln" fill="#e5ebff">HTML</text>
+    <rect x="546.0" y="199.5" width="200.2" height="14.0" rx="3" fill="#24283b"/>
+    <rect x="548.0" y="201.0" width="7.2" height="11.0" rx="1.2" fill="#f7768e"/>
+    <rect x="557.0" y="201.0" width="7.2" height="11.0" rx="1.2" fill="#f7768e"/>
+    <rect x="566.0" y="201.0" width="7.2" height="11.0" rx="1.2" fill="#f7768e"/>
+    <rect x="575.0" y="201.0" width="7.2" height="11.0" rx="1.2" fill="#f7768e"/>
+    <rect x="584.0" y="201.0" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="593.0" y="201.0" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="602.0" y="201.0" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="611.0" y="201.0" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="620.0" y="201.0" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="629.0" y="201.0" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="638.0" y="201.0" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="647.0" y="201.0" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="656.0" y="201.0" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="665.0" y="201.0" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="674.0" y="201.0" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="683.0" y="201.0" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="692.0" y="201.0" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="701.0" y="201.0" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="710.0" y="201.0" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="719.0" y="201.0" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="728.0" y="201.0" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="737.0" y="201.0" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <text x="820" y="210.0" class="lp" fill="#a9b1d6" text-anchor="end">6.7%</text>
+    <text x="452" y="233.5" class="ln" fill="#e5ebff">Python</text>
+    <rect x="546.0" y="223.0" width="200.2" height="14.0" rx="3" fill="#24283b"/>
+    <rect x="548.0" y="224.5" width="7.2" height="11.0" rx="1.2" fill="#7aa2f7"/>
+    <rect x="557.0" y="224.5" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="566.0" y="224.5" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="575.0" y="224.5" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="584.0" y="224.5" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="593.0" y="224.5" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="602.0" y="224.5" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="611.0" y="224.5" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="620.0" y="224.5" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="629.0" y="224.5" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="638.0" y="224.5" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="647.0" y="224.5" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="656.0" y="224.5" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="665.0" y="224.5" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="674.0" y="224.5" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="683.0" y="224.5" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="692.0" y="224.5" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="701.0" y="224.5" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="710.0" y="224.5" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="719.0" y="224.5" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="728.0" y="224.5" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <rect x="737.0" y="224.5" width="7.2" height="11.0" rx="1.2" fill="#1a1b26"/>
+    <text x="820" y="233.5" class="lp" fill="#a9b1d6" text-anchor="end">2.2%</text>
+  </g>
+  <rect x="0.75" y="0.75" width="858.5" height="272.5" rx="12" fill="none" stroke="#292e42" stroke-width="1.5"/>
+</svg>
