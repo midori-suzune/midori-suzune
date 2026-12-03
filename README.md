@@ -16,13 +16,13 @@
 
 <br/>
 
-<h2 align="center">⚡ My Progress ⚡</h2>
+<h2 align="center"> 📚 Fluent English When ? 📚 </h2>
 
 <div align="center">
   <img src="assets/english-study-tui.svg" width="100%" alt="English study over the last 7 days and four-month vocabulary heatmap" />
 </div>
 
-<h2 align="center"> 📚 Fluent English When ? 📚 </h2>
+<br/>
 
 <details>
 <summary>View English Study Logs</summary>
