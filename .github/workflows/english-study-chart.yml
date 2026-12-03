@@ -61,7 +61,7 @@ jobs:
 
       - name: Commit updated OpenQuiz stats if changed
         run: |
-          git add README.md assets/openquiz-history.json assets/openquiz-heatmap.svg assets/english-study-chart/data.json assets/english-study-chart/english-study-chart.svg assets/english-study-tui.svg assets/hero-jellyfish.svg
+          git add README.md assets/openquiz-history.json assets/openquiz-heatmap.svg assets/english-study-chart/data.json assets/english-study-chart/english-study-chart.svg assets/english-study-tui.svg assets/hero-cosmos.svg
           if git diff --cached --quiet; then
             echo "OpenQuiz chart and history are already up to date."
             exit 0

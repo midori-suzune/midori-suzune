@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the animated 3D bioluminescent jellyfish fastfetch terminal Hero SVG."""
+"""Generate the animated Classic ASCII 3D Cosmos fastfetch terminal Hero SVG."""
 
 from __future__ import annotations
 
@@ -16,216 +16,81 @@ from terminal_themes import THEMES, TOKEN_TO_CLASS
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 README_PATH = REPO_ROOT / "README.md"
-OUT_SVG = REPO_ROOT / "assets" / "hero-jellyfish.svg"
+OUT_SVG = REPO_ROOT / "assets" / "hero-cosmos.svg"
 
-COLS = 74
-ROWS = 35
-RICH_RAMP = " .`',:;~-_+<>!i|/()rcvxnuozmwqpdbkh#%&8BWM@"
-
-
-def rot_x(x: float, y: float, z: float, a: float) -> tuple[float, float, float]:
-    ca, sa = math.cos(a), math.sin(a)
-    return x, y * ca - z * sa, y * sa + z * ca
+COLS = 44
+ROWS = 24
+CLASSIC_RAMP = " .,:;~=+*#%@"
 
 
-def rot_y(x: float, y: float, z: float, a: float) -> tuple[float, float, float]:
-    ca, sa = math.cos(a), math.sin(a)
-    return x * ca + z * sa, y, -x * sa + z * ca
+def generate_cosmos_frames(n_frames: int = 48) -> list[list[list[tuple[str, str]]]]:
+    """Render a smoothly looping 3D ringed planet in soft Tokyo Night classic ASCII."""
+    cx, cy = COLS / 2.0, ROWS / 2.0
+    frames: list[list[list[tuple[str, str]]]] = []
 
-
-def rot_z(x: float, y: float, z: float, a: float) -> tuple[float, float, float]:
-    ca, sa = math.cos(a), math.sin(a)
-    return x * ca - y * sa, x * sa + y * ca, z
-
-
-def shade_char(lum: float, ramp: str = RICH_RAMP) -> str:
-    idx = min(len(ramp) - 1, max(1, int(lum * (len(ramp) - 1))))
-    return ramp[idx]
-
-
-def contour_char(nx: float, ny: float) -> str:
-    ang = (math.degrees(math.atan2(nx, -ny)) + 180.0) % 180.0
-    if ang < 18 or ang >= 162:
-        return "~" if ny > 0 else "_"
-    if ang < 58:
-        return "/"
-    if ang < 122:
-        return "(" if nx < 0 else ")"
-    return "\\"
-
-
-class AsciiCanvas3D:
-    def __init__(self, cols: int = COLS, rows: int = ROWS, cam_z: float = 5.1, focal: float = 68.0):
-        self.cols = cols
-        self.rows = rows
-        self.cam_z = cam_z
-        self.focal = focal
-        self.char_aspect = 0.54
-        self.zbuf = [[-1e9] * cols for _ in range(rows)]
-        self.cbuf: list[list[tuple[str, str]]] = [[(" ", "")] * cols for _ in range(rows)]
-
-    def project(self, x: float, y: float, z: float) -> tuple[int, int, float] | None:
-        dz = self.cam_z - z
-        if dz <= 0.35:
-            return None
-        inv = self.focal / dz
-        col = int(round(self.cols * 0.5 + x * inv))
-        row = int(round(self.rows * 0.5 - y * inv * self.char_aspect))
-        if 0 <= col < self.cols and 0 <= row < self.rows:
-            return col, row, z
-        return None
-
-    def plot(self, x: float, y: float, z: float, ch: str, tok: str) -> None:
-        proj = self.project(x, y, z)
-        if proj is None:
-            return
-        col, row, depth = proj
-        if depth > self.zbuf[row][col]:
-            self.zbuf[row][col] = depth
-            self.cbuf[row][col] = (ch, tok)
-
-    def draw_sphere(
-        self,
-        cx: float,
-        cy: float,
-        cz: float,
-        radius: float,
-        bright_tok: str,
-        mid_tok: str,
-        dark_tok: str,
-        light: tuple[float, float, float] = (0.45, 0.65, 0.62),
-        n_lat: int = 10,
-        n_lon: int = 16,
-    ) -> None:
-        lx, ly, lz = light
-        for i in range(n_lat + 1):
-            phi = -math.pi * 0.5 + math.pi * i / n_lat
-            cphi, sphi = math.cos(phi), math.sin(phi)
-            for j in range(n_lon):
-                theta = 2 * math.pi * j / n_lon
-                nx, ny, nz = cphi * math.cos(theta), sphi, cphi * math.sin(theta)
-                if nz < -0.22:
-                    continue
-                lum = max(0.08, min(1.0, 0.14 + 0.86 * max(0.0, nx * lx + ny * ly + nz * lz)))
-                ch = contour_char(nx, ny) if nz < 0.18 else shade_char(lum)
-                tok = bright_tok if lum > 0.72 else mid_tok if lum > 0.36 else dark_tok
-                self.plot(cx + nx * radius, cy + ny * radius, cz + nz * radius, ch, tok)
-
-
-def generate_jellyfish_frames(n_frames: int = 48) -> list[list[list[tuple[str, str]]]]:
-    frames = []
-    lx, ly, lz = 0.35, 0.65, 0.68
-
-    tentacles = []
-    for i in range(9):
-        a = 2 * math.pi * i / 9.0
-        tentacles.append((0.68, a, 1.48 + 0.22 * (i % 2), "pink", "mauve", "sapphire", i * 0.72))
-    for i in range(4):
-        a = 2 * math.pi * i / 4.0 + 0.4
-        tentacles.append((0.26, a, 1.66, "white", "rosewater", "teal", i * 1.45 + 0.5))
-
-    plankton = [
-        (-2.00, 0.05,  0.4, "sky"), ( 1.95, 0.32, -0.3, "pink"),
-        (-1.62, 0.62, -0.5, "teal"), ( 1.68, 0.80,  0.5, "mauve"),
-        (-1.18, 0.20,  0.8, "lavender"), ( 1.28, 0.50,  0.7, "yellow"),
-        ( 1.84, 0.14,  0.2, "sky"), (-1.88, 0.88, -0.2, "pink"),
-    ]
+    stars = []
+    for i in range(36):
+        sx = int(((math.sin(i * 12.9898) * 43758.5453) % 1.0) * COLS)
+        sy = int(((math.sin(i * 78.233) * 43758.5453) % 1.0) * ROWS)
+        ch = "✦" if i % 5 == 0 else "."
+        tok = "yellow" if i % 3 == 0 else "subtext0"
+        stars.append((sx, sy, ch, tok, i))
 
     for f in range(n_frames):
-        t = f / n_frames
-        tau = 2 * math.pi * t
-        bell_rad_scale = 1.0 + 0.15 * math.sin(tau - 0.6)
-        bell_h_scale = 1.0 - 0.13 * math.sin(tau - 0.6)
-        bob_y = 0.58 + 0.15 * math.sin(tau - 1.3)
-        drift_x = 0.14 * math.sin(tau)
-        tilt_z = 0.13 * math.cos(tau)
-        spin_y = tau
+        tau = 2.0 * math.pi * f / n_frames
+        grid: list[list[tuple[str, str]]] = [[(" ", "") for _ in range(COLS)] for _ in range(ROWS)]
 
-        canvas = AsciiCanvas3D(cam_z=5.1, focal=68.0)
+        def put(x: float, y: float, ch: str, tok: str) -> None:
+            ix, iy = round(x), round(y)
+            if 0 <= ix < COLS and 0 <= iy < ROWS:
+                grid[iy][ix] = (ch, tok)
 
-        def j_xf(x: float, y: float, z: float) -> tuple[float, float, float]:
-            x, y, z = rot_x(*rot_z(*rot_y(x, y, z, spin_y), tilt_z), 0.22)
-            return x + drift_x, y + bob_y, z
+        # Twinkling starfield
+        for sx, sy, ch, tok, i in stars:
+            if ch == "✦" or math.sin(tau + i * 0.7) > -0.6:
+                put(sx, sy, ch, tok)
 
-        # Bioluminescent inner core
-        canvas.draw_sphere(drift_x, bob_y + 0.45 * bell_h_scale, 0.0, 0.26, "white", "pink", "mauve", n_lat=10, n_lon=16)
+        # Back half of tilted rotating ring
+        steps_back = 56
+        for k in range(steps_back):
+            a = math.pi + math.pi * k / steps_back
+            rx = cx + math.cos(a + tau) * 17.0
+            ry = cy + math.sin(a + tau) * 4.2 + math.cos(a + tau) * 2.2
+            put(rx, ry, "·", "sapphire")
 
-        # Translucent 3D Dome Bell with Fresnel glass shading
-        n_v, n_u = 24, 52
-        for vi in range(1, n_v + 1):
-            v = vi / n_v
-            wave = 1.0 + 0.14 * math.sin(tau - v * 2.2)
-            rad = (0.96 * math.sin(v * math.pi * 0.56)) * bell_rad_scale * wave
-            if v > 0.82:
-                rad *= 1.0 + 0.08 * math.sin(tau - 1.5)
-            by = 0.92 * math.cos(v * math.pi * 0.56) * bell_h_scale
+        # Classic ASCII shaded sphere with softened moonlit core
+        for y in range(ROWS):
+            for x in range(COLS):
+                dx = (x - cx) / 10.5
+                dy = (y - cy) / 5.4
+                r2 = dx * dx + dy * dy
+                if r2 <= 1.0:
+                    z = math.sqrt(1.0 - r2)
+                    light = max(0.10, dx * -0.55 + dy * -0.45 + z * 0.72)
+                    idx = min(len(CLASSIC_RAMP) - 1, int(light * (len(CLASSIC_RAMP) - 1)))
+                    ch = CLASSIC_RAMP[idx]
+                    if light > 0.86:
+                        tok = "subtext0"
+                    elif light > 0.68:
+                        tok = "blue"
+                    elif light > 0.50:
+                        tok = "lavender"
+                    elif light > 0.34:
+                        tok = "surface2"
+                    else:
+                        tok = "surface1"
+                    put(x, y, ch, tok)
 
-            for ui in range(n_u):
-                u = 2 * math.pi * ui / n_u
-                scallop = (0.065 * (v ** 3)) * math.cos(8 * u)
-                r_eff = rad + scallop
-                px, pz = r_eff * math.cos(u), r_eff * math.sin(u)
-                py = by + (0.04 * (v ** 2)) * math.sin(8 * u)
+        # Front half of tilted rotating ring
+        steps_front = 64
+        for k in range(steps_front):
+            a = math.pi * k / steps_front
+            rx = cx + math.cos(a + tau) * 17.0
+            ry = cy + math.sin(a + tau) * 4.2 + math.cos(a + tau) * 2.2
+            ch = "=" if (a % 0.25) < 0.12 else "~"
+            put(rx, ry, ch, "sky")
 
-                nx, ny, nz = math.cos(u) * math.sin(v * 1.5), math.cos(v * 1.5), math.sin(u) * math.sin(v * 1.5)
-                wx, wy, wz = j_xf(px, py, pz)
-                rnx, rny, rnz = rot_x(*rot_z(*rot_y(nx, ny, nz, spin_y), tilt_z), 0.22)
-
-                is_rib = (ui % 6 == 0)
-                fresnel = 1.0 - abs(rnz)
-                lum = min(1.0, 0.20 + 0.55 * abs(rnx * lx + rny * ly + rnz * lz) + 0.45 * fresnel)
-
-                if v >= 0.94:
-                    ch, tok = ("✧" if ui % 3 == 0 else "~"), ("sky" if ui % 2 == 0 else "sapphire")
-                elif is_rib and rnz > -0.25:
-                    ch, tok = ("▓" if v < 0.35 else "▒"), ("white" if v < 0.35 else "pink")
-                elif rnz < -0.15:
-                    ch, tok = "░", "surface1"
-                elif fresnel > 0.68:
-                    ch = contour_char(rnx, rny)
-                    tok = "white" if v < 0.4 else "sky"
-                else:
-                    ch = "▓" if lum > 0.78 else "▒" if lum > 0.52 else "░" if lum > 0.28 else "·"
-                    tok = ("white" if lum > 0.74 else "rosewater") if v < 0.35 else ("pink" if lum > 0.62 else "mauve") if v < 0.72 else "lavender"
-
-                canvas.plot(wx, wy, wz, ch, tok)
-
-        # Sinuous 3D glowing tentacles
-        for r_base, ang, tlen, tok_top, tok_mid, tok_tip, ph in tentacles:
-            bx0, bz0 = r_base * math.cos(ang) * bell_rad_scale, r_base * math.sin(ang) * bell_rad_scale
-            steps = 32
-            for si in range(1, steps + 1):
-                s = si / steps
-                amp = 0.10 + 0.30 * (s ** 1.35)
-                wx_loc = bx0 * (1.0 - 0.25 * s) + amp * math.sin(tau - s * 4.8 + ph)
-                wz_loc = bz0 * (1.0 - 0.25 * s) + amp * math.cos(tau - s * 4.2 + ph * 1.3)
-                wx, wy, wz = j_xf(wx_loc, 0.02 - s * tlen, wz_loc)
-                glow_w = math.sin(tau * 2.0 - s * 6.0 + ph)
-                slope = math.cos(tau - s * 4.8 + ph)
-                wave_ch = "(" if slope > 0.35 else ")" if slope < -0.35 else "~"
-                if s < 0.32:
-                    ch, tok = wave_ch, tok_top
-                elif s < 0.70:
-                    ch = "✦" if glow_w > 0.78 else wave_ch
-                    tok = "white" if glow_w > 0.78 else tok_mid
-                else:
-                    ch = "✧" if glow_w > 0.68 else "◦" if si % 2 == 0 else "·"
-                    tok = tok_tip if wz > -0.2 else "surface2"
-                canvas.plot(wx, wy, wz, ch, tok)
-
-        for idx, (px0, phase, pz0, ptok) in enumerate(plankton):
-            pt = (t + phase) % 1.0
-            vis = math.sin(math.pi * pt)
-            if vis > 0.18:
-                canvas.plot(
-                    px0 + 0.14 * math.sin(tau + idx * 1.4),
-                    -1.45 + pt * 2.90,
-                    pz0 + 0.14 * math.cos(tau + idx),
-                    "✦" if vis > 0.76 else "✧" if vis > 0.45 else "·",
-                    ptok,
-                )
-
-        frames.append(canvas.cbuf)
+        frames.append(grid)
     return frames
 
 
@@ -352,11 +217,11 @@ def build_hero_svg(
     readme_text: str,
     theme_name: str = "tokyonight",
     n_frames: int = 48,
-    frame_ms: int = 92,
+    frame_ms: int = 90,
 ) -> str:
     C = THEMES[theme_name]
     stats = extract_live_stats(readme_text)
-    frames = generate_jellyfish_frames(n_frames)
+    frames = generate_cosmos_frames(n_frames)
     total_dur = (n_frames * frame_ms) / 1000.0
     step_pct = 100.0 / n_frames
 
@@ -365,7 +230,7 @@ def build_hero_svg(
         f".f{i}{{animation-delay:{-((n_frames - i) * frame_ms) / 1000.0:.3f}s}}"
         for i in range(n_frames)
     )
-    ascii_svg = "\n".join(render_frame_svg(grid, i, x0=28.0, y0=97.0, line_h=7.45) for i, grid in enumerate(frames))
+    ascii_svg = "\n".join(render_frame_svg(grid, i, x0=44.0, y0=102.0, line_h=10.8) for i, grid in enumerate(frames))
 
     english_segments = stats["english_segments"]
     if english_segments:
@@ -396,7 +261,7 @@ def build_hero_svg(
         realm_markup = escape(str(stats["realm"]))
 
     info_rows: list[tuple[str, str, str, str, bool]] = [
-        ("user",   "Handle",   C["lavender"], escape("Suzune (@midori-suzune)"), False),
+        ("user",   "Handle",   C["lavender"], escape("Suzune"), False),
         ("os",     "OS",       C["blue"],     escape("Linux"), False),
         ("editor", "Editors",  C["peach"],    escape("LazyVim · IntelliJ IDEA · VS Code"), False),
         ("langs",  "Langs",    C["teal"],     escape("Java · TS · JS"), False),
@@ -427,8 +292,8 @@ def build_hero_svg(
     )
 
     width, height = 860, 420
-    cmd_name = "fastfetch --ascii jellyfish3d"
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="midori-suzune — fastfetch 3D bioluminescent jellyfish">
+    cmd_name = "fastfetch --ascii cosmos3d"
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="midori-suzune — fastfetch 3D ASCII cosmos">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="{C["base"]}"/>
@@ -436,7 +301,7 @@ def build_hero_svg(
       <stop offset="100%" stop-color="{C["mantle"]}"/>
     </linearGradient>
     <radialGradient id="glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="{C["sky"]}" stop-opacity="0.14"/>
+      <stop offset="0%" stop-color="{C["blue"]}" stop-opacity="0.14"/>
       <stop offset="65%" stop-color="{C["mauve"]}" stop-opacity="0.04"/>
       <stop offset="100%" stop-color="{C["base"]}" stop-opacity="0"/>
     </radialGradient>
@@ -449,7 +314,7 @@ def build_hero_svg(
     <clipPath id="wc"><rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="12"/></clipPath>
   </defs>
   <style>
-    .asc text{{font-family:'JetBrains Mono','Fira Code','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;font-size:6.75px;font-weight:700}}
+    .asc text{{font-family:'JetBrains Mono','Fira Code','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;font-size:10.0px;font-weight:700}}
     .wt{{font-family:'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,monospace;font-size:12px;font-weight:600;fill:{C["subtext1"]}}}
     .pr{{font-family:'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,monospace;font-size:12.5px;font-weight:500}}
     .ff-h{{font-family:'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,monospace;font-size:14px;font-weight:700}}

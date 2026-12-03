@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/hero-jellyfish.svg" alt="midori-suzune — fastfetch 3D jellyfish" width="100%" />
+  <img src="assets/hero-cosmos.svg" alt="midori-suzune — fastfetch 3D ASCII cosmos" width="100%" />
 </div>
 
 <br/>
