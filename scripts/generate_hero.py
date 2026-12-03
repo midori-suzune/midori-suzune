@@ -192,7 +192,7 @@ def icon_svg(name: str, x: float, y: float, color: str) -> str:
         "linux": f'<g transform="translate({x},{y})" fill="none" stroke="{color}" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="5.5"/><path d="M5.2 5.4l2.2 1.6-2.2 1.6M7.6 8.8h1.8"/></g>',
         "branch": f'<g transform="translate({x},{y})" fill="none" stroke="{color}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="4" cy="3.5" r="1.5"/><circle cx="4" cy="10.5" r="1.5"/><circle cx="10" cy="5" r="1.5"/><path d="M4 5v4M10 6.5c0 2-2 2.5-6 2.5"/></g>',
         "user": f'<g transform="translate({x},{y})" fill="none" stroke="{color}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="4.8" r="2.4"/><path d="M2.5 12c.8-2.3 2.5-3.4 4.5-3.4s3.7 1.1 4.5 3.4"/></g>',
-        "os": f'<g transform="translate({x},{y})" fill="none" stroke="{color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1.8L2.2 12.2h2.2l1-2.3h3.2l1 2.3h2.2L7 1.8z"/></g>',
+        "os": f'<g transform="translate({x},{y})" fill="none" stroke="{color}" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M1.8 2.2h6.4c2.2 0 4 1.8 4 4v2c0 2.2-1.8 4-4 4H5.8c-2.2 0-4-1.8-4-4V2.2z"/><path d="M4.2 4.6v3.3c0 1.1.8 1.9 1.9 1.9h3.4"/><path d="M6.3 8.1V6.2a1.05 1.05 0 0 1 2.1 0v1.9m0-1.9a1.05 1.05 0 0 1 2.1 0v1.9"/></g>',
         "editor": f'<g transform="translate({x},{y})" fill="none" stroke="{color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4L2 7l3 3M9 4l3 3-3 3M7.8 3.2L6.2 10.8"/></g>',
         "langs": f'<g transform="translate({x},{y})" fill="none" stroke="{color}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><path d="M5.5 1.8V4M8.5 1.8V4M5.5 10v2.2M8.5 10v2.2M1.8 5.5H4M1.8 8.5H4M10 5.5h2.2M10 8.5h2.2"/></g>',
         "stack": f'<g transform="translate({x},{y})" fill="none" stroke="{color}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2L1.8 4.8 7 7.6l5.2-2.8L7 2z"/><path d="M1.8 7.5L7 10.3l5.2-2.8M1.8 10.2L7 13l5.2-2.8"/></g>',
@@ -262,7 +262,7 @@ def build_hero_svg(
 
     info_rows: list[tuple[str, str, str, str, bool]] = [
         ("user",   "Handle",   C["lavender"], escape("Suzune"), False),
-        ("os",     "OS",       C["blue"],     escape("Linux"), False),
+        ("os",     "OS",       C["blue"],     escape("Linux Mint"), False),
         ("editor", "Editors",  C["peach"],    escape("LazyVim · IntelliJ IDEA · VS Code"), False),
         ("langs",  "Langs",    C["teal"],     escape("Java · TS · JS"), False),
         ("stack",  "Harness",  C["mauve"],    escape("T3 Code · OpenChamber · Antigravity · Codex"), False),

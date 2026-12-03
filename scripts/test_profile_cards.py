@@ -47,7 +47,7 @@ class ProfileCardsTest(unittest.TestCase):
 
         texts = ["".join(node.itertext()) for node in root.findall(".//svg:text", NS)]
         joined = "\n".join(texts)
-        self.assertIn("Linux", joined)
+        self.assertIn("Linux Mint", joined)
         self.assertNotIn("daily driver", joined)
         self.assertNotIn("(@midori-suzune)", joined)
         self.assertNotIn("AniList", joined)
