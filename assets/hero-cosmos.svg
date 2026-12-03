@@ -1127,7 +1127,7 @@
     <text x="482" y="218.0" class="ff-v" fill="#c0caf5">T3 Code · OpenChamber · Antigravity · Codex</text>
     <g transform="translate(382,228.5)" fill="none" stroke="#7dcfff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="5.2"/><polygon points="9.5,4.5 7.9,7.9 4.5,9.5 6.1,6.1" fill="#7dcfff" stroke="none"/></g>
     <text x="402" y="239.5" class="ff-l" fill="#7dcfff">Focus</text>
-    <text x="482" y="239.5" class="ff-v" fill="#c0caf5">Coding · English · AI Agents</text>
+    <text x="482" y="239.5" class="ff-v" fill="#c0caf5">CS Fundamentals · System Design · English</text>
     <g transform="translate(382,250.0)" fill="none" stroke="#9ece6a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 3.2h3.4c1 0 1.4.6 1.4 1.4v7.2c-.6-.7-1.4-1-2.4-1H2.2V3.2z"/><path d="M11.8 3.2H8.4c-1 0-1.4.6-1.4 1.4v7.2c.6-.7 1.4-1 2.4-1h2.4V3.2z"/></g>
     <text x="402" y="261.0" class="ff-l" fill="#9ece6a">English</text>
     <text x="482" y="261.0" class="ff-v" fill="#c0caf5"><tspan fill="#9ece6a" font-weight="600">948 words</tspan><tspan fill="#737aa2"> · </tspan><tspan fill="#7dcfff" font-weight="600">72h total</tspan></text>

@@ -266,7 +266,7 @@ def build_hero_svg(
         ("editor", "Editors",  C["peach"],    escape("LazyVim · IntelliJ IDEA · VS Code"), False),
         ("langs",  "Langs",    C["teal"],     escape("Java · TS · JS"), False),
         ("stack",  "Harness",  C["mauve"],    escape("T3 Code · OpenChamber · Antigravity · Codex"), False),
-        ("focus",  "Focus",    C["sky"],      escape("Coding · English · AI Agents"), False),
+        ("focus",  "Focus",    C["sky"],      escape("CS Fundamentals · System Design · English"), False),
         ("book",   "English",  C["green"],    english_markup, True),
         ("status", "Realm",    C["yellow"],   realm_markup, True),
         ("clock",  "CodeTime", C["red"],      escape(str(stats["codetime"])), False),

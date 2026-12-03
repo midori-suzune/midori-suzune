@@ -61,7 +61,7 @@ class ProfileCardsTest(unittest.TestCase):
         self.assertNotIn("OpenCode", joined)
         self.assertNotIn("Stack", joined)
         self.assertIn("Focus", joined)
-        self.assertIn("Coding · English · AI Agents", joined)
+        self.assertIn("CS Fundamentals · System Design · English", joined)
         self.assertIn("948 words · 71h total", joined)
         self.assertIn("Trúc Cơ → Kết Đan (77.5%)", joined)
         self.assertNotIn("```", joined)
