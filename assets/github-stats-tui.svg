@@ -65,13 +65,13 @@
     <rect x="34" y="75" width="72" height="14" fill="#181924"/>
     <text x="40" y="86" class="pt" fill="#bb9af7">overview</text>
     <text x="40" y="116.0" class="row"><tspan fill="#e0af68" font-weight="700">[*]</tspan><tspan fill="#a9b1d6"> Total Contribs</tspan></text>
-    <text x="282" y="116.0" class="val" fill="#e5ebff" text-anchor="end">2,099</text>
+    <text x="282" y="116.0" class="val" fill="#e5ebff" text-anchor="end">2,109</text>
     <text x="40" y="139.5" class="row"><tspan fill="#9ece6a" font-weight="700">[+]</tspan><tspan fill="#a9b1d6"> Current Streak</tspan></text>
     <text x="282" y="139.5" class="val" fill="#e5ebff" text-anchor="end">6d</text>
     <text x="40" y="163.0" class="row"><tspan fill="#ff9e64" font-weight="700">[^]</tspan><tspan fill="#a9b1d6"> Longest Streak</tspan></text>
     <text x="282" y="163.0" class="val" fill="#e5ebff" text-anchor="end">61d</text>
     <text x="40" y="186.5" class="row"><tspan fill="#7dcfff" font-weight="700">[~]</tspan><tspan fill="#a9b1d6"> Total Commits</tspan></text>
-    <text x="282" y="186.5" class="val" fill="#e5ebff" text-anchor="end">1,800</text>
+    <text x="282" y="186.5" class="val" fill="#e5ebff" text-anchor="end">1,810</text>
     <text x="40" y="210.0" class="row"><tspan fill="#bb9af7" font-weight="700">[&gt;]</tspan><tspan fill="#a9b1d6"> Pull Requests</tspan></text>
     <text x="282" y="210.0" class="val" fill="#e5ebff" text-anchor="end">198</text>
     <text x="40" y="233.5" class="row"><tspan fill="#7aa2f7" font-weight="700">[#]</tspan><tspan fill="#a9b1d6"> Repositories</tspan></text>
@@ -120,7 +120,7 @@
     <text x="452" y="233.5" class="ln" fill="#e5ebff">Python</text>
     <g fill="#7aa2f7"><circle cx="548.0" cy="226.0" r="1.15"/><circle cx="548.0" cy="229.0" r="1.15"/><circle cx="548.0" cy="232.0" r="1.15"/><circle cx="553.0" cy="226.0" r="1.15"/><circle cx="553.0" cy="229.0" r="1.15"/><circle cx="553.0" cy="232.0" r="1.15"/><circle cx="558.0" cy="226.0" r="1.15"/><circle cx="558.0" cy="229.0" r="1.15"/><circle cx="558.0" cy="232.0" r="1.15"/><circle cx="563.0" cy="226.0" r="1.15"/><circle cx="563.0" cy="229.0" r="1.15"/><circle cx="563.0" cy="232.0" r="1.15"/><circle cx="568.0" cy="226.0" r="1.15"/><circle cx="568.0" cy="229.0" r="1.15"/><circle cx="568.0" cy="232.0" r="1.15"/><circle cx="573.0" cy="226.0" r="1.15"/><circle cx="573.0" cy="229.0" r="1.15"/><circle cx="573.0" cy="232.0" r="1.15"/></g>
     <g fill="#3b4261"><circle cx="578.0" cy="232.0" r="0.95"/><circle cx="583.0" cy="232.0" r="0.95"/><circle cx="588.0" cy="232.0" r="0.95"/><circle cx="593.0" cy="232.0" r="0.95"/><circle cx="598.0" cy="232.0" r="0.95"/><circle cx="603.0" cy="232.0" r="0.95"/><circle cx="608.0" cy="232.0" r="0.95"/><circle cx="613.0" cy="232.0" r="0.95"/><circle cx="618.0" cy="232.0" r="0.95"/><circle cx="623.0" cy="232.0" r="0.95"/><circle cx="628.0" cy="232.0" r="0.95"/><circle cx="633.0" cy="232.0" r="0.95"/><circle cx="638.0" cy="232.0" r="0.95"/><circle cx="643.0" cy="232.0" r="0.95"/><circle cx="648.0" cy="232.0" r="0.95"/><circle cx="653.0" cy="232.0" r="0.95"/><circle cx="658.0" cy="232.0" r="0.95"/><circle cx="663.0" cy="232.0" r="0.95"/><circle cx="668.0" cy="232.0" r="0.95"/><circle cx="673.0" cy="232.0" r="0.95"/><circle cx="678.0" cy="232.0" r="0.95"/><circle cx="683.0" cy="232.0" r="0.95"/><circle cx="688.0" cy="232.0" r="0.95"/><circle cx="693.0" cy="232.0" r="0.95"/><circle cx="698.0" cy="232.0" r="0.95"/><circle cx="703.0" cy="232.0" r="0.95"/><circle cx="708.0" cy="232.0" r="0.95"/><circle cx="713.0" cy="232.0" r="0.95"/><circle cx="718.0" cy="232.0" r="0.95"/><circle cx="723.0" cy="232.0" r="0.95"/><circle cx="728.0" cy="232.0" r="0.95"/><circle cx="733.0" cy="232.0" r="0.95"/><circle cx="738.0" cy="232.0" r="0.95"/><circle cx="743.0" cy="232.0" r="0.95"/></g>
-    <text x="820" y="233.5" class="lp" fill="#a9b1d6" text-anchor="end">5.0%</text>
+    <text x="820" y="233.5" class="lp" fill="#a9b1d6" text-anchor="end">4.9%</text>
   </g>
   <rect x="0.75" y="0.75" width="858.5" height="272.5" rx="12" fill="none" stroke="#292e42" stroke-width="1.5"/>
 </svg>
