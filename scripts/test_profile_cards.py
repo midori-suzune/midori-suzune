@@ -153,7 +153,7 @@ class ProfileCardsTest(unittest.TestCase):
         self.assertEqual(root.attrib["height"], "412")
 
         joined = "\n".join("".join(node.itertext()) for node in root.findall(".//svg:text", NS))
-        for expected in ("4h 59m", "366 words", "71 days", "Trúc Cơ", "77.5%", "Sep – Dec 2026"):
+        for expected in ("4h 59m", "366 words", "71 days", "Trúc Cơ", "77.5%", "Sep – Dec 2026", "vel", "Less", "More"):
             self.assertIn(expected, joined)
 
         cells = {
@@ -161,10 +161,10 @@ class ProfileCardsTest(unittest.TestCase):
             for node in root.findall(".//svg:rect", NS)
             if "data-date" in node.attrib
         }
-        self.assertEqual(cells["2026-11-28"]["fill"], "#58b878")
-        self.assertEqual(cells["2026-11-29"]["fill"], "#3a855c")
-        self.assertEqual(cells["2026-12-01"]["fill"], "#285943")
-        self.assertEqual(cells["2026-12-02"]["fill"], "#1d3b32")
+        self.assertEqual(cells["2026-11-28"]["fill"], "#89c4f4")
+        self.assertEqual(cells["2026-11-29"]["fill"], "#5b84d6")
+        self.assertEqual(cells["2026-12-01"]["fill"], "#3b5994")
+        self.assertEqual(cells["2026-12-02"]["fill"], "#283a5c")
         self.assertEqual(cells["2026-12-04"]["data-state"], "future")
 
     def test_github_stats_tui_includes_private_contributions_and_renders_svg(self):

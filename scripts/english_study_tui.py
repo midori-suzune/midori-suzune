@@ -23,11 +23,17 @@ HISTORY_PATH = REPO_ROOT / "assets" / "openquiz-history.json"
 OUT_SVG = REPO_ROOT / "assets" / "english-study-tui.svg"
 
 MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+SPARK_CHARS = "▁▂▃▄▅▆▇█"
 SPINNER_FRAMES = ("⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏")
 
-# Toned-down Emerald scale tuned for Tokyo Night (#1a1b26): rich green without neon glare on 101+
-EMERALD_COLORS = ("#24283b", "#1d3b32", "#285943", "#3a855c", "#58b878")
-EMERALD_STROKES = ("#2f354d", "#264a3f", "#326c52", "#45996b", "#66c786")
+# Tokyo Minimal graduated blue ramp (matching cecon123 tokyominimal)
+HEATMAP_LEVELS = (
+    ("#24283b", "0.75"),
+    ("#283a5c", "1"),
+    ("#3b5994", "1"),
+    ("#5b84d6", "1"),
+    ("#89c4f4", "1"),
+)
 
 
 def _number(value, name: str):
@@ -205,7 +211,7 @@ def build(
             f'    <text x="{cx:.2f}" y="374" class="dl" fill="{C["subtext0"]}" text-anchor="middle">{escape(day["day"])}</text>'
         )
 
-    # --- Right panel: 4-month words heatmap ---
+    # --- Right panel: 4-month words heatmap (cecon123 Tokyo Minimal style) ---
     # Panel: x=416..836 (w=420), y=146..392 (h=246)
     hm_parts: list[str] = []
     if columns <= 18:
@@ -228,47 +234,60 @@ def build(
         dy = grid_y + row_idx * pitch + cell - 3
         hm_parts.append(f'    <text x="{grid_x - 8}" y="{dy}" class="ax" fill="{C["overlay1"]}" text-anchor="end">{day_name}</text>')
 
+    week_totals = [0] * columns
     cur_day = start
     while cur_day <= end:
         key = cur_day.isoformat()
         values = archive.get(key, [None, None])
         words = values[1]
-        cx = grid_x + (cur_day - grid_start).days // 7 * pitch
+        col_idx = (cur_day - grid_start).days // 7
+        cx = grid_x + col_idx * pitch
         cy = grid_y + cur_day.weekday() * pitch
         attrs = f'data-date="{key}"'
-        dashed = ""
+        extra = ""
         if cur_day > today:
-            state, fill, stroke, label = "future", C["mantle"], C["surface0"], "future day"
+            state, fill, label = "future", C["mantle"], "future day"
+            extra = f' stroke="{C["surface0"]}" stroke-width="0.9"'
         elif words is None:
-            state, fill, stroke, label = "unknown", "#1b1e2e", C["surface0"], "no recorded word count"
-            dashed = ' stroke-dasharray="2 2"'
+            state, fill, label = "unknown", C["surface0"], "no recorded word count"
+            extra = ' opacity="0.32"'
         else:
             if type(words) is not int or words < 0:
                 raise ValueError(f"Invalid word count for {key}")
             level = sum(words > limit for limit in (0, 25, 50, 100))
-            state, fill, stroke, label = "recorded", EMERALD_COLORS[level], EMERALD_STROKES[level], f"{words} words"
+            fill, opacity = HEATMAP_LEVELS[level]
+            state, label = "recorded", f"{words} words"
             attrs += f' data-words="{words}"'
+            week_totals[col_idx] += words
+            if level >= 2:
+                extra += f' class="hw hw{(col_idx // 3) % 6}"'
+            if opacity != "1":
+                extra += f' opacity="{opacity}"'
         hm_parts.append(
-            f'    <rect {attrs} data-state="{state}" x="{cx}" y="{cy}" width="{cell}" height="{cell}" rx="3" '
-            f'fill="{fill}" stroke="{stroke}" stroke-width="0.8"{dashed} aria-label="{key}: {escape(label)}">'
+            f'    <rect {attrs} data-state="{state}" x="{cx}" y="{cy}" width="{cell}" height="{cell}" rx="2.5" '
+            f'fill="{fill}"{extra} aria-label="{key}: {escape(label)}">'
             f"<title>{key}: {escape(label)}</title></rect>"
         )
         cur_day += timedelta(days=1)
 
-    # Heatmap footer + compact legend
+    # Heatmap footer: weekly velocity sparkline + cecon123 Less/More square legend
+    max_wt = max(week_totals) or 1
+    spark = "".join(
+        SPARK_CHARS[min(len(SPARK_CHARS) - 1, int(math.sqrt(wt / max_wt) * (len(SPARK_CHARS) - 1)))]
+        for wt in week_totals
+    )
     foot_y = 374
-    hm_parts.append(f'    <text x="434" y="{foot_y}" class="ax" fill="{C["overlay1"]}">Daily vocab</text>')
-    leg_end_x = 818
-    hm_parts.append(f'    <text x="{leg_end_x}" y="{foot_y}" class="ax" fill="{C["subtext0"]}" text-anchor="end">101+</text>')
-    box_size, box_gap = 11, 4
-    boxes_start_x = leg_end_x - 32 - (5 * box_size + 4 * box_gap)
-    hm_parts.append(f'    <text x="{boxes_start_x - 6}" y="{foot_y}" class="ax" fill="{C["subtext0"]}" text-anchor="end">0</text>')
-    for idx in range(5):
-        bx = boxes_start_x + idx * (box_size + box_gap)
+    hm_parts.append(f'    <text x="{grid_x - 8}" y="{foot_y}" class="ax" fill="{C["overlay1"]}" text-anchor="end">vel</text>')
+    hm_parts.append(f'    <text x="{grid_x}" y="{foot_y}" class="spk" fill="{C["lavender"]}" xml:space="preserve">{spark}</text>')
+    lx0 = 678
+    hm_parts.append(f'    <text x="{lx0}" y="{foot_y}" class="ax" fill="{C["overlay1"]}">Less</text>')
+    for idx, (lcol, lop) in enumerate(HEATMAP_LEVELS):
+        bx = lx0 + 30 + idx * 14
+        op_attr = f' opacity="{lop}"' if lop != "1" else ""
         hm_parts.append(
-            f'    <rect x="{bx}" y="{foot_y - 9.5:.1f}" width="{box_size}" height="{box_size}" rx="2.5" '
-            f'fill="{EMERALD_COLORS[idx]}" stroke="{EMERALD_STROKES[idx]}" stroke-width="0.8"/>'
+            f'    <rect x="{bx}" y="{foot_y - 9:.1f}" width="10" height="10" rx="2" fill="{lcol}"{op_attr}/>'
         )
+    hm_parts.append(f'    <text x="{lx0 + 104}" y="{foot_y}" class="ax" fill="{C["overlay1"]}">More</text>')
 
     # Animated Braille spinner CSS
     n_spin = len(SPINNER_FRAMES)
@@ -313,12 +332,17 @@ def build(
     .ax{{font-family:'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,monospace;font-size:10px;font-weight:500}}
     .bv{{font-family:'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,monospace;font-size:9.5px;font-weight:600}}
     .dl{{font-family:'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,monospace;font-size:10.5px;font-weight:500}}
+    .spk{{font-family:'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,monospace;font-size:11.5px;font-weight:500;letter-spacing:1.2px}}
     .cur{{animation:blink 1.05s steps(1,end) infinite}}
     @keyframes blink{{0%,50%{{opacity:1}}50.01%,100%{{opacity:0}}}}
     .sp{{font-family:'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,monospace;font-size:12px;font-weight:700;opacity:0;animation:spin {spin_dur:.2f}s step-end infinite}}
     {spin_css}
     @keyframes spin{{0%{{opacity:1}}{spin_step:.4f}%{{opacity:0}}100%{{opacity:0}}}}
-    @media (prefers-reduced-motion:reduce){{.cur,.sp{{animation:none}}.s0{{opacity:1}}}}
+    .hw{{animation:hwave 4.8s ease-in-out infinite}}
+    .hw0{{animation-delay:0s}}.hw1{{animation-delay:.55s}}.hw2{{animation-delay:1.10s}}
+    .hw3{{animation-delay:1.65s}}.hw4{{animation-delay:2.20s}}.hw5{{animation-delay:2.75s}}
+    @keyframes hwave{{0%,100%{{opacity:1}}50%{{opacity:.68}}}}
+    @media (prefers-reduced-motion:reduce){{.cur,.sp,.hw{{animation:none}}.s0{{opacity:1}}}}
   </style>
   <g clip-path="url(#ewc)">
     <rect width="{width}" height="{height}" fill="url(#ebg)"/>
