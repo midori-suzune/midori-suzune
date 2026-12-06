@@ -83,7 +83,7 @@
     <text x="448" y="118" class="kv" fill="#e5ebff">71 days</text>
     <rect x="642" y="76" width="194" height="54" rx="8" fill="#16161e" stroke="#292e42" stroke-width="1"/>
     <text x="654" y="95" class="kk"><tspan fill="#e0af68" font-weight="700">[~]</tspan><tspan fill="#9aa5ce"> Realm</tspan></text>
-    <text x="654" y="118" class="kv" fill="#e5ebff">Trúc Cơ<tspan fill="#a9b1d6" font-size="12.5" font-weight="600"> 79.0%</tspan></text>
+    <text x="654" y="118" class="kv" fill="#e5ebff">Trúc Cơ<tspan fill="#a9b1d6" font-size="12.5" font-weight="600"> 77.0%</tspan></text>
     <rect x="24" y="148" width="378" height="244" rx="9" fill="#16161e" fill-opacity="0.58" stroke="#292e42" stroke-width="1"/>
     <rect x="34" y="141" width="175.2" height="14" fill="#181924"/>
     <text x="40" y="152" class="pt"><tspan fill="#7dcfff">study-last-7d</tspan><tspan fill="#737aa2" font-weight="500"> (goal 3h)</tspan></text>
