@@ -74,7 +74,7 @@
     <text x="836" y="60" class="pr" fill="#9aa5ce" text-anchor="end">live</text>
     <rect x="24" y="76" width="194" height="54" rx="8" fill="#16161e" stroke="#292e42" stroke-width="1"/>
     <text x="36" y="95" class="kk"><tspan fill="#f7768e" font-weight="700">[*]</tspan><tspan fill="#9aa5ce"> Study (7d)</tspan></text>
-    <text x="36" y="118" class="kv" fill="#e5ebff">4h 33m</text>
+    <text x="36" y="118" class="kv" fill="#e5ebff">4h 38m</text>
     <rect x="230" y="76" width="194" height="54" rx="8" fill="#16161e" stroke="#292e42" stroke-width="1"/>
     <text x="242" y="95" class="kk"><tspan fill="#9ece6a" font-weight="700">[+]</tspan><tspan fill="#9aa5ce"> Words (7d)</tspan></text>
     <text x="242" y="118" class="kv" fill="#e5ebff">247 words</text>
@@ -116,8 +116,8 @@
     <text x="269.71" y="374" class="dl" fill="#9aa5ce" text-anchor="middle">Fri</text>
     <text x="315.43" y="348.00" class="bv" fill="#565f89" text-anchor="middle">—</text>
     <text x="315.43" y="374" class="dl" fill="#9aa5ce" text-anchor="middle">Sat</text>
-    <rect x="349.14" y="333.84" width="24.0" height="20.16" rx="4" fill="url(#barNorm)"><title>2026-12-06: 0h 36m</title></rect>
-    <text x="361.14" y="327.84" class="bv" fill="#c0caf5" text-anchor="middle">0h36</text>
+    <rect x="349.14" y="331.04" width="24.0" height="22.96" rx="4" fill="url(#barNorm)"><title>2026-12-06: 0h 41m</title></rect>
+    <text x="361.14" y="325.04" class="bv" fill="#c0caf5" text-anchor="middle">0h41</text>
     <text x="361.14" y="374" class="dl" fill="#9aa5ce" text-anchor="middle">Sun</text>
     <rect x="416" y="148" width="420" height="244" rx="9" fill="#16161e" fill-opacity="0.58" stroke="#292e42" stroke-width="1"/>
     <rect x="426" y="141" width="219.2" height="14" fill="#181924"/>
