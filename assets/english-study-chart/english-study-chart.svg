@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" role="img" aria-labelledby="title desc">
 <title id="title">English study — last 7 days</title>
-<desc id="desc">Study last 7 days: 4h 28m (6 of 7 days recorded). Words last 7 days: 214 (5 of 7 days recorded). Longest streak: 71 days. Goal: 3 hours per day. 2026-11-30: 1h 30m; 2026-12-01: 0h 31m; 2026-12-02: 0h 28m; 2026-12-03: 0h 39m; 2026-12-04: 0h 49m; 2026-12-05: no data; 2026-12-06: 0h 31m</desc>
+<desc id="desc">Study last 7 days: 4h 33m (6 of 7 days recorded). Words last 7 days: 247 (6 of 7 days recorded). Longest streak: 71 days. Goal: 3 hours per day. 2026-11-30: 1h 30m; 2026-12-01: 0h 31m; 2026-12-02: 0h 28m; 2026-12-03: 0h 39m; 2026-12-04: 0h 49m; 2026-12-05: no data; 2026-12-06: 0h 36m</desc>
 <rect x="0.5" y="0.5" width="599" height="299" rx="6" fill="#0D1117" stroke="#586575" stroke-width="0.7"/>
 <g font-family="DejaVu Sans Mono,Consolas,monospace" font-weight="400">
-<text x="106.00" y="32.00" font-size="16" fill="#E6EDF3" text-anchor="middle">4h 28m</text>
+<text x="106.00" y="32.00" font-size="16" fill="#E6EDF3" text-anchor="middle">4h 33m</text>
 <text x="106.00" y="53.00" font-size="11" fill="#B6C2D2" text-anchor="middle">Study last 7 days</text>
-<text x="300.00" y="32.00" font-size="16" fill="#E6EDF3" text-anchor="middle">214</text>
+<text x="300.00" y="32.00" font-size="16" fill="#E6EDF3" text-anchor="middle">247</text>
 <text x="300.00" y="53.00" font-size="11" fill="#B6C2D2" text-anchor="middle">Words last 7 days</text>
 <text x="494.00" y="32.00" font-size="16" fill="#E6EDF3" text-anchor="middle">71 days</text>
 <text x="494.00" y="53.00" font-size="11" fill="#B6C2D2" text-anchor="middle">Longest streak</text>
@@ -39,8 +39,8 @@
 <text x="389.00" y="281.00" font-size="11" fill="#B6C2D2" text-anchor="middle">Fri</text>
 <text x="467.00" y="254.00" font-size="11" fill="#B6C2D2" text-anchor="middle">—</text>
 <text x="467.00" y="281.00" font-size="11" fill="#B6C2D2" text-anchor="middle">Sat</text>
-<rect x="524.000" y="242.227" width="42" height="17.773" fill="#EA6D6D" fill-opacity="0.75"><title>2026-12-06: 0h 31m</title></rect>
-<text x="545.00" y="236.23" font-size="9.5" fill="#E6EDF3" text-anchor="middle">0h31</text>
+<rect x="524.000" y="239.360" width="42" height="20.640" fill="#EA6D6D" fill-opacity="0.75"><title>2026-12-06: 0h 36m</title></rect>
+<text x="545.00" y="233.36" font-size="9.5" fill="#E6EDF3" text-anchor="middle">0h36</text>
 <text x="545.00" y="281.00" font-size="11" fill="#B6C2D2" text-anchor="middle">Sun</text>
 <path d="M38 156.800H584" stroke="#E6EDF3" stroke-width="0.9" stroke-dasharray="5 3"/>
 <path d="M38 88V260H584" fill="none" stroke="#8B99AC" stroke-width="0.65"/>
