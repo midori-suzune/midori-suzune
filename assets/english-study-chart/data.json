@@ -4,12 +4,6 @@
   "bar_opacity": 0.75,
   "days": [
     {
-      "date": "2026-12-01",
-      "day": "Tue",
-      "minutes": 31,
-      "words": 30
-    },
-    {
       "date": "2026-12-02",
       "day": "Wed",
       "minutes": 28,
@@ -42,6 +36,12 @@
     {
       "date": "2026-12-07",
       "day": "Mon",
+      "minutes": null,
+      "words": null
+    },
+    {
+      "date": "2026-12-08",
+      "day": "Tue",
       "minutes": null,
       "words": null
     }
