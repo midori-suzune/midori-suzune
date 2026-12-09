@@ -120,16 +120,16 @@ Date       Topic          Title                                                 
 </p>
 <p align="center">
 <!-- BEGIN YOUTUBE-CARDS -->
+<a href="https://www.youtube.com/watch?v=KkZ1ce2U7BI">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://ytcards.demolab.com/?id=KkZ1ce2U7BI&title=MICROSOFT+IS+THE+WORST...&lang=en&timestamp=1796673628&background_color=%231f2335&title_color=%23e6edf3&stats_color=%23a6adc8&max_title_lines=2&width=250&border_radius=5&duration=2719">
+    <img src="https://ytcards.demolab.com/?id=KkZ1ce2U7BI&title=MICROSOFT+IS+THE+WORST...&lang=en&timestamp=1796673628&background_color=%23f6f8fa&title_color=%2324292f&stats_color=%2357606a&max_title_lines=2&width=250&border_radius=5&duration=2719" alt="MICROSOFT IS THE WORST..." title="MICROSOFT IS THE WORST...">
+  </picture>
+</a>
 <a href="https://www.youtube.com/watch?v=uYSw0MKvqCI">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://ytcards.demolab.com/?id=uYSw0MKvqCI&title=Paranormal+Footage+So+Terrifying+I+Nearly+Fell+Off+My+Chair&lang=en&timestamp=1780682434&background_color=%231f2335&title_color=%23e6edf3&stats_color=%23a6adc8&max_title_lines=2&width=250&border_radius=5&duration=2150">
     <img src="https://ytcards.demolab.com/?id=uYSw0MKvqCI&title=Paranormal+Footage+So+Terrifying+I+Nearly+Fell+Off+My+Chair&lang=en&timestamp=1780682434&background_color=%23f6f8fa&title_color=%2324292f&stats_color=%2357606a&max_title_lines=2&width=250&border_radius=5&duration=2150" alt="Paranormal Footage So Terrifying I Nearly Fell Off My Chair" title="Paranormal Footage So Terrifying I Nearly Fell Off My Chair">
-  </picture>
-</a>
-<a href="https://www.youtube.com/watch?v=meJK80f7A6M">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://ytcards.demolab.com/?id=meJK80f7A6M&title=GERMAN+VTUBER+reacts+to+LANGUAGE+MEMES...&lang=en&timestamp=1790548490&background_color=%231f2335&title_color=%23e6edf3&stats_color=%23a6adc8&max_title_lines=2&width=250&border_radius=5&duration=2419">
-    <img src="https://ytcards.demolab.com/?id=meJK80f7A6M&title=GERMAN+VTUBER+reacts+to+LANGUAGE+MEMES...&lang=en&timestamp=1790548490&background_color=%23f6f8fa&title_color=%2324292f&stats_color=%2357606a&max_title_lines=2&width=250&border_radius=5&duration=2419" alt="GERMAN VTUBER reacts to LANGUAGE MEMES..." title="GERMAN VTUBER reacts to LANGUAGE MEMES...">
   </picture>
 </a>
 <!-- END YOUTUBE-CARDS -->
