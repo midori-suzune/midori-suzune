@@ -42,7 +42,7 @@ Trúc Cơ → Kết Đan  ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
 
 Today        0 mins          0 words
 
-This Week    26 mins         53 words
+This Week    0 mins          0 words
 
 Total        75 hrs 0 mins
 ```
