@@ -4,18 +4,6 @@
 
 <br/>
 
-<div align="center">
-  <img src="assets/tech-stack.svg" alt="midori-suzune — tech stack" width="100%" />
-</div>
-
-<br/>
-
-<div align="center">
-  <img src="assets/github-stats-tui.svg" alt="midori-suzune — GitHub live TUI stats" width="100%" />
-</div>
-
-<br/>
-
 <h2 align="center"> 📚 Fluent English When ? 📚 </h2>
 
 <div align="center">
@@ -137,6 +125,18 @@ Date       Topic          Title                                                 
 <!--ANIME_END-->
 
 <h2 align="center"> 🏆 Coding Activity 🏆 </h2>
+
+<div align="center">
+  <img src="assets/tech-stack.svg" alt="midori-suzune — tech stack" width="100%" />
+</div>
+
+<br/>
+
+<div align="center">
+  <img src="assets/github-stats-tui.svg" alt="midori-suzune — GitHub live TUI stats" width="100%" />
+</div>
+
+<br/>
 
 <details>
 <summary> View Weekly Coding Stats</summary>
