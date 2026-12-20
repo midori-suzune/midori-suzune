@@ -100,21 +100,21 @@
     <line x1="64.0" y1="253.20" x2="384.0" y2="253.20" stroke="#e0af68" stroke-width="1.2" stroke-dasharray="5 3" opacity="0.88"/>
     <line x1="64.0" y1="354.0" x2="384.0" y2="354.0" stroke="#3b4261" stroke-width="1.2"/>
     <text x="86.86" y="348.00" class="bv" fill="#565f89" text-anchor="middle">—</text>
-    <text x="86.86" y="374" class="dl" fill="#9aa5ce" text-anchor="middle">Mon</text>
+    <text x="86.86" y="374" class="dl" fill="#9aa5ce" text-anchor="middle">Tue</text>
     <text x="132.57" y="348.00" class="bv" fill="#565f89" text-anchor="middle">—</text>
-    <text x="132.57" y="374" class="dl" fill="#9aa5ce" text-anchor="middle">Tue</text>
+    <text x="132.57" y="374" class="dl" fill="#9aa5ce" text-anchor="middle">Wed</text>
     <text x="178.29" y="348.00" class="bv" fill="#565f89" text-anchor="middle">—</text>
-    <text x="178.29" y="374" class="dl" fill="#9aa5ce" text-anchor="middle">Wed</text>
+    <text x="178.29" y="374" class="dl" fill="#9aa5ce" text-anchor="middle">Thu</text>
     <text x="224.00" y="348.00" class="bv" fill="#565f89" text-anchor="middle">—</text>
-    <text x="224.00" y="374" class="dl" fill="#9aa5ce" text-anchor="middle">Thu</text>
-    <text x="269.71" y="348.00" class="bv" fill="#565f89" text-anchor="middle">—</text>
-    <text x="269.71" y="374" class="dl" fill="#9aa5ce" text-anchor="middle">Fri</text>
-    <rect x="303.43" y="233.04" width="24.0" height="120.96" rx="4" fill="url(#barGoal)"><title>2026-12-19: 3h 36m</title></rect>
-    <text x="315.43" y="227.04" class="bv" fill="#c0caf5" text-anchor="middle">3h36</text>
-    <text x="315.43" y="374" class="dl" fill="#9aa5ce" text-anchor="middle">Sat</text>
-    <rect x="349.14" y="198.88" width="24.0" height="155.12" rx="4" fill="url(#barGoal)"><title>2026-12-20: 4h 37m</title></rect>
-    <text x="361.14" y="192.88" class="bv" fill="#c0caf5" text-anchor="middle">4h37</text>
-    <text x="361.14" y="374" class="dl" fill="#9aa5ce" text-anchor="middle">Sun</text>
+    <text x="224.00" y="374" class="dl" fill="#9aa5ce" text-anchor="middle">Fri</text>
+    <rect x="257.71" y="233.04" width="24.0" height="120.96" rx="4" fill="url(#barGoal)"><title>2026-12-19: 3h 36m</title></rect>
+    <text x="269.71" y="227.04" class="bv" fill="#c0caf5" text-anchor="middle">3h36</text>
+    <text x="269.71" y="374" class="dl" fill="#9aa5ce" text-anchor="middle">Sat</text>
+    <rect x="303.43" y="198.88" width="24.0" height="155.12" rx="4" fill="url(#barGoal)"><title>2026-12-20: 4h 37m</title></rect>
+    <text x="315.43" y="192.88" class="bv" fill="#c0caf5" text-anchor="middle">4h37</text>
+    <text x="315.43" y="374" class="dl" fill="#9aa5ce" text-anchor="middle">Sun</text>
+    <text x="361.14" y="348.00" class="bv" fill="#565f89" text-anchor="middle">—</text>
+    <text x="361.14" y="374" class="dl" fill="#9aa5ce" text-anchor="middle">Mon</text>
     <rect x="416" y="148" width="420" height="244" rx="9" fill="#16161e" fill-opacity="0.58" stroke="#292e42" stroke-width="1"/>
     <rect x="426" y="141" width="219.2" height="14" fill="#181924"/>
     <text x="432" y="152" class="pt"><tspan fill="#9ece6a">words-per-day</tspan><tspan fill="#737aa2" font-weight="500"> (Sep – Dec 2026)</tspan></text>
@@ -236,7 +236,7 @@
     <rect data-date="2026-12-18" data-state="unknown" x="759" y="272" width="15" height="15" rx="2.5" fill="#292e42" opacity="0.32" aria-label="2026-12-18: no recorded word count"><title>2026-12-18: no recorded word count</title></rect>
     <rect data-date="2026-12-19" data-words="111" data-state="recorded" x="759" y="291" width="15" height="15" rx="2.5" fill="#89c4f4" class="hw hw5" aria-label="2026-12-19: 111 words"><title>2026-12-19: 111 words</title></rect>
     <rect data-date="2026-12-20" data-words="67" data-state="recorded" x="759" y="310" width="15" height="15" rx="2.5" fill="#5b84d6" class="hw hw5" aria-label="2026-12-20: 67 words"><title>2026-12-20: 67 words</title></rect>
-    <rect data-date="2026-12-21" data-state="future" x="778" y="196" width="15" height="15" rx="2.5" fill="#16161e" stroke="#292e42" stroke-width="0.9" aria-label="2026-12-21: future day"><title>2026-12-21: future day</title></rect>
+    <rect data-date="2026-12-21" data-state="unknown" x="778" y="196" width="15" height="15" rx="2.5" fill="#292e42" opacity="0.32" aria-label="2026-12-21: no recorded word count"><title>2026-12-21: no recorded word count</title></rect>
     <rect data-date="2026-12-22" data-state="future" x="778" y="215" width="15" height="15" rx="2.5" fill="#16161e" stroke="#292e42" stroke-width="0.9" aria-label="2026-12-22: future day"><title>2026-12-22: future day</title></rect>
     <rect data-date="2026-12-23" data-state="future" x="778" y="234" width="15" height="15" rx="2.5" fill="#16161e" stroke="#292e42" stroke-width="0.9" aria-label="2026-12-23: future day"><title>2026-12-23: future day</title></rect>
     <rect data-date="2026-12-24" data-state="future" x="778" y="253" width="15" height="15" rx="2.5" fill="#16161e" stroke="#292e42" stroke-width="0.9" aria-label="2026-12-24: future day"><title>2026-12-24: future day</title></rect>
