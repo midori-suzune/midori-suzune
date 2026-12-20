@@ -1,0 +1,65 @@
+name: Deploy English Grove Pages
+
+on:
+  schedule:
+    # 17:30 UTC = 00:30 giờ Việt Nam
+    - cron: "30 17 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout profile repository
+        uses: actions/checkout@v6
+        with:
+          ref: master
+
+      - name: Checkout Practice-English-Daily
+        uses: actions/checkout@v6
+        with:
+          repository: midori-suzune/Practice-English-Daily
+          ref: master
+          path: practice-english-daily
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+
+      - name: Run English Grove tests
+        run: node --test scripts/english-grove/*.test.js
+
+      - name: Build static site
+        run: node scripts/english-grove/build.js
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
