@@ -1,6 +1,10 @@
 name: Deploy English Grove Pages
 
 on:
+  workflow_run:
+    workflows: ["Update English Study Chart"]
+    types: [completed]
+    branches: [master]
   schedule:
     # 17:30 UTC = 00:30 giờ Việt Nam
     - cron: "30 17 * * *"
@@ -12,6 +16,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: read

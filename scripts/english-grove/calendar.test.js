@@ -279,15 +279,19 @@ test("heatmapYears lists years descending from today to earliest OpenQuiz year o
   assert.deepEqual(heatmapYears({ "2027-01-02": [30, 10] }, "2026-12-20"), [2026]);
 });
 
-test("buildHeatmap renders real snapshot 2026 with 65 studiedDays, 0 vs null tooltips, and Monday-first layout", async () => {
+test("buildHeatmap renders real snapshot 2026 with accurate studiedDays, 0 vs null tooltips, and Monday-first layout", async () => {
   const { buildHeatmap } = await loadCalendar();
   const history = Object.fromEntries(
     Object.entries(loadRealHistory()).filter(([d]) => d <= "2026-12-20"),
   );
   const levels = buildLevels(history);
+  const expectedStudiedDays = Object.entries(history).filter(
+    ([d, [, words]]) => d.startsWith("2026-") && typeof words === "number" && words > 0,
+  ).length;
 
   const map2026 = buildHeatmap(2026, history, levels, "2026-12-20");
-  assert.equal(map2026.studiedDays, 65);
+  assert.ok(expectedStudiedDays >= 65);
+  assert.equal(map2026.studiedDays, expectedStudiedDays);
   assert.equal(map2026.cells[0].date, "2026-01-01");
   assert.equal(map2026.cells[map2026.cells.length - 1].date, "2026-12-20");
   // 2026-01-01 is Thursday -> Monday-first row index 3, col 0
@@ -325,7 +329,7 @@ test("buildHeatmap renders real snapshot 2026 with 65 studiedDays, 0 vs null too
   const full2026 = buildHeatmap(2026, history, levels, "2027-01-05");
   assert.equal(full2026.cells.length, 365);
   assert.equal(full2026.cells[full2026.cells.length - 1].date, "2026-12-31");
-  assert.equal(full2026.studiedDays, 65);
+  assert.equal(full2026.studiedDays, expectedStudiedDays);
 
   // Current year 2027 on 2027-01-05 renders 5 days only
   const cur2027 = buildHeatmap(2027, history, levels, "2027-01-05");

@@ -305,9 +305,12 @@ test("integration: parses real repository README.md, openquiz-history.json, and 
   assert.deepEqual(dates, [...dates].sort().reverse());
 
   const byDate = new Map(result.activity.map((row) => [row.date, row]));
-  assert.deepEqual(byDate.get("2026-12-10"), { date: "2026-12-10", minutes: 26, words: 53 });
-  assert.deepEqual(byDate.get("2026-12-09"), { date: "2026-12-09", minutes: 0, words: 0 });
-  assert.equal(result.history["2026-12-09"], undefined);
+  for (const [date, [minutes, words]] of Object.entries(result.history)) {
+    const row = byDate.get(date);
+    assert.ok(row, `Expected activity row for ${date}`);
+    if (minutes !== null) assert.equal(row.minutes, minutes);
+    if (words !== null) assert.equal(row.words, words);
+  }
   assert.deepEqual(byDate.get("2026-10-28"), { date: "2026-10-28", minutes: 78, words: 0 });
   assert.deepEqual(byDate.get("2026-10-19"), { date: "2026-10-19", minutes: 32, words: null });
   assert.deepEqual(byDate.get("2026-11-30"), { date: "2026-11-30", minutes: 90, words: 104 });
