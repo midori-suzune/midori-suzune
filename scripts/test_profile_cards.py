@@ -1,3 +1,4 @@
+import json
 import sys
 import unittest
 import xml.etree.ElementTree as ET
@@ -31,8 +32,55 @@ Total        71 hrs 0 mins
 ![Code Time](http://img.shields.io/badge/Code%20Time-1%2C790%20hrs%2054%20mins-blue?style=flat)
 """
 
+SKILL_DATES = [f"2026-12-{day}" for day in range(15, 22)]
+SAMPLE_SKILLS = {
+    "2026-12-19": {"vocabulary": 4200, "speaking": 3600, "listening": 1200, "grammar": 1200},
+    "2026-12-20": {"vocabulary": 6600, "speaking": 3000, "listening": 3000, "grammar": 1200},
+}
+
+
+def skill_readme(skills):
+    end = "<!-- OPENQUIZ_STATS:END -->"
+    return SAMPLE_README.replace(end, f"<!-- OPENQUIZ_SKILLS:{json.dumps(skills)} -->\n{end}")
+
 
 class ProfileCardsTest(unittest.TestCase):
+    def test_skill_week_uses_chart_dates_and_seconds(self):
+        readme = skill_readme({
+            **SAMPLE_SKILLS,
+            "2026-12-14": {"vocabulary": 900},
+            "2026-12-21": {"other": 180},
+            "2026-12-22": {"grammar": 600},
+            "unknown": {"speaking": 300},
+        })
+        week = english_study_tui.read_skill_week(readme, SKILL_DATES)
+        self.assertEqual(list(week), ["vocabulary", "speaking", "listening", "grammar"])
+        self.assertEqual(week["vocabulary"], [0, 0, 0, 0, 4200, 6600, 0])
+        self.assertEqual(week["speaking"], [0, 0, 0, 0, 3600, 3000, 0])
+        self.assertEqual(week["listening"], [0, 0, 0, 0, 1200, 3000, 0])
+        self.assertEqual(week["grammar"], [0, 0, 0, 0, 1200, 1200, 0])
+        self.assertEqual(sum(map(sum, week.values())), 24000)
+
+    def test_skill_week_ignores_invalid_seconds_individually(self):
+        readme = skill_readme({
+            "2026-12-15": {"vocabulary": -1, "speaking": True, "listening": 86401, "grammar": 13},
+            "2026-12-16": {"vocabulary": 86400, "speaking": "30", "listening": 1.5},
+            "2026-12-17": [],
+        })
+        week = english_study_tui.read_skill_week(readme, SKILL_DATES)
+        self.assertEqual(week["vocabulary"], [0, 86400, 0, 0, 0, 0, 0])
+        self.assertEqual(week["grammar"], [13, 0, 0, 0, 0, 0, 0])
+        self.assertEqual(week["speaking"], [0] * 7)
+        self.assertEqual(week["listening"], [0] * 7)
+
+    def test_skill_week_requires_valid_marker_inside_stats(self):
+        marker = f"<!-- OPENQUIZ_SKILLS:{json.dumps(SAMPLE_SKILLS)} -->"
+        broken = skill_readme({}).replace("OPENQUIZ_SKILLS:{}", "OPENQUIZ_SKILLS:{")
+        empty = {key: [0] * 7 for key in ("vocabulary", "speaking", "listening", "grammar")}
+        for readme in (SAMPLE_README, marker + SAMPLE_README, SAMPLE_README + marker, broken, skill_readme([])):
+            with self.subTest(readme=readme):
+                self.assertEqual(english_study_tui.read_skill_week(readme, SKILL_DATES), empty)
+
     def test_extract_live_stats_parses_readme_cleanly(self):
         stats = generate_hero.extract_live_stats(SAMPLE_README)
         self.assertEqual(stats["english"], "948 words · 71h total")
@@ -150,7 +198,16 @@ class ProfileCardsTest(unittest.TestCase):
         )
         root = ET.fromstring(svg_text)
         self.assertEqual(root.attrib["width"], "860")
-        self.assertEqual(root.attrib["height"], "412")
+        self.assertEqual(root.get("viewBox"), "0 0 860 602")
+        frames = root.findall(".//svg:rect[@y='148']", NS)
+        self.assertEqual([(r.get("x"), r.get("height")) for r in frames], [("24", "244"), ("416", "244")])
+        self.assertIn("top-skills", "".join(root.itertext()))
+        panel = root.find(".//svg:g[@id='top-skills']", NS)
+        self.assertIsNotNone(panel)
+        self.assertEqual([n.text for n in panel.findall(".//svg:text", NS)].count("—"), 8)
+        bars = panel.findall(".//svg:rect[@data-date]", NS)
+        self.assertEqual(len(bars), 28)
+        self.assertEqual({(float(b.get("height")), b.get("fill")) for b in bars}, {(2, "#3b4261")})
 
         joined = "\n".join("".join(node.itertext()) for node in root.findall(".//svg:text", NS))
         for expected in ("4h 59m", "366 words", "71 days", "Trúc Cơ", "77.5%", "Sep – Dec 2026", "vel", "Less", "More"):
@@ -158,14 +215,60 @@ class ProfileCardsTest(unittest.TestCase):
 
         cells = {
             node.attrib["data-date"]: node.attrib
-            for node in root.findall(".//svg:rect", NS)
-            if "data-date" in node.attrib
+            for node in root.findall(".//svg:rect[@data-state]", NS)
         }
         self.assertEqual(cells["2026-11-28"]["fill"], "#89c4f4")
         self.assertEqual(cells["2026-11-29"]["fill"], "#5b84d6")
         self.assertEqual(cells["2026-12-01"]["fill"], "#3b5994")
         self.assertEqual(cells["2026-12-02"]["fill"], "#283a5c")
         self.assertEqual(cells["2026-12-04"]["data-state"], "future")
+
+    def skill_panel(self, skills):
+        data = {"days": [
+            {"date": day, "day": day[5:], "minutes": 90, "words": 5} for day in SKILL_DATES
+        ]}
+        root = ET.fromstring(english_study_tui.build(data, {}, date(2026, 12, 21), skill_readme(skills)))
+        panel = root.find(".//svg:g[@id='top-skills']", NS)
+        self.assertIsNotNone(panel)
+        return panel
+
+    def test_skill_panel_keeps_order_and_shared_scale(self):
+        panel = self.skill_panel(SAMPLE_SKILLS)
+        self.assertEqual(panel.get("transform"), "translate(0 412)")
+        self.assertEqual(panel.find("svg:rect", NS).get("height"), "170")
+        groups = panel.findall("svg:g[@data-skill]", NS)
+        keys = [g.get("data-skill") for g in groups]
+        self.assertEqual(keys, ["vocabulary", "speaking", "listening", "grammar"])
+        headers = [[n.text for n in g.findall("svg:text[@y='27']", NS)] for g in groups]
+        self.assertEqual(headers, [
+            ["Vocabulary", "45.0%"], ["Speaking", "27.5%"], ["Listening", "17.5%"], ["Grammar", "10.0%"],
+        ])
+        durations = [g.findtext("svg:text[@y='153']", namespaces=NS) for g in groups]
+        self.assertEqual(durations, ["3h 00m", "1h 50m", "1h 10m", "0h 40m"])
+        heights = {}
+        for group in groups:
+            bars = group.findall("svg:rect[@data-date]", NS)
+            self.assertEqual([bar.get("data-date") for bar in bars], SKILL_DATES)
+            for bar in bars:
+                self.assertAlmostEqual(float(bar.get("y")) + float(bar.get("height")), 114)
+            weekdays = [n.text for n in group.findall("svg:text[@y='130']", NS)]
+            self.assertEqual(weekdays, ["Tu", "We", "Th", "Fr", "Sa", "Su", "Mo"])
+            heights[group.get("data-skill")] = [float(bar.get("height")) for bar in bars]
+        self.assertEqual(heights["vocabulary"][5], 75)
+        self.assertAlmostEqual(heights["speaking"][5], 34.09, places=2)
+        self.assertEqual(heights["speaking"][5], heights["listening"][5])
+
+    def test_skill_panel_keeps_vocabulary_first_when_speaking_is_largest(self):
+        panel = self.skill_panel({"2026-12-21": {"speaking": 90, "vocabulary": 30}})
+        groups = panel.findall("svg:g[@data-skill]", NS)
+        self.assertEqual([g.get("data-skill") for g in groups], ["vocabulary", "speaking", "listening", "grammar"])
+        self.assertEqual(groups[0].findtext("svg:text[@y='153']", namespaces=NS), "<1m")
+        title = groups[0].findtext("svg:rect[@data-date='2026-12-21']/svg:title", namespaces=NS)
+        self.assertIn("2026-12-21", title)
+        self.assertIn("<1m", title)
+        self.assertIn("75.0%", list(groups[1].itertext()))
+        self.assertIn("0.0%", list(groups[2].itertext()))
+        self.assertIn("0h 00m", list(groups[2].itertext()))
 
     def test_github_stats_tui_includes_private_contributions_and_renders_svg(self):
         raw = {

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate a unified 860px Tokyo Night terminal TUI card combining 7-day study and 4-month heatmap."""
+"""Generate the English study card with weekly study, skill charts and a four-month heatmap."""
 
 from __future__ import annotations
 
@@ -25,6 +25,15 @@ OUT_SVG = REPO_ROOT / "assets" / "english-study-tui.svg"
 MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 SPARK_CHARS = "▁▂▃▄▅▆▇█"
 SPINNER_FRAMES = ("⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏")
+SKILL_BAR_HEIGHT = 75
+SKILL_BASELINE = 39 + SKILL_BAR_HEIGHT
+SKILL_PANEL_HEIGHT = SKILL_BASELINE + 56
+SKILLS = (
+    ("vocabulary", "Vocabulary", "sapphire"),
+    ("speaking", "Speaking", "peach"),
+    ("listening", "Listening", "yellow"),
+    ("grammar", "Grammar", "mauve"),
+)
 
 # Tokyo Minimal graduated blue ramp (matching cecon123 tokyominimal)
 HEATMAP_LEVELS = (
@@ -67,6 +76,94 @@ def extract_realm(readme_text: str) -> tuple[str, str]:
     current = label.split("→", 1)[0].strip() if "→" in label else label
     pct = f"{float(rank_m.group(2)):.1f}%"
     return current, pct
+
+
+def read_skill_week(readme_text: str, dates: list[str]) -> dict[str, list[int]]:
+    """Return tracked seconds per skill in the chart's date order."""
+    week = {key: [0] * len(dates) for key, _, _ in SKILLS}
+    stats = re.search(
+        r"<!--\s*OPENQUIZ_STATS:START\s*-->(.*?)<!--\s*OPENQUIZ_STATS:END\s*-->",
+        readme_text,
+        re.DOTALL,
+    )
+    if not stats:
+        return week
+    marker = re.search(r"<!--\s*OPENQUIZ_SKILLS:(.*?)-->", stats.group(1), re.DOTALL)
+    if not marker:
+        return week
+    try:
+        records = json.loads(marker.group(1))
+    except (ValueError, RecursionError):
+        return week
+    if not isinstance(records, dict):
+        return week
+
+    for index, day in enumerate(dates):
+        record = records.get(day)
+        if not isinstance(record, dict):
+            continue
+        for key, series in week.items():
+            seconds = record.get(key)
+            if type(seconds) is int and 0 <= seconds <= 86400:
+                series[index] = seconds
+    return week
+
+
+def _skill_duration(seconds: int) -> str:
+    return "<1m" if 0 < seconds < 60 else _time_label(seconds / 60)
+
+
+def render_skill_panel(week: dict[str, list[int]], dates: list[str], colors: dict[str, str]) -> str:
+    """Draw the four skills in fixed order with a common daily scale."""
+    total = sum(sum(series) for series in week.values())
+    peak = max(max(series) for series in week.values())
+    weekdays = ("Mo", "Tu", "We", "Th", "Fr", "Sa", "Su")
+    labels = [weekdays[date.fromisoformat(day).weekday()] for day in dates]
+    parts = [
+        '    <g id="top-skills" transform="translate(0 412)" '
+        'font-family="JetBrains Mono,Fira Code,Consolas,monospace" font-size="11.5" font-weight="500">',
+        f'      <rect x="24" width="812" height="{SKILL_PANEL_HEIGHT}" rx="9" fill="{colors["mantle"]}" '
+        f'fill-opacity=".58" stroke="{colors["surface0"]}"/>',
+        f'      <rect x="34" y="-7" width="120" height="14" fill="{colors["base_mid"]}"/>',
+        f'      <text x="40" y="4" font-weight="700" fill="{colors["teal"]}">top-skills</text>',
+        f'      <text x="116" y="4" fill="{colors["subtext0"]}">(7d)</text>',
+    ]
+    for index, (key, name, color_key) in enumerate(SKILLS):
+        left = 24 + index * 203
+        color = colors[color_key]
+        seconds = sum(week[key])
+        percentage = f"{seconds / total:.1%}" if total else "—"
+        duration = _skill_duration(seconds) if total else "—"
+        if index:
+            parts.append(
+                f'      <rect x="{left}" y="14" width="1" height="{SKILL_PANEL_HEIGHT - 26}" fill="{colors["surface1"]}" opacity=".7"/>'
+            )
+        parts.extend([
+            f'      <g data-skill="{key}">',
+            f'        <text x="{left + 16}" y="27" font-size="12" font-weight="650" fill="{colors["white"]}">{name}</text>',
+            f'        <text x="{left + 187}" y="27" font-weight="650" fill="{color}" text-anchor="end">{percentage}</text>',
+        ])
+        for i, (day, value) in enumerate(zip(dates, week[key])):
+            center = left + 28 + i * 24.5
+            height = max(2, SKILL_BAR_HEIGHT * value / peak) if value else 2
+            fill = color if value else colors["surface1"]
+            day_duration = _skill_duration(value) if total else "—"
+            parts.append(
+                f'        <rect data-date="{day}" x="{center - 7:g}" y="{SKILL_BASELINE - height:.2f}" '
+                f'width="14" height="{height:.2f}" rx="2" fill="{fill}">'
+                f'<title>{day}: {escape(day_duration)}</title></rect>'
+            )
+            parts.append(
+                f'        <text x="{center:g}" y="{SKILL_BASELINE + 16}" font-size="10" fill="{colors["subtext0"]}" '
+                f'text-anchor="middle">{labels[i]}</text>'
+            )
+        parts.append(
+            f'        <text x="{left + 101.5}" y="{SKILL_BASELINE + 39}" font-weight="600" fill="{colors["subtext1"]}" '
+            f'text-anchor="middle">{escape(duration)}</text>'
+        )
+        parts.append('      </g>')
+    parts.append('    </g>')
+    return "\n".join(parts)
 
 
 def build(
@@ -122,7 +219,9 @@ def build(
     first_month_label = f"{MONTHS[start.month - 1]} {start.year}" if start.year != end.year else MONTHS[start.month - 1]
     period = f"{first_month_label} – {MONTHS[end.month - 1]} {end.year}"
 
-    width, height = 860, 412
+    width, height = 860, 412 + SKILL_PANEL_HEIGHT + 20
+    dates = [day["date"] for day in days]
+    skill_panel = render_skill_panel(read_skill_week(readme_text, dates), dates, C)
 
     # --- KPI strip (4 cards) ---
     kpi_parts: list[str] = []
@@ -380,6 +479,7 @@ def build(
     <rect x="426" y="141" width="{right_title_w:.1f}" height="14" fill="{C["base_mid"]}"/>
     <text x="432" y="152" class="pt"><tspan fill="{C["green"]}">words-per-day</tspan><tspan fill="{C["overlay1"]}" font-weight="500"> ({escape(period)})</tspan></text>
 {chr(10).join(hm_parts)}
+{skill_panel}
   </g>
   <rect x="0.75" y="0.75" width="{width - 1.5}" height="{height - 1.5}" rx="12" fill="none" stroke="{C["surface0"]}" stroke-width="1.5"/>
 </svg>

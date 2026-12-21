@@ -1,11 +1,15 @@
 import importlib.util
 import json
 import shutil
+import subprocess
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 from datetime import date
 from pathlib import Path
 from unittest.mock import patch
+
+import english_study_tui
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -157,6 +161,65 @@ Date        Day          Time             Words
                     self.assertNotIn("current_streak_days", data)
                     svg = (chart_dir / "english-study-chart.svg").read_text(encoding="utf-8")
                     self.assertIn(f"Longest streak: {expected} days", svg)
+
+    def test_reset_and_refresh_roll_skill_week_without_changing_history(self):
+        records = {"2026-10-21": [87, 103], "2026-10-26": [35, 45]}
+        skills = {"2026-10-21": {"vocabulary": 3600}, "2026-10-26": {"speaking": 1200}}
+        markers = f"""<!-- OPENQUIZ_DAYS:{json.dumps(records)} -->
+<!-- OPENQUIZ_RECORDS:{json.dumps(records)} -->
+<!-- OPENQUIZ_SKILLS:{json.dumps(skills)} -->"""
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            chart_dir = root / "assets/english-study-chart"
+            chart_dir.mkdir(parents=True)
+            shutil.copy(ROOT / "assets/english-study-chart/build_card.py", chart_dir)
+            history = root / "assets/openquiz-history.json"
+            readme = root / "README.md"
+            readme.write_text(f"""<!-- OPENQUIZ_STATS:START -->
+```text
+⏱️ English Study Time
+Today        35 mins    45 words
+This Week    35 mins    45 words
+```
+```text
+📅 OpenQuiz Activity
+26.10.26    Monday       35 mins    45 words
+```
+{markers}
+<!-- OPENQUIZ_STATS:END -->""", encoding="utf-8")
+
+            def refresh(today):
+                subprocess.run(["node", "-e", """
+                    const fs = require("node:fs");
+                    const { resetStaleOpenQuizStats } = require("./reset-openquiz-stats.js");
+                    const [, path, now] = process.argv;
+                    fs.writeFileSync(path, resetStaleOpenQuizStats(fs.readFileSync(path, "utf8"), new Date(now)));
+                """, str(readme), f"{today}T00:01:00+07:00"], cwd=ROOT / "scripts", check=True)
+                updater.update_chart(today)
+                updater.update_history(today)
+                svg = updater.update_english_tui(today).read_bytes()
+                self.assertIn(markers, readme.read_text(encoding="utf-8"))
+                self.assertEqual(json.loads(history.read_text()), records)
+                return svg
+
+            with patch.multiple(updater, ROOT=root, CHART=chart_dir), patch.multiple(
+                english_study_tui, README_PATH=readme, CHART_DATA_PATH=chart_dir / "data.json",
+                HISTORY_PATH=history, OUT_SVG=root / "assets/english-study-tui.svg",
+            ):
+                first = refresh(date(2026, 10, 27))
+                self.assertRegex(readme.read_text(encoding="utf-8"), r"Today\s+0 mins\s+0 words")
+                self.assertEqual(refresh(date(2026, 10, 27)), first)
+                next_day = refresh(date(2026, 10, 28))
+
+        for svg, start, duration, share in ((first, 21, "1h 00m", "25.0%"), (next_day, 22, "0h 00m", "100.0%")):
+            panel = ET.fromstring(svg).find(".//{*}g[@id='top-skills']")
+            dates = [f"2026-10-{day}" for day in range(start, start + 7)]
+            groups = panel.findall("{*}g[@data-skill]")
+            self.assertEqual([g.get("data-skill") for g in groups], ["vocabulary", "speaking", "listening", "grammar"])
+            for group in groups:
+                self.assertEqual([bar.get("data-date") for bar in group.findall("{*}rect")], dates)
+            self.assertEqual(panel.findtext("{*}g[@data-skill='vocabulary']/{*}text[@y='153']"), duration)
+            self.assertEqual(panel.findtext("{*}g[@data-skill='speaking']/{*}text[@y='27'][@text-anchor='end']"), share)
 
     def test_missing_activity_rows_fail_safely(self):
         readme = self.readme.replace("26.10.", "invalid-date.")

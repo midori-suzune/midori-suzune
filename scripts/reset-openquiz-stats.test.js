@@ -60,7 +60,9 @@ test("late hourly refresh preserves a snapshot already synced today", () => {
 });
 
 test("Vietnam midnight resets only stale Today without touching activity or totals", () => {
-  const hidden = '<!-- OPENQUIZ_DAYS:{"2026-10-18":[134,100]} -->';
+  const hidden = `<!-- OPENQUIZ_DAYS:{"2026-10-18":[134,100]} -->
+<!-- OPENQUIZ_RECORDS:{"2026-10-18":[134,100]} -->
+<!-- OPENQUIZ_SKILLS:{"2026-10-18":{"vocabulary":1200,"speaking":600}} -->`;
   const source = readme.replace("<!-- OPENQUIZ_STATS:END -->", `${hidden}\n<!-- OPENQUIZ_STATS:END -->`);
   const result = resetStaleOpenQuizStats(source, new Date("2026-10-19T17:01:00Z"));
   assert.match(result, /Today        0 mins\s+0 words/);

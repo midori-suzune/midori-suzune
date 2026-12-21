@@ -7,7 +7,7 @@
 <h2 align="center"> 📚 Fluent English When ? 📚 </h2>
 
 <div align="center">
-  <img src="assets/english-study-tui.svg" width="100%" alt="English study over the last 7 days and four-month vocabulary heatmap" />
+  <img src="assets/english-study-tui.svg" width="100%" alt="English study over the last 7 days, including time spent on Vocabulary, Speaking, Listening and Grammar, and a four-month vocabulary heatmap" />
 </div>
 
 <br/>
@@ -128,12 +128,6 @@ Date       Topic          Title                                                 
 
 <div align="center">
   <img src="assets/tech-stack.svg" alt="midori-suzune — tech stack" width="100%" />
-</div>
-
-<br/>
-
-<div align="center">
-  <img src="assets/github-stats-tui.svg" alt="midori-suzune — GitHub live TUI stats" width="100%" />
 </div>
 
 <br/>
