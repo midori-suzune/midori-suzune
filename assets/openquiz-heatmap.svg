@@ -121,7 +121,7 @@
 <rect data-date="2026-12-19" data-words="111" data-state="recorded" x="416" y="167" width="15" height="15" rx="2" fill="#7de39d" stroke="#24302b" stroke-width="0.7" aria-label="2026-12-19: 111 words"/>
 <rect data-date="2026-12-20" data-words="88" data-state="recorded" x="416" y="186" width="15" height="15" rx="2" fill="#3e8455" stroke="#24302b" stroke-width="0.7" aria-label="2026-12-20: 88 words"/>
 <rect data-date="2026-12-21" data-words="66" data-state="recorded" x="435" y="72" width="15" height="15" rx="2" fill="#3e8455" stroke="#24302b" stroke-width="0.7" aria-label="2026-12-21: 66 words"/>
-<rect data-date="2026-12-22" data-state="unknown" x="435" y="91" width="15" height="15" rx="2" fill="#10161f" stroke="#30363d" stroke-width="0.7" stroke-dasharray="2 2" aria-label="2026-12-22: no recorded word count"/>
+<rect data-date="2026-12-22" data-words="138" data-state="recorded" x="435" y="91" width="15" height="15" rx="2" fill="#7de39d" stroke="#24302b" stroke-width="0.7" aria-label="2026-12-22: 138 words"/>
 <rect data-date="2026-12-23" data-state="future" x="435" y="110" width="15" height="15" rx="2" fill="#0d1117" stroke="#30363d" stroke-width="0.7" aria-label="2026-12-23: future day"/>
 <rect data-date="2026-12-24" data-state="future" x="435" y="129" width="15" height="15" rx="2" fill="#0d1117" stroke="#30363d" stroke-width="0.7" aria-label="2026-12-24: future day"/>
 <rect data-date="2026-12-25" data-state="future" x="435" y="148" width="15" height="15" rx="2" fill="#0d1117" stroke="#30363d" stroke-width="0.7" aria-label="2026-12-25: future day"/>
