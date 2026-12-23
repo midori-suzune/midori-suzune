@@ -21,7 +21,7 @@ Mastered: 1024 words
 
 <!-- VOCAB_RANK:START -->
 ```text
-Trúc Cơ → Kết Đan  ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣀⣀⣀⣀⣀  82.33%  (988 / 1200 words)
+Trúc Cơ → Kết Đan  ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣀⣀⣀⣀  85.33%  (1024 / 1200 words)
 ```
 <!-- VOCAB_RANK:END -->
 
@@ -60,39 +60,39 @@ Date        Day          Time             Words
 
 Date        Skill          Title                                                   New Vocab
 ────────────────────────────────────────────────────────────────────────────────────────────────────
+26.12.23    Listening      How Do Plants Talk To Each Other                         19 words
+
 26.11.30    Listening       Volunteer vacancy at a community radio station            1 word
 
 26.11.21    Reading        The Davies Sister                                         7 words
-
-26.11.19    Reading        PlayingSoccer                                             8 words
 ```
 <!-- YOUPASS:END -->
 
 <!-- DAILY_READING:START -->
 ```text
-📰 Daily Reading  34 articles 🔥
+📰 Daily Reading  35 articles 🔥
 
 Date       Topic          Article                                                  New Vocab
 ────────────────────────────────────────────────────────────────────────────────────────────────────
+26.12.23   General        The Villainess Who Came to Marry-C11                       3 words
+
 26.11.30   Manga          The Villainess Who Came to Marry-C10                       3 words
 
 26.11.21   Manga          The Villainess Who Came to Marry-C9                        7 words
-
-26.11.18   Manga          The Villainess Who Came to Marry-C8                       16 words
 ```
 <!-- DAILY_READING:END -->
 
 <!-- DAILY_WATCHING:START -->
 ```text
-📺 Daily Watching  56 videos 🔥
+📺 Daily Watching  57 videos 🔥
 
 Date       Topic          Title                                                    New Vocab
 ────────────────────────────────────────────────────────────────────────────────────────────────────
+26.12.23   General        Climate change might affect your coffee!                  18 words
+
 26.11.19   Generations     Learning from different generations                       5 words
 
 26.11.18   Dreaming of …   Dreaming of being a chef                                  4 words
-
-26.10.22   Cold           How do we adapt to the cold?                               8 words
 ```
 <!-- DAILY_WATCHING:END -->
 
