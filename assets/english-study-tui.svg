@@ -329,7 +329,7 @@
       </g>
       <rect x="633" y="14" width="1" height="144" fill="#3b4261" opacity=".7"/>
       <g data-skill="grammar">
-        <text x="649" y="27" font-size="12" font-weight="650" fill="#e5ebff">Grammar</text>
+        <text x="649" y="27" font-size="12" font-weight="650" fill="#e5ebff">Reading</text>
         <text x="820" y="27" font-weight="650" fill="#bb9af7" text-anchor="end">1.5%</text>
         <rect data-date="2026-12-18" x="654" y="112.00" width="14" height="2.00" rx="2" fill="#3b4261"><title>2026-12-18: 0h 00m</title></rect>
         <text x="661" y="130" font-size="10" fill="#9aa5ce" text-anchor="middle">Fr</text>

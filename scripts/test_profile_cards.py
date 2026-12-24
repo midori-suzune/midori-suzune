@@ -241,7 +241,7 @@ class ProfileCardsTest(unittest.TestCase):
         self.assertEqual(keys, ["vocabulary", "speaking", "listening", "grammar"])
         headers = [[n.text for n in g.findall("svg:text[@y='27']", NS)] for g in groups]
         self.assertEqual(headers, [
-            ["Vocabulary", "45.0%"], ["Speaking", "27.5%"], ["Listening", "17.5%"], ["Grammar", "10.0%"],
+            ["Vocabulary", "45.0%"], ["Speaking", "27.5%"], ["Listening", "17.5%"], ["Reading", "10.0%"],
         ])
         durations = [g.findtext("svg:text[@y='153']", namespaces=NS) for g in groups]
         self.assertEqual(durations, ["3h 00m", "1h 50m", "1h 10m", "0h 40m"])

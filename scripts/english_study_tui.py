@@ -32,7 +32,7 @@ SKILLS = (
     ("vocabulary", "Vocabulary", "sapphire"),
     ("speaking", "Speaking", "peach"),
     ("listening", "Listening", "yellow"),
-    ("grammar", "Grammar", "mauve"),
+    ("grammar", "Reading", "mauve"),
 )
 
 # Tokyo Minimal graduated blue ramp (matching cecon123 tokyominimal)
