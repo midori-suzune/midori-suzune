@@ -42,8 +42,8 @@
     {
       "date": "2026-12-24",
       "day": "Thu",
-      "minutes": null,
-      "words": null
+      "minutes": 256,
+      "words": 74
     }
   ],
   "longest_streak_days": 71
