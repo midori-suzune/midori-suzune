@@ -74,7 +74,7 @@
     <text x="836" y="60" class="pr" fill="#9aa5ce" text-anchor="end">live</text>
     <rect x="24" y="76" width="194" height="54" rx="8" fill="#16161e" stroke="#292e42" stroke-width="1"/>
     <text x="36" y="95" class="kk"><tspan fill="#f7768e" font-weight="700">[*]</tspan><tspan fill="#9aa5ce"> Study (7d)</tspan></text>
-    <text x="36" y="118" class="kv" fill="#e5ebff">24h 08m</text>
+    <text x="36" y="118" class="kv" fill="#e5ebff">24h 12m</text>
     <rect x="230" y="76" width="194" height="54" rx="8" fill="#16161e" stroke="#292e42" stroke-width="1"/>
     <text x="242" y="95" class="kk"><tspan fill="#9ece6a" font-weight="700">[+]</tspan><tspan fill="#9aa5ce"> Words (7d)</tspan></text>
     <text x="242" y="118" class="kv" fill="#e5ebff">465 words</text>
@@ -117,8 +117,8 @@
     <rect x="257.71" y="223.20" width="24.0" height="130.80" rx="4" fill="url(#barGoal)"><title>2026-12-22: 5h 27m</title></rect>
     <text x="269.71" y="217.20" class="bv" fill="#c0caf5" text-anchor="middle">5h27</text>
     <text x="269.71" y="374" class="dl" fill="#9aa5ce" text-anchor="middle">Tue</text>
-    <rect x="303.43" y="262.00" width="24.0" height="92.00" rx="4" fill="url(#barGoal)"><title>2026-12-23: 3h 50m</title></rect>
-    <text x="315.43" y="256.00" class="bv" fill="#c0caf5" text-anchor="middle">3h50</text>
+    <rect x="303.43" y="260.40" width="24.0" height="93.60" rx="4" fill="url(#barGoal)"><title>2026-12-23: 3h 54m</title></rect>
+    <text x="315.43" y="254.40" class="bv" fill="#c0caf5" text-anchor="middle">3h54</text>
     <text x="315.43" y="374" class="dl" fill="#9aa5ce" text-anchor="middle">Wed</text>
     <text x="361.14" y="348.00" class="bv" fill="#565f89" text-anchor="middle">—</text>
     <text x="361.14" y="374" class="dl" fill="#9aa5ce" text-anchor="middle">Thu</text>
