@@ -27,7 +27,7 @@ SPARK_CHARS = "▁▂▃▄▅▆▇█"
 SPINNER_FRAMES = ("⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏")
 SKILL_BAR_HEIGHT = 75
 SKILL_BASELINE = 39 + SKILL_BAR_HEIGHT
-SKILL_PANEL_HEIGHT = SKILL_BASELINE + 56
+SKILL_PANEL_HEIGHT = SKILL_BASELINE + 80
 SKILLS = (
     ("vocabulary", "Vocabulary", "sapphire"),
     ("speaking", "Speaking", "peach"),
@@ -78,43 +78,53 @@ def extract_realm(readme_text: str) -> tuple[str, str]:
     return current, pct
 
 
-def read_skill_week(readme_text: str, dates: list[str]) -> dict[str, list[int]]:
-    """Return tracked seconds per skill in the chart's date order."""
-    week = {key: [0] * len(dates) for key, _, _ in SKILLS}
+def read_skill_history(readme_text: str, today: date, history: dict | None = None) -> dict:
+    """Merge daily counter snapshots without adding the same sync twice."""
+    if history is None:
+        history = {}
     stats = re.search(
         r"<!--\s*OPENQUIZ_STATS:START\s*-->(.*?)<!--\s*OPENQUIZ_STATS:END\s*-->",
         readme_text,
         re.DOTALL,
     )
     if not stats:
-        return week
+        return history
     marker = re.search(r"<!--\s*OPENQUIZ_SKILLS:(.*?)-->", stats.group(1), re.DOTALL)
     if not marker:
-        return week
+        return history
     try:
         records = json.loads(marker.group(1))
     except (ValueError, RecursionError):
-        return week
+        return history
     if not isinstance(records, dict):
-        return week
+        return history
 
-    for index, day in enumerate(dates):
-        record = records.get(day)
-        if not isinstance(record, dict):
+    for day, record in records.items():
+        try:
+            parsed = date.fromisoformat(day)
+        except ValueError:
             continue
-        for key, series in week.items():
+        if parsed > today or parsed.isoformat() != day or not isinstance(record, dict):
+            continue
+        for key, _, _ in SKILLS:
             seconds = record.get(key)
-            if type(seconds) is int and 0 <= seconds <= 86400:
-                series[index] = seconds
-    return week
+            if type(seconds) is int and 0 < seconds <= 86400:
+                counts = history.setdefault(day, {})
+                counts[key] = max(counts.get(key, 0), seconds)
+    return history
+
+
+def read_skill_week(history: dict, dates: list[str]) -> dict[str, list[int]]:
+    return {key: [history.get(day, {}).get(key, 0) for day in dates] for key, _, _ in SKILLS}
 
 
 def _skill_duration(seconds: int) -> str:
     return "<1m" if 0 < seconds < 60 else _time_label(seconds / 60)
 
 
-def render_skill_panel(week: dict[str, list[int]], dates: list[str], colors: dict[str, str]) -> str:
+def render_skill_panel(history: dict, dates: list[str], colors: dict[str, str]) -> str:
     """Draw the four skills in fixed order with a common daily scale."""
+    week = read_skill_week(history, dates)
     total = sum(sum(series) for series in week.values())
     peak = max(max(series) for series in week.values())
     weekdays = ("Mo", "Tu", "We", "Th", "Fr", "Sa", "Su")
@@ -157,10 +167,17 @@ def render_skill_panel(week: dict[str, list[int]], dates: list[str], colors: dic
                 f'        <text x="{center:g}" y="{SKILL_BASELINE + 16}" font-size="10" fill="{colors["subtext0"]}" '
                 f'text-anchor="middle">{labels[i]}</text>'
             )
-        parts.append(
-            f'        <text x="{left + 101.5}" y="{SKILL_BASELINE + 39}" font-weight="600" fill="{colors["subtext1"]}" '
-            f'text-anchor="middle">{escape(duration)}</text>'
-        )
+        cumulative = sum(day.get(key, 0) for day in history.values())
+        for label, value, offset, tone in (
+            ("7d", duration, 40, "subtext1"),
+            ("Total", _skill_duration(cumulative) if history else "—", 67, "white"),
+        ):
+            y = SKILL_BASELINE + offset
+            parts.extend([
+                f'        <text x="{left + 16}" y="{y}" fill="{colors["subtext0"]}">{label}</text>',
+                f'        <text x="{left + 187}" y="{y}" font-weight="650" fill="{colors[tone]}" '
+                f'text-anchor="end">{escape(value)}</text>',
+            ])
         parts.append('      </g>')
     parts.append('    </g>')
     return "\n".join(parts)
@@ -172,6 +189,7 @@ def build(
     today: date,
     readme_text: str = "",
     theme_name: str = "tokyonight",
+    skill_history: dict | None = None,
 ) -> str:
     C = THEMES[theme_name]
     days = data["days"]
@@ -221,7 +239,9 @@ def build(
 
     width, height = 860, 412 + SKILL_PANEL_HEIGHT + 20
     dates = [day["date"] for day in days]
-    skill_panel = render_skill_panel(read_skill_week(readme_text, dates), dates, C)
+    if skill_history is None:
+        skill_history = read_skill_history(readme_text, today)
+    skill_panel = render_skill_panel(skill_history, dates, C)
 
     # --- KPI strip (4 cards) ---
     kpi_parts: list[str] = []
@@ -492,7 +512,13 @@ def update_english_tui(today: date | None = None, theme_name: str = "tokyonight"
     data = json.loads(CHART_DATA_PATH.read_text(encoding="utf-8"))
     archive = json.loads(HISTORY_PATH.read_text(encoding="utf-8")) if HISTORY_PATH.exists() else {}
     readme_text = README_PATH.read_text(encoding="utf-8") if README_PATH.exists() else ""
-    svg = build(data, archive, today, readme_text=readme_text, theme_name=theme_name)
+    skills_path = HISTORY_PATH.with_name("openquiz-skills.json")
+    saved = skills_path.read_text(encoding="utf-8") if skills_path.exists() else ""
+    skills = read_skill_history(readme_text, today, json.loads(saved) if saved else {})
+    svg = build(data, archive, today, readme_text, theme_name, skill_history=skills)
+    snapshot = json.dumps(skills, indent=2, sort_keys=True) + "\n"
+    if skills and snapshot != saved:
+        skills_path.write_text(snapshot, encoding="utf-8")
     OUT_SVG.parent.mkdir(parents=True, exist_ok=True)
     if not OUT_SVG.exists() or OUT_SVG.read_text(encoding="utf-8") != svg:
         OUT_SVG.write_text(svg, encoding="utf-8")

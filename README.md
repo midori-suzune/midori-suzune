@@ -7,7 +7,7 @@
 <h2 align="center"> 📚 Fluent English When ? 📚 </h2>
 
 <div align="center">
-  <img src="assets/english-study-tui.svg" width="100%" alt="English study over the last 7 days, including time spent on Vocabulary, Speaking, Listening and Reading, and a four-month vocabulary heatmap" />
+  <img src="assets/english-study-tui.svg" width="100%" alt="English study over the last 7 days, including weekly and cumulative time spent on Vocabulary, Speaking, Listening and Reading, and a four-month vocabulary heatmap" />
 </div>
 
 <br/>

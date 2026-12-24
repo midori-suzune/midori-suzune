@@ -209,7 +209,12 @@ This Week    35 mins    45 words
                 first = refresh(date(2026, 10, 27))
                 self.assertRegex(readme.read_text(encoding="utf-8"), r"Today\s+0 mins\s+0 words")
                 self.assertEqual(refresh(date(2026, 10, 27)), first)
+                previous = markers
+                markers = markers.replace(json.dumps(skills), json.dumps({"2026-10-26": {"speaking": 1200}}))
+                readme.write_text(readme.read_text().replace(previous, markers))
                 next_day = refresh(date(2026, 10, 28))
+
+                self.assertEqual(json.loads((root / "assets/openquiz-skills.json").read_text()), skills)
 
         for svg, start, duration, share in ((first, 21, "1h 00m", "25.0%"), (next_day, 22, "0h 00m", "100.0%")):
             panel = ET.fromstring(svg).find(".//{*}g[@id='top-skills']")
@@ -218,7 +223,8 @@ This Week    35 mins    45 words
             self.assertEqual([g.get("data-skill") for g in groups], ["vocabulary", "speaking", "listening", "grammar"])
             for group in groups:
                 self.assertEqual([bar.get("data-date") for bar in group.findall("{*}rect")], dates)
-            self.assertEqual(panel.findtext("{*}g[@data-skill='vocabulary']/{*}text[@y='153']"), duration)
+            self.assertEqual(panel.findtext("{*}g[@data-skill='vocabulary']/{*}text[@y='154'][@text-anchor='end']"), duration)
+            self.assertEqual(groups[0].findtext("{*}text[@y='181'][@text-anchor='end']"), "1h 00m")
             self.assertEqual(panel.findtext("{*}g[@data-skill='speaking']/{*}text[@y='27'][@text-anchor='end']"), share)
 
     def test_missing_activity_rows_fail_safely(self):

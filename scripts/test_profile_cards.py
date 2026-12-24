@@ -53,7 +53,8 @@ class ProfileCardsTest(unittest.TestCase):
             "2026-12-22": {"grammar": 600},
             "unknown": {"speaking": 300},
         })
-        week = english_study_tui.read_skill_week(readme, SKILL_DATES)
+        history = english_study_tui.read_skill_history(readme, date(2026, 12, 21))
+        week = english_study_tui.read_skill_week(history, SKILL_DATES)
         self.assertEqual(list(week), ["vocabulary", "speaking", "listening", "grammar"])
         self.assertEqual(week["vocabulary"], [0, 0, 0, 0, 4200, 6600, 0])
         self.assertEqual(week["speaking"], [0, 0, 0, 0, 3600, 3000, 0])
@@ -67,7 +68,8 @@ class ProfileCardsTest(unittest.TestCase):
             "2026-12-16": {"vocabulary": 86400, "speaking": "30", "listening": 1.5},
             "2026-12-17": [],
         })
-        week = english_study_tui.read_skill_week(readme, SKILL_DATES)
+        history = english_study_tui.read_skill_history(readme, date(2026, 12, 21))
+        week = english_study_tui.read_skill_week(history, SKILL_DATES)
         self.assertEqual(week["vocabulary"], [0, 86400, 0, 0, 0, 0, 0])
         self.assertEqual(week["grammar"], [13, 0, 0, 0, 0, 0, 0])
         self.assertEqual(week["speaking"], [0] * 7)
@@ -79,7 +81,8 @@ class ProfileCardsTest(unittest.TestCase):
         empty = {key: [0] * 7 for key in ("vocabulary", "speaking", "listening", "grammar")}
         for readme in (SAMPLE_README, marker + SAMPLE_README, SAMPLE_README + marker, broken, skill_readme([])):
             with self.subTest(readme=readme):
-                self.assertEqual(english_study_tui.read_skill_week(readme, SKILL_DATES), empty)
+                history = english_study_tui.read_skill_history(readme, date(2026, 12, 21))
+                self.assertEqual(english_study_tui.read_skill_week(history, SKILL_DATES), empty)
 
     def test_extract_live_stats_parses_readme_cleanly(self):
         stats = generate_hero.extract_live_stats(SAMPLE_README)
@@ -198,13 +201,13 @@ class ProfileCardsTest(unittest.TestCase):
         )
         root = ET.fromstring(svg_text)
         self.assertEqual(root.attrib["width"], "860")
-        self.assertEqual(root.get("viewBox"), "0 0 860 602")
+        self.assertEqual(root.get("viewBox"), "0 0 860 626")
         frames = root.findall(".//svg:rect[@y='148']", NS)
         self.assertEqual([(r.get("x"), r.get("height")) for r in frames], [("24", "244"), ("416", "244")])
         self.assertIn("top-skills", "".join(root.itertext()))
         panel = root.find(".//svg:g[@id='top-skills']", NS)
         self.assertIsNotNone(panel)
-        self.assertEqual([n.text for n in panel.findall(".//svg:text", NS)].count("—"), 8)
+        self.assertEqual([n.text for n in panel.findall(".//svg:text", NS)].count("—"), 12)
         bars = panel.findall(".//svg:rect[@data-date]", NS)
         self.assertEqual(len(bars), 28)
         self.assertEqual({(float(b.get("height")), b.get("fill")) for b in bars}, {(2, "#3b4261")})
@@ -232,10 +235,27 @@ class ProfileCardsTest(unittest.TestCase):
         self.assertIsNotNone(panel)
         return panel
 
+    def test_repeat_skill_sync_uses_highest_daily_count_per_skill(self):
+        history = {"2026-12-21": {"speaking": 100, "grammar": 60}}
+        readme = skill_readme({"2026-12-21": {"speaking": 75, "grammar": 90}})
+        for _ in range(2):
+            history = english_study_tui.read_skill_history(readme, date(2026, 12, 21), history)
+        self.assertEqual(history, {"2026-12-21": {"speaking": 100, "grammar": 90}})
+
+    def test_totals_keep_older_days_and_ignore_future_or_invalid_dates(self):
+        panel = self.skill_panel({
+            **SAMPLE_SKILLS, "2026-12-14": {"vocabulary": 900},
+            "2026-12-22": {"vocabulary": 3600}, "2026-11-31": {"vocabulary": 1200},
+        })
+        group = panel.find("svg:g[@data-skill='vocabulary']", NS)
+        self.assertEqual([n.text for n in group.findall("svg:text", NS)][-4:],
+                         ["7d", "3h 00m", "Total", "3h 15m"])
+        self.assertEqual(group.findtext("svg:text[@y='27'][@text-anchor='end']", namespaces=NS), "45.0%")
+
     def test_skill_panel_keeps_order_and_shared_scale(self):
         panel = self.skill_panel(SAMPLE_SKILLS)
         self.assertEqual(panel.get("transform"), "translate(0 412)")
-        self.assertEqual(panel.find("svg:rect", NS).get("height"), "170")
+        self.assertEqual(panel.find("svg:rect", NS).get("height"), "194")
         groups = panel.findall("svg:g[@data-skill]", NS)
         keys = [g.get("data-skill") for g in groups]
         self.assertEqual(keys, ["vocabulary", "speaking", "listening", "grammar"])
@@ -243,7 +263,7 @@ class ProfileCardsTest(unittest.TestCase):
         self.assertEqual(headers, [
             ["Vocabulary", "45.0%"], ["Speaking", "27.5%"], ["Listening", "17.5%"], ["Reading", "10.0%"],
         ])
-        durations = [g.findtext("svg:text[@y='153']", namespaces=NS) for g in groups]
+        durations = [g.findtext("svg:text[@y='154'][@text-anchor='end']", namespaces=NS) for g in groups]
         self.assertEqual(durations, ["3h 00m", "1h 50m", "1h 10m", "0h 40m"])
         heights = {}
         for group in groups:
@@ -262,7 +282,7 @@ class ProfileCardsTest(unittest.TestCase):
         panel = self.skill_panel({"2026-12-21": {"speaking": 90, "vocabulary": 30}})
         groups = panel.findall("svg:g[@data-skill]", NS)
         self.assertEqual([g.get("data-skill") for g in groups], ["vocabulary", "speaking", "listening", "grammar"])
-        self.assertEqual(groups[0].findtext("svg:text[@y='153']", namespaces=NS), "<1m")
+        self.assertEqual(groups[0].findtext("svg:text[@y='154'][@text-anchor='end']", namespaces=NS), "<1m")
         title = groups[0].findtext("svg:rect[@data-date='2026-12-21']/svg:title", namespaces=NS)
         self.assertIn("2026-12-21", title)
         self.assertIn("<1m", title)
