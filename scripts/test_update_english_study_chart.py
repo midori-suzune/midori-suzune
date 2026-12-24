@@ -216,15 +216,14 @@ This Week    35 mins    45 words
 
                 self.assertEqual(json.loads((root / "assets/openquiz-skills.json").read_text()), skills)
 
-        for svg, start, duration, share in ((first, 21, "1h 00m", "25.0%"), (next_day, 22, "0h 00m", "100.0%")):
+        for svg, start, share in ((first, 21, "25.0%"), (next_day, 22, "100.0%")):
             panel = ET.fromstring(svg).find(".//{*}g[@id='top-skills']")
             dates = [f"2026-10-{day}" for day in range(start, start + 7)]
             groups = panel.findall("{*}g[@data-skill]")
             self.assertEqual([g.get("data-skill") for g in groups], ["vocabulary", "speaking", "listening", "grammar"])
             for group in groups:
                 self.assertEqual([bar.get("data-date") for bar in group.findall("{*}rect")], dates)
-            self.assertEqual(panel.findtext("{*}g[@data-skill='vocabulary']/{*}text[@y='154'][@text-anchor='end']"), duration)
-            self.assertEqual(groups[0].findtext("{*}text[@y='181'][@text-anchor='end']"), "1h 00m")
+            self.assertEqual(groups[0].findtext("{*}text[@y='154'][@text-anchor='end']"), "1h 00m")
             self.assertEqual(panel.findtext("{*}g[@data-skill='speaking']/{*}text[@y='27'][@text-anchor='end']"), share)
 
     def test_missing_activity_rows_fail_safely(self):

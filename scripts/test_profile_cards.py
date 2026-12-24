@@ -201,13 +201,13 @@ class ProfileCardsTest(unittest.TestCase):
         )
         root = ET.fromstring(svg_text)
         self.assertEqual(root.attrib["width"], "860")
-        self.assertEqual(root.get("viewBox"), "0 0 860 626")
+        self.assertEqual(root.get("viewBox"), "0 0 860 602")
         frames = root.findall(".//svg:rect[@y='148']", NS)
         self.assertEqual([(r.get("x"), r.get("height")) for r in frames], [("24", "244"), ("416", "244")])
         self.assertIn("top-skills", "".join(root.itertext()))
         panel = root.find(".//svg:g[@id='top-skills']", NS)
         self.assertIsNotNone(panel)
-        self.assertEqual([n.text for n in panel.findall(".//svg:text", NS)].count("—"), 12)
+        self.assertEqual([n.text for n in panel.findall(".//svg:text", NS)].count("—"), 8)
         bars = panel.findall(".//svg:rect[@data-date]", NS)
         self.assertEqual(len(bars), 28)
         self.assertEqual({(float(b.get("height")), b.get("fill")) for b in bars}, {(2, "#3b4261")})
@@ -248,14 +248,15 @@ class ProfileCardsTest(unittest.TestCase):
             "2026-12-22": {"vocabulary": 3600}, "2026-11-31": {"vocabulary": 1200},
         })
         group = panel.find("svg:g[@data-skill='vocabulary']", NS)
-        self.assertEqual([n.text for n in group.findall("svg:text", NS)][-4:],
-                         ["7d", "3h 00m", "Total", "3h 15m"])
+        labels = [n.text for n in group.findall("svg:text", NS)]
+        self.assertNotIn("7d", labels)
+        self.assertEqual(labels[-2:], ["Total", "3h 15m"])
         self.assertEqual(group.findtext("svg:text[@y='27'][@text-anchor='end']", namespaces=NS), "45.0%")
 
     def test_skill_panel_keeps_order_and_shared_scale(self):
         panel = self.skill_panel(SAMPLE_SKILLS)
         self.assertEqual(panel.get("transform"), "translate(0 412)")
-        self.assertEqual(panel.find("svg:rect", NS).get("height"), "194")
+        self.assertEqual(panel.find("svg:rect", NS).get("height"), "170")
         groups = panel.findall("svg:g[@data-skill]", NS)
         keys = [g.get("data-skill") for g in groups]
         self.assertEqual(keys, ["vocabulary", "speaking", "listening", "grammar"])

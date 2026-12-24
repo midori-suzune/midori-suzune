@@ -27,7 +27,7 @@ SPARK_CHARS = "▁▂▃▄▅▆▇█"
 SPINNER_FRAMES = ("⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏")
 SKILL_BAR_HEIGHT = 75
 SKILL_BASELINE = 39 + SKILL_BAR_HEIGHT
-SKILL_PANEL_HEIGHT = SKILL_BASELINE + 80
+SKILL_PANEL_HEIGHT = SKILL_BASELINE + 56
 SKILLS = (
     ("vocabulary", "Vocabulary", "sapphire"),
     ("speaking", "Speaking", "peach"),
@@ -143,7 +143,6 @@ def render_skill_panel(history: dict, dates: list[str], colors: dict[str, str]) 
         color = colors[color_key]
         seconds = sum(week[key])
         percentage = f"{seconds / total:.1%}" if total else "—"
-        duration = _skill_duration(seconds) if total else "—"
         if index:
             parts.append(
                 f'      <rect x="{left}" y="14" width="1" height="{SKILL_PANEL_HEIGHT - 26}" fill="{colors["surface1"]}" opacity=".7"/>'
@@ -168,16 +167,13 @@ def render_skill_panel(history: dict, dates: list[str], colors: dict[str, str]) 
                 f'text-anchor="middle">{labels[i]}</text>'
             )
         cumulative = sum(day.get(key, 0) for day in history.values())
-        for label, value, offset, tone in (
-            ("7d", duration, 40, "subtext1"),
-            ("Total", _skill_duration(cumulative) if history else "—", 67, "white"),
-        ):
-            y = SKILL_BASELINE + offset
-            parts.extend([
-                f'        <text x="{left + 16}" y="{y}" fill="{colors["subtext0"]}">{label}</text>',
-                f'        <text x="{left + 187}" y="{y}" font-weight="650" fill="{colors[tone]}" '
-                f'text-anchor="end">{escape(value)}</text>',
-            ])
+        duration = _skill_duration(cumulative) if history else "—"
+        y = SKILL_BASELINE + 40
+        parts.extend([
+            f'        <text x="{left + 16}" y="{y}" fill="{colors["subtext0"]}">Total</text>',
+            f'        <text x="{left + 187}" y="{y}" font-weight="650" fill="{colors["white"]}" '
+            f'text-anchor="end">{escape(duration)}</text>',
+        ])
         parts.append('      </g>')
     parts.append('    </g>')
     return "\n".join(parts)
