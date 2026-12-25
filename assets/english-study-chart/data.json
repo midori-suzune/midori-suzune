@@ -4,12 +4,6 @@
   "bar_opacity": 0.75,
   "days": [
     {
-      "date": "2026-12-19",
-      "day": "Sat",
-      "minutes": 216,
-      "words": 111
-    },
-    {
       "date": "2026-12-20",
       "day": "Sun",
       "minutes": 281,
@@ -44,6 +38,12 @@
       "day": "Fri",
       "minutes": 166,
       "words": 51
+    },
+    {
+      "date": "2026-12-26",
+      "day": "Sat",
+      "minutes": null,
+      "words": null
     }
   ],
   "longest_streak_days": 71
