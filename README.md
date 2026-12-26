@@ -21,7 +21,7 @@ Mastered: 1059 words
 
 <!-- VOCAB_RANK:START -->
 ```text
-Trúc Cơ → Kết Đan  ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣀⣀⣀⣀  88.00%  (1056 / 1200 words)
+Trúc Cơ → Kết Đan  ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣀⣀⣀⣀  88.25%  (1059 / 1200 words)
 ```
 <!-- VOCAB_RANK:END -->
 
@@ -60,21 +60,21 @@ Date        Day          Time             Words
 
 Date        Skill          Title                                                   New Vocab
 ────────────────────────────────────────────────────────────────────────────────────────────────────
+26.12.26    Reading        A Mechanical Friend for Children                         12 words
+
 26.12.23    Listening      How Do Plants Talk To Each Other                         19 words
 
 26.11.30    Listening       Volunteer vacancy at a community radio station            1 word
-
-26.11.21    Reading        The Davies Sister                                         7 words
 ```
 <!-- YOUPASS:END -->
 
 <!-- DAILY_READING:START -->
 ```text
-📰 Daily Reading  35 articles 🔥
+📰 Daily Reading  36 articles 🔥
 
 Date       Topic          Article                                                  New Vocab
 ────────────────────────────────────────────────────────────────────────────────────────────────────
-26.12.23   General        The Villainess Who Came to Marry-C11                       3 words
+26.12.26   General        The Villainess Who Came to Marry-C11                       3 words
 
 26.11.30   Manga          The Villainess Who Came to Marry-C10                       3 words
 
