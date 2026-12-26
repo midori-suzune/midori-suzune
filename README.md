@@ -108,8 +108,8 @@ Date       Topic          Title                                                 
 <!-- BEGIN YOUTUBE-CARDS -->
 <a href="https://www.youtube.com/watch?v=DoUezKaZFQ4">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://ytcards.demolab.com/?id=DoUezKaZFQ4&title=The+FAKEST+Video+On+YouTube&lang=en&timestamp=1797453253&background_color=%231f2335&title_color=%23e6edf3&stats_color=%23a6adc8&max_title_lines=2&width=250&border_radius=5&duration=2137">
-    <img src="https://ytcards.demolab.com/?id=DoUezKaZFQ4&title=The+FAKEST+Video+On+YouTube&lang=en&timestamp=1797453253&background_color=%23f6f8fa&title_color=%2324292f&stats_color=%2357606a&max_title_lines=2&width=250&border_radius=5&duration=2137" alt="The FAKEST Video On YouTube" title="The FAKEST Video On YouTube">
+    <source media="(prefers-color-scheme: dark)" srcset="https://ytcards.demolab.com/?id=DoUezKaZFQ4&title=This+viral+video+is+completely+fake...&lang=en&timestamp=1797453253&background_color=%231f2335&title_color=%23e6edf3&stats_color=%23a6adc8&max_title_lines=2&width=250&border_radius=5&duration=2137">
+    <img src="https://ytcards.demolab.com/?id=DoUezKaZFQ4&title=This+viral+video+is+completely+fake...&lang=en&timestamp=1797453253&background_color=%23f6f8fa&title_color=%2324292f&stats_color=%2357606a&max_title_lines=2&width=250&border_radius=5&duration=2137" alt="This viral video is completely fake..." title="This viral video is completely fake...">
   </picture>
 </a>
 <a href="https://www.youtube.com/watch?v=KkZ1ce2U7BI">
