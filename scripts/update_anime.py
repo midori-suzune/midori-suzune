@@ -15,19 +15,6 @@ ASSETS = README.parent / "assets"
 USER_AGENT = "Suzune-Profile-Anime/1.0 (+https://github.com/midori-suzune/midori-suzune)"
 QUERY = """
 query ($name: String) {
-  anime: Page(perPage: 4) {
-    mediaList(userName: $name, type: ANIME, sort: UPDATED_TIME_DESC) {
-      progress
-      updatedAt
-      media {
-        id
-        title { english romaji }
-        siteUrl
-        episodes
-        coverImage { extraLarge }
-      }
-    }
-  }
   manga: Page(perPage: 4) {
     mediaList(userName: $name, type: MANGA, sort: UPDATED_TIME_DESC) {
       progress
@@ -63,11 +50,10 @@ def fetch_items():
         raise RuntimeError(f"AniList HTTP {error.code}: {detail}") from error
     if payload.get("errors"):
         raise RuntimeError("AniList API error: " + json.dumps(payload["errors"]))
-    lists = payload["data"]
-    for kind in ("anime", "manga"):
-        if not isinstance(lists[kind]["mediaList"], list):
-            raise RuntimeError(f"AniList did not return a {kind} list")
-    return lists["anime"]["mediaList"], lists["manga"]["mediaList"]
+    manga = payload["data"]["manga"]["mediaList"]
+    if not isinstance(manga, list):
+        raise RuntimeError("AniList did not return a manga list")
+    return manga
 
 
 def title_lines(title, draw, font, width):
@@ -109,7 +95,7 @@ def draw_progress_badge(card, progress, total, unit):
     draw.text((280 - text_width - 14, 23), label, font=font, fill="#ffffff")
 
 
-def create_card(item, kind):
+def create_card(item):
     media = item["media"]
     request = urllib.request.Request(
         media["coverImage"]["extraLarge"], headers={"User-Agent": USER_AGENT}
@@ -130,10 +116,7 @@ def create_card(item, kind):
     draw = ImageDraw.Draw(card)
     for index, line in enumerate(lines):
         draw.text((24, overlay_top + 12 + index * 32), line, font=font, fill="#e6edf3")
-    draw_progress_badge(
-        card, item.get("progress"), media.get("episodes" if kind == "anime" else "chapters"),
-        "ep" if kind == "anime" else "ch",
-    )
+    draw_progress_badge(card, item.get("progress"), media.get("chapters"), "ch")
     mask = Image.new("L", card.size, 0)
     ImageDraw.Draw(mask).rounded_rectangle((0, 0, 299, 419), radius=16, fill=255)
     card.putalpha(mask)
@@ -142,23 +125,18 @@ def create_card(item, kind):
     return output.getvalue()
 
 
-def render_block(anime, manga):
+def render_block(manga):
     cards = []
     files = {}
-    recent = sorted(
-        ((kind, item) for kind, items in (("anime", anime), ("manga", manga)) for item in items),
-        key=lambda entry: entry[1].get("updatedAt") or 0,
-        reverse=True,
-    )[:4]
-    for kind, item in recent:
+    recent = sorted(manga, key=lambda item: item.get("updatedAt") or 0, reverse=True)[:4]
+    for item in recent:
         media = item["media"]
         name = f"{int(media['id'])}.png"
-        files[f"{kind}/{name}"] = create_card(item, kind)
+        files[f"manga/{name}"] = create_card(item)
         title = html.escape(display_title(media), quote=True)
         url = html.escape(media["siteUrl"], quote=True)
-        cards.append(f'<a href="{url}"><img src="assets/{kind}/{name}" width="160" alt="{kind.title()}: {title}"></a>')
-    rows = ["\n".join(cards[index:index + 4]) for index in range(0, len(cards), 4)]
-    content = "\n<br />\n".join(rows) if rows else "No anime or manga activity yet."
+        cards.append(f'<a href="{url}"><img src="assets/manga/{name}" width="160" alt="Manga: {title}"></a>')
+    content = "\n".join(cards) if cards else "No manga activity yet."
     block = ('<!--ANIME_START-->\n<p align="center">\n' + content + '\n</p>\n'
              '<p align="center">\n<!-- BEGIN YOUTUBE-CARDS -->\n'
              '<!-- END YOUTUBE-CARDS -->\n</p>\n<!--ANIME_END-->')
@@ -174,8 +152,8 @@ def main():
     youtube_pattern = r"<!-- BEGIN YOUTUBE-CARDS -->.*?<!-- END YOUTUBE-CARDS -->"
     youtube_matches = re.findall(youtube_pattern, matches[0], flags=re.S)
     if len(youtube_matches) != 1:
-        raise RuntimeError("Anime block must contain exactly one YOUTUBE-CARDS block")
-    block, files = render_block(*fetch_items())
+        raise RuntimeError("Manga block must contain exactly one YOUTUBE-CARDS block")
+    block, files = render_block(fetch_items())
     block = block.replace('<!-- BEGIN YOUTUBE-CARDS -->\n<!-- END YOUTUBE-CARDS -->', youtube_matches[0])
     for name, data in files.items():
         destination = ASSETS / name
@@ -185,7 +163,7 @@ def main():
     updated = re.sub(pattern, lambda match: block, text, flags=re.S)
     if updated != text:
         README.write_text(updated, encoding="utf-8")
-    print(f"Updated anime and manga list for {USER}")
+    print(f"Updated manga list for {USER}")
 
 
 if __name__ == "__main__":
