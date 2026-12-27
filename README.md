@@ -102,6 +102,7 @@ Date       Topic          Title                                                 
 
 <!--ANIME_START-->
 <p align="center">
+<a href="https://anilist.co/manga/99324"><img src="assets/manga/99324.png" width="160" alt="Manga: Welcome to Demon School! Iruma-kun"></a>
 <a href="https://anilist.co/manga/184974"><img src="assets/manga/184974.png" width="160" alt="Manga: The Villainess Who Came to Marry Into the Frontier Noble&#x27;s Household Is an Exceptionally Capable Wife, Isn&#x27;t She?"></a>
 </p>
 <p align="center">
