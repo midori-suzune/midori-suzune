@@ -107,16 +107,16 @@ Date       Topic          Title                                                 
 </p>
 <p align="center">
 <!-- BEGIN YOUTUBE-CARDS -->
+<a href="https://www.youtube.com/watch?v=oXee93Ot0wo">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://ytcards.demolab.com/?id=oXee93Ot0wo&title=The+WORST+Girlfriend+in+Anime+History&lang=en&timestamp=1796472905&background_color=%231f2335&title_color=%23e6edf3&stats_color=%23a6adc8&max_title_lines=2&width=250&border_radius=5&duration=659">
+    <img src="https://ytcards.demolab.com/?id=oXee93Ot0wo&title=The+WORST+Girlfriend+in+Anime+History&lang=en&timestamp=1796472905&background_color=%23f6f8fa&title_color=%2324292f&stats_color=%2357606a&max_title_lines=2&width=250&border_radius=5&duration=659" alt="The WORST Girlfriend in Anime History" title="The WORST Girlfriend in Anime History">
+  </picture>
+</a>
 <a href="https://www.youtube.com/watch?v=DoUezKaZFQ4">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://ytcards.demolab.com/?id=DoUezKaZFQ4&title=This+viral+video+is+completely+fake...&lang=en&timestamp=1797453253&background_color=%231f2335&title_color=%23e6edf3&stats_color=%23a6adc8&max_title_lines=2&width=250&border_radius=5&duration=2137">
     <img src="https://ytcards.demolab.com/?id=DoUezKaZFQ4&title=This+viral+video+is+completely+fake...&lang=en&timestamp=1797453253&background_color=%23f6f8fa&title_color=%2324292f&stats_color=%2357606a&max_title_lines=2&width=250&border_radius=5&duration=2137" alt="This viral video is completely fake..." title="This viral video is completely fake...">
-  </picture>
-</a>
-<a href="https://www.youtube.com/watch?v=KkZ1ce2U7BI">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://ytcards.demolab.com/?id=KkZ1ce2U7BI&title=MICROSOFT+IS+THE+WORST...&lang=en&timestamp=1796673628&background_color=%231f2335&title_color=%23e6edf3&stats_color=%23a6adc8&max_title_lines=2&width=250&border_radius=5&duration=2719">
-    <img src="https://ytcards.demolab.com/?id=KkZ1ce2U7BI&title=MICROSOFT+IS+THE+WORST...&lang=en&timestamp=1796673628&background_color=%23f6f8fa&title_color=%2324292f&stats_color=%2357606a&max_title_lines=2&width=250&border_radius=5&duration=2719" alt="MICROSOFT IS THE WORST..." title="MICROSOFT IS THE WORST...">
   </picture>
 </a>
 <!-- END YOUTUBE-CARDS -->
