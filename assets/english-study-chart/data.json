@@ -36,14 +36,14 @@
     {
       "date": "2026-12-27",
       "day": "Sun",
-      "minutes": 129,
+      "minutes": 133,
       "words": 29
     },
     {
       "date": "2026-12-28",
       "day": "Mon",
-      "minutes": null,
-      "words": null
+      "minutes": 326,
+      "words": 41
     }
   ],
   "longest_streak_days": 71
