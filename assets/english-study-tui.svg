@@ -74,7 +74,7 @@
     <text x="836" y="60" class="pr" fill="#9aa5ce" text-anchor="end">live</text>
     <rect x="24" y="76" width="194" height="54" rx="8" fill="#16161e" stroke="#292e42" stroke-width="1"/>
     <text x="36" y="95" class="kk"><tspan fill="#f7768e" font-weight="700">[*]</tspan><tspan fill="#9aa5ce"> Study (7d)</tspan></text>
-    <text x="36" y="118" class="kv" fill="#e5ebff">23h 14m</text>
+    <text x="36" y="118" class="kv" fill="#e5ebff">23h 22m</text>
     <rect x="230" y="76" width="194" height="54" rx="8" fill="#16161e" stroke="#292e42" stroke-width="1"/>
     <text x="242" y="95" class="kk"><tspan fill="#9ece6a" font-weight="700">[+]</tspan><tspan fill="#9aa5ce"> Words (7d)</tspan></text>
     <text x="242" y="118" class="kv" fill="#e5ebff">317 words</text>
@@ -116,8 +116,8 @@
     <rect x="257.71" y="201.40" width="24.0" height="152.60" rx="4" fill="url(#barGoal)"><title>2026-12-28: 5h 27m</title></rect>
     <text x="269.71" y="195.40" class="bv" fill="#c0caf5" text-anchor="middle">5h27</text>
     <text x="269.71" y="374" class="dl" fill="#9aa5ce" text-anchor="middle">Mon</text>
-    <rect x="303.43" y="271.40" width="24.0" height="82.60" rx="4" fill="url(#barNorm)"><title>2026-12-29: 2h 57m</title></rect>
-    <text x="315.43" y="265.40" class="bv" fill="#c0caf5" text-anchor="middle">2h57</text>
+    <rect x="303.43" y="267.67" width="24.0" height="86.33" rx="4" fill="url(#barGoal)"><title>2026-12-29: 3h 05m</title></rect>
+    <text x="315.43" y="261.67" class="bv" fill="#c0caf5" text-anchor="middle">3h05</text>
     <text x="315.43" y="374" class="dl" fill="#9aa5ce" text-anchor="middle">Tue</text>
     <text x="361.14" y="348.00" class="bv" fill="#565f89" text-anchor="middle">—</text>
     <text x="361.14" y="374" class="dl" fill="#9aa5ce" text-anchor="middle">Wed</text>
@@ -269,7 +269,7 @@
       <text x="116" y="4" fill="#9aa5ce">(7d)</text>
       <g data-skill="vocabulary">
         <text x="40" y="27" font-size="12" font-weight="650" fill="#e5ebff">Vocabulary</text>
-        <text x="211" y="27" font-weight="650" fill="#2ac3de" text-anchor="end">19.8%</text>
+        <text x="211" y="27" font-weight="650" fill="#2ac3de" text-anchor="end">19.7%</text>
         <rect data-date="2026-12-24" x="45" y="94.27" width="14" height="19.73" rx="2" fill="#2ac3de"><title>2026-12-24: 0h 55m</title></rect>
         <text x="52" y="130" font-size="10" fill="#9aa5ce" text-anchor="middle">Th</text>
         <rect data-date="2026-12-25" x="69.5" y="100.25" width="14" height="13.75" rx="2" fill="#2ac3de"><title>2026-12-25: 0h 38m</title></rect>
@@ -311,7 +311,7 @@
       <rect x="430" y="14" width="1" height="144" fill="#3b4261" opacity=".7"/>
       <g data-skill="listening">
         <text x="446" y="27" font-size="12" font-weight="650" fill="#e5ebff">Listening</text>
-        <text x="617" y="27" font-weight="650" fill="#e0af68" text-anchor="end">27.3%</text>
+        <text x="617" y="27" font-weight="650" fill="#e0af68" text-anchor="end">27.1%</text>
         <rect data-date="2026-12-24" x="451" y="94.15" width="14" height="19.85" rx="2" fill="#e0af68"><title>2026-12-24: 0h 55m</title></rect>
         <text x="458" y="130" font-size="10" fill="#9aa5ce" text-anchor="middle">Th</text>
         <rect data-date="2026-12-25" x="475.5" y="91.38" width="14" height="22.62" rx="2" fill="#e0af68"><title>2026-12-25: 1h 03m</title></rect>
@@ -332,7 +332,7 @@
       <rect x="633" y="14" width="1" height="144" fill="#3b4261" opacity=".7"/>
       <g data-skill="grammar">
         <text x="649" y="27" font-size="12" font-weight="650" fill="#e5ebff">Reading</text>
-        <text x="820" y="27" font-weight="650" fill="#bb9af7" text-anchor="end">52.9%</text>
+        <text x="820" y="27" font-weight="650" fill="#bb9af7" text-anchor="end">53.2%</text>
         <rect data-date="2026-12-24" x="654" y="82.55" width="14" height="31.45" rx="2" fill="#bb9af7"><title>2026-12-24: 1h 27m</title></rect>
         <text x="661" y="130" font-size="10" fill="#9aa5ce" text-anchor="middle">Th</text>
         <rect data-date="2026-12-25" x="678.5" y="92.05" width="14" height="21.95" rx="2" fill="#bb9af7"><title>2026-12-25: 1h 01m</title></rect>
@@ -343,12 +343,12 @@
         <text x="734.5" y="130" font-size="10" fill="#9aa5ce" text-anchor="middle">Su</text>
         <rect data-date="2026-12-28" x="752" y="46.18" width="14" height="67.82" rx="2" fill="#bb9af7"><title>2026-12-28: 3h 09m</title></rect>
         <text x="759" y="130" font-size="10" fill="#9aa5ce" text-anchor="middle">Mo</text>
-        <rect data-date="2026-12-29" x="776.5" y="112.00" width="14" height="2.00" rx="2" fill="#3b4261"><title>2026-12-29: 0h 00m</title></rect>
+        <rect data-date="2026-12-29" x="776.5" y="111.38" width="14" height="2.62" rx="2" fill="#bb9af7"><title>2026-12-29: 0h 07m</title></rect>
         <text x="783.5" y="130" font-size="10" fill="#9aa5ce" text-anchor="middle">Tu</text>
         <rect data-date="2026-12-30" x="801" y="112.00" width="14" height="2.00" rx="2" fill="#3b4261"><title>2026-12-30: 0h 00m</title></rect>
         <text x="808" y="130" font-size="10" fill="#9aa5ce" text-anchor="middle">We</text>
         <text x="649" y="154" fill="#9aa5ce">Total</text>
-        <text x="820" y="154" font-weight="650" fill="#e5ebff" text-anchor="end">10h 10m</text>
+        <text x="820" y="154" font-weight="650" fill="#e5ebff" text-anchor="end">10h 17m</text>
       </g>
     </g>
   </g>
