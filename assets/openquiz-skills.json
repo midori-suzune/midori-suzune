@@ -47,7 +47,12 @@
   },
   "2026-12-31": {
     "grammar": 2657,
-    "listening": 3050,
+    "listening": 3255,
     "vocabulary": 5033
+  },
+  "2027-01-01": {
+    "grammar": 4995,
+    "listening": 7372,
+    "vocabulary": 1818
   }
 }
